@@ -13,6 +13,13 @@ import type {
   FlashcardsResponse,
   GalaxyChunksResponse,
   HealthResponse,
+  LearnDonePayload,
+  LearnEvalResponse,
+  LearnLabResponse,
+  LearnLevel,
+  LearnQuizResult,
+  LearnSummary,
+  LearnTopic,
   LLMMode,
   ProviderPreference,
   QuizGenerateResponse,
@@ -849,4 +856,136 @@ export async function fetchQuota(): Promise<QuotaStatus> {
   const res = await apiFetch(`${API_BASE_URL}/quota`, { cache: "no-store" });
   if (!res.ok) throw new Error(await parseErrorDetail(res));
   return res.json();
+}
+
+// ── HTW Learn module ─────────────────────────────────────────────────────────
+
+export async function fetchLearnSummary(): Promise<LearnSummary> {
+  const res = await apiFetch(`${API_BASE_URL}/learn/summary`, { cache: "no-store" });
+  if (!res.ok) throw new Error(await parseErrorDetail(res));
+  return res.json();
+}
+
+export async function fetchLearnTopic(topicId: string): Promise<LearnTopic> {
+  const res = await apiFetch(
+    `${API_BASE_URL}/learn/topics/${encodeURIComponent(topicId)}`,
+    { cache: "no-store" }
+  );
+  if (!res.ok) throw new Error(await parseErrorDetail(res));
+  return res.json();
+}
+
+export async function markLearnProgress(nodeId: string): Promise<void> {
+  const res = await apiFetch(`${API_BASE_URL}/learn/progress`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ node_id: nodeId }),
+  });
+  if (!res.ok) throw new Error(await parseErrorDetail(res));
+}
+
+export async function gradeLearnQuiz(
+  topicId: string,
+  answers: { question_id: string; answer_index: number }[]
+): Promise<LearnQuizResult> {
+  const res = await apiFetch(`${API_BASE_URL}/learn/quiz/grade`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ topic_id: topicId, answers }),
+  });
+  if (!res.ok) throw new Error(await parseErrorDetail(res));
+  return res.json();
+}
+
+export async function fetchLearnEval(): Promise<LearnEvalResponse> {
+  const res = await apiFetch(`${API_BASE_URL}/learn/eval`, { cache: "no-store" });
+  if (!res.ok) throw new Error(await parseErrorDetail(res));
+  return res.json();
+}
+
+export async function fetchLearnLabDocuments(): Promise<
+  { id: string; topic_id: string; name: string }[]
+> {
+  const res = await apiFetch(`${API_BASE_URL}/learn/lab/documents`);
+  if (!res.ok) throw new Error(await parseErrorDetail(res));
+  return res.json();
+}
+
+export async function fetchLearnLabChunks(
+  docId: string,
+  question?: string
+): Promise<LearnLabResponse> {
+  const res = await apiFetch(`${API_BASE_URL}/learn/lab/chunks`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ doc_id: docId, question: question || null }),
+  });
+  if (!res.ok) throw new Error(await parseErrorDetail(res));
+  return res.json();
+}
+
+export interface LearnAskParams {
+  question: string;
+  topic_id: string;
+  node_id?: string | null;
+  level: LearnLevel;
+}
+
+export interface LearnAskHandlers {
+  onTrace: (trace: TraceStep) => void;
+  onToken: (token: string) => void;
+  onCitations: (citations: CitationItem[]) => void;
+  onDone: (payload: LearnDonePayload) => void;
+  onError: (detail: string) => void;
+}
+
+/** Stream the cited tutor (POST /learn/ask). Same SSE events as /chat. */
+export async function streamLearnAsk(
+  params: LearnAskParams,
+  handlers: LearnAskHandlers,
+  signal?: AbortSignal
+): Promise<void> {
+  const res = await apiFetch(`${API_BASE_URL}/learn/ask`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question: params.question,
+      topic_id: params.topic_id,
+      node_id: params.node_id || null,
+      level: params.level,
+    }),
+    signal,
+  });
+  if (!res.ok) throw new Error(await parseErrorDetail(res));
+  if (!res.body) throw new Error("Streaming response body is unavailable.");
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder("utf-8");
+  let buffer = "";
+  const processBlock = (raw: string) => {
+    let eventName = "message";
+    const dataLines: string[] = [];
+    for (const line of raw.trim().split(/\r?\n/)) {
+      if (line.startsWith("event:")) eventName = line.slice(6).trim();
+      else if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
+    }
+    if (dataLines.length === 0) return;
+    const parsed = JSON.parse(dataLines.join("\n"));
+    if (eventName === "trace") handlers.onTrace(parsed as TraceStep);
+    else if (eventName === "token") handlers.onToken(String(parsed.token ?? ""));
+    else if (eventName === "citations")
+      handlers.onCitations((parsed.citations ?? []) as CitationItem[]);
+    else if (eventName === "done") handlers.onDone(parsed as LearnDonePayload);
+    else if (eventName === "error")
+      handlers.onError(String(parsed.detail ?? "Streaming error"));
+  };
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const parts = buffer.split(/\r?\n\r?\n/);
+    buffer = parts.pop() ?? "";
+    parts.forEach(processBlock);
+  }
+  if (buffer.trim()) processBlock(buffer);
 }

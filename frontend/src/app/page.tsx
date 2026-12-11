@@ -5,6 +5,7 @@ import { FileText, FolderUp, Image as ImageIcon, Loader2, X } from "lucide-react
 import { Sidebar, type WorkspaceModalKind } from "@/components/Sidebar";
 import { ChatWorkspace } from "@/components/ChatWorkspace";
 import { DashboardView } from "@/components/DashboardView";
+import { LearnView } from "@/components/LearnView";
 import {
   FlashcardsView,
   type FlashcardStudioTab,
@@ -140,7 +141,7 @@ export default function HomePage() {
   const [sharedView, setSharedView] = useState<SharePayload | null>(null);
 
   const [activeView, setActiveView] = useState<
-    "dashboard" | "chat" | "flashcards"
+    "dashboard" | "chat" | "flashcards" | "learn"
   >("dashboard");
   const [flashcardCards, setFlashcardCards] = useState<FlashcardItem[]>([]);
   const [flashcardLinks, setFlashcardLinks] = useState<TopicLinkItem[]>([]);
@@ -1462,6 +1463,18 @@ export default function HomePage() {
               setStudioTab("flashcards");
               handleMakeFlashcards(topic, undefined, subj);
             }}
+          />
+        ) : activeView === "learn" ? (
+          <LearnView
+            sidebarCollapsed={sidebarCollapsed}
+            onExpandSidebar={() => setSidebarCollapsed(false)}
+            onOpenMobileDrawer={() => setMobileSidebarOpen(true)}
+            theme={preferences.theme}
+            onToggleTheme={() =>
+              handleUpdatePreferences({
+                theme: preferences.theme === "dark" ? "light" : "dark",
+              })
+            }
           />
         ) : activeView === "flashcards" ? (
           <FlashcardsView

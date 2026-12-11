@@ -6,6 +6,7 @@ import {
   Filter,
   FolderOpen,
   Layers,
+  GraduationCap,
   LayoutDashboard,
   LogOut,
   MessageSquarePlus,
@@ -71,8 +72,8 @@ interface SidebarProps {
   onShareSubject: (subject: string) => void;
   onDeleteSubject: (subject: string) => Promise<void>;
   savedCitationsCount: number;
-  activeView: "dashboard" | "chat" | "flashcards";
-  onSelectView: (view: "dashboard" | "chat" | "flashcards") => void;
+  activeView: "dashboard" | "chat" | "flashcards" | "learn";
+  onSelectView: (view: "dashboard" | "chat" | "flashcards" | "learn") => void;
   activeModal: WorkspaceModalKind;
   onOpenModal: (modal: WorkspaceModalKind) => void;
   preferences: UserPreferences;
@@ -329,8 +330,17 @@ export function Sidebar({
           }}
         />
         <SidebarNavButton
+          icon={<GraduationCap className="h-4 w-4" />}
+          label="Learn"
+          active={activeView === "learn" && activeModal === null}
+          onClick={() => {
+            onSelectView("learn");
+            onCloseMobile();
+          }}
+        />
+        <SidebarNavButton
           icon={<MessageSquarePlus className="h-4 w-4" />}
-          label="New chat"
+          label="My Notes"
           active={activeView === "chat" && activeModal === null && activeChatId === null}
           onClick={() => {
             onNewChat();
