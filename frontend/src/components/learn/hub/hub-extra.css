@@ -1,0 +1,63 @@
+/* Small helper classes for the Radial Git Hub. hub.css (copied from the design pack) is left untouched.
+   Every colour comes from the --hub-* / --term-* tokens, so dark and light follow the app's data-theme. */
+
+.hub-focus:focus-visible {
+  outline: 2px solid var(--hub-cyan);
+  outline-offset: 2px;
+}
+
+.hub-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hub-muted);
+}
+
+.hub-row {
+  background: var(--hub-row-bg);
+  border: 1px solid var(--hub-row-border);
+}
+
+.hub-chip {
+  background: var(--hub-chip-bg);
+  border: 1px solid var(--hub-chip-border);
+}
+
+.hub-seg-active {
+  background: var(--hub-seg-active-bg);
+  color: var(--hub-cyan-text);
+}
+
+.hub-brand-tile {
+  background: linear-gradient(135deg, var(--hub-accent), var(--hub-amber), var(--hub-red));
+  color: var(--on-fill);
+}
+
+.hub-run-btn {
+  background: linear-gradient(to right, var(--hub-cyan), var(--hub-green));
+  color: var(--on-fill);
+}
+/* White text needs the darker tokens on the light theme to keep AA contrast. */
+[data-theme='light'] .hub-run-btn {
+  background: linear-gradient(to right, var(--hub-cyan-text), var(--hub-green-text));
+}
+.hub-run-btn:hover { filter: brightness(1.08); }
+
+.hub-break-box {
+  background: var(--hub-break-bg);
+  border: 1px solid var(--hub-break-border);
+}
+
+.hub-switch-thumb {
+  transition: transform 0.2s ease;
+}
+
+.hub-track-line {
+  background: var(--hub-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-switch-thumb { transition: none; }
+  .hub-run-btn:hover { filter: none; }
+}

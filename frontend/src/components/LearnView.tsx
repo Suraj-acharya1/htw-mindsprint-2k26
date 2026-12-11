@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, Flame, Loader2, Menu, Moon, PanelLeftOpen, Sun } from "lucide-react";
+import { ArrowLeft, BookOpen, Flame, GitBranch, Loader2, Menu, Moon, PanelLeftOpen, Sun } from "lucide-react";
 import { EvalView } from "@/components/learn/EvalView";
+import GitHubHub from "@/components/learn/hub/GitHubHub";
 import { HowBuilt } from "@/components/learn/HowBuilt";
 import { NodeInspector, type InspectorTab } from "@/components/learn/NodeInspector";
 import { QuizView } from "@/components/learn/QuizView";
@@ -10,7 +11,7 @@ import { TopicMap } from "@/components/learn/TopicMap";
 import { fetchLearnSummary, fetchLearnTopic, markLearnProgress } from "@/lib/api";
 import type { LearnLevel, LearnSummary, LearnTopic, ThemeMode } from "@/types/rag";
 
-type Page = "home" | "topic" | "quiz" | "eval" | "about";
+type Page = "home" | "topic" | "quiz" | "eval" | "about" | "git";
 
 interface LearnViewProps {
   sidebarCollapsed: boolean;
@@ -114,7 +115,7 @@ export function LearnView({
 
   const node = topic?.nodes.find((n) => n.id === nodeId) ?? null;
   const isActive = (p: Page) =>
-    page === p || (p === "home" && (page === "topic" || page === "quiz"));
+    page === p || (p === "home" && (page === "topic" || page === "quiz" || page === "git"));
   const navBtn = (p: Page, label: string) => (
     <button
       key={p}
@@ -261,6 +262,27 @@ export function LearnView({
                 </ul>
               )}
 
+              <section aria-label="Interactive Git and GitHub hub">
+                <button
+                  type="button"
+                  onClick={() => setPage("git")}
+                  className="htw-glass-node flex w-full items-center gap-4 rounded-3xl border border-[var(--border-subtle)] p-4 text-left hover:border-[var(--border-pill-hover)] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-blue)]"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--badge-info-bg)] text-[var(--accent-blue)]">
+                    <GitBranch className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[13px] text-[var(--text-muted)]">Interactive hub</span>
+                    <span className="block text-base font-semibold text-[var(--text-primary)]">
+                      Git &amp; GitHub: interactive radial hub
+                    </span>
+                    <span className="block text-sm text-[var(--text-muted)]">
+                      Open the ring of 7 commands, run each one, then break it on purpose to see how to fix it.
+                    </span>
+                  </span>
+                </button>
+              </section>
+
               <section aria-label="Your activity" className="grid gap-3 md:grid-cols-2">
                 <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                   <h2 className="text-sm font-semibold text-[var(--text-primary)]">Recent tutor questions</h2>
@@ -358,6 +380,18 @@ export function LearnView({
               onGraded={() => void refreshSummary()}
               onClose={() => setPage("topic")}
             />
+          )}
+          {page === "git" && (
+            <>
+              <button
+                type="button"
+                onClick={() => setPage("home")}
+                className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to Learn
+              </button>
+              <GitHubHub />
+            </>
           )}
           {page === "eval" && <EvalView />}
           {page === "about" && <HowBuilt />}
