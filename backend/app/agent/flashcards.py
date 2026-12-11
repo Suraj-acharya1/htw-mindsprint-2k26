@@ -13,6 +13,8 @@ from app.db.sqlite_store import DocumentRecord, SQLiteStore
 from app.ingestion.indexer import HybridIndexer, HybridSearchResult
 from app.retrieval.reranker import CrossEncoderReranker, RerankedPassage
 
+from app.agent.json_helper import complete_json
+
 logger = logging.getLogger(__name__)
 
 DifficultyLevel = Literal["Easy", "Medium", "Hard"]
@@ -372,18 +374,22 @@ async def generate_flashcards_and_links(
 
     parsed: dict[str, Any] = {}
     try:
-        res = await llm_router.acomplete(
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            tier="smart",
-            mode=mode,
-            temperature=0.2,
-            max_tokens=3072,
-            preferred_provider=provider,
+        parsed = (
+            await complete_json(
+                llm_router,
+                [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                "cards",
+                tier="smart",
+                mode=mode,
+                temperature=0.2,
+                max_tokens=3072,
+                preferred_provider=provider,
+            )
+            or {}
         )
-        parsed = _parse_json_payload(res.content) or {}
     except Exception as exc:
         logger.warning("Flashcard LLM call fell back to deterministic extractor (%s)", exc)
     raw_cards = parsed.get("cards") if isinstance(parsed.get("cards"), list) else []
@@ -646,18 +652,19 @@ async def generate_quiz(
 
     parsed: Optional[dict[str, Any]] = None
     try:
-        res = await llm_router.acomplete(
-            messages=[
+        parsed = await complete_json(
+            llm_router,
+            [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
+            "questions",
             tier="smart",
             mode=mode,
             temperature=0.2,
             max_tokens=4096,
             preferred_provider=provider,
         )
-        parsed = _parse_json_payload(res.content)
     except Exception as exc:
         logger.warning("Quiz LLM generation fell back to deterministic builder (%s)", exc)
 
