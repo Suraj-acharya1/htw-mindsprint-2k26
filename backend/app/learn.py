@@ -259,6 +259,14 @@ class LearnAskRequest(BaseModel):
 # --------------------------------------------------------------------------- routes
 
 
+def content_dir() -> Path:
+    """Repo-level content/ locally; backend/content/ when only backend/ is deployed (Render, Docker)."""
+    for base in (REPO_ROOT / "content", BACKEND_DIR / "content"):
+        if (base / "learn_seed.json").is_file():
+            return base
+    return REPO_ROOT / "content"
+
+
 def register_learn_routes(
     app: FastAPI,
     *,
@@ -269,7 +277,7 @@ def register_learn_routes(
     app.state.learn_content = LearnContent.load(cfg.learn_seed_path)
     rate = cfg.rate_limit_learn
 
-    lab_root = REPO_ROOT / "content"
+    lab_root = content_dir()
 
     def lab_docs() -> Dict[str, Path]:
         return list_lab_documents(lab_root)
@@ -359,7 +367,7 @@ def register_learn_routes(
     @limiter.limit(rate)
     async def learn_eval(request: Request, user: AuthUser = Depends(get_current_user)):
         """Measured evaluation results, or an honest 'not measured yet'."""
-        path = REPO_ROOT / "content" / "eval" / "results.json"
+        path = content_dir() / "eval" / "results.json"
         if not path.is_file():
             return {"available": False}
         try:

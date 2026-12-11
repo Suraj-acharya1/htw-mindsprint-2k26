@@ -1,0 +1,120 @@
+fetch,topic,node,kind,name,url,licence
+no,frontend,fe-html-css,tool,VS Code,https://code.visualstudio.com,unknown - check the site before reusing
+no,frontend,fe-html-css,tool,Chrome DevTools,https://developer.chrome.com/docs/devtools,unknown - check the site before reusing
+no,frontend,fe-html-css,tool,CodePen,https://codepen.io,unknown - check the site before reusing
+no,frontend,fe-html-css,tool,Can I use,https://caniuse.com,unknown - check the site before reusing
+no,frontend,fe-html-css,resource,MDN Learn Web Development,https://developer.mozilla.org/en-US/docs/Learn_web_development,unknown - check the site before reusing
+no,frontend,fe-html-css,resource,web.dev Learn,https://web.dev/learn,unknown - check the site before reusing
+no,frontend,fe-html-css,resource,freeCodeCamp,https://www.freecodecamp.org,unknown - check the site before reusing
+no,frontend,fe-html-css,resource,Flexbox Froggy,https://flexboxfroggy.com,unknown - check the site before reusing
+no,frontend,fe-html-css,resource,CSS Grid Garden,https://cssgridgarden.com,unknown - check the site before reusing
+no,frontend,fe-javascript,tool,Node.js,https://nodejs.org,unknown - check the site before reusing
+no,frontend,fe-javascript,tool,TypeScript,https://www.typescriptlang.org,unknown - check the site before reusing
+no,frontend,fe-javascript,tool,ESLint,https://eslint.org,unknown - check the site before reusing
+no,frontend,fe-javascript,tool,Prettier,https://prettier.io,unknown - check the site before reusing
+no,frontend,fe-javascript,resource,javascript.info,https://javascript.info,unknown - check the site before reusing
+no,frontend,fe-javascript,resource,MDN JavaScript Guide,https://developer.mozilla.org/en-US/docs/Web/JavaScript,unknown - check the site before reusing
+no,frontend,fe-javascript,resource,Eloquent JavaScript,https://eloquentjavascript.net,unknown - check the site before reusing
+no,frontend,fe-javascript,resource,The Odin Project,https://www.theodinproject.com,unknown - check the site before reusing
+no,frontend,fe-react,tool,React,https://react.dev,unknown - check the site before reusing
+no,frontend,fe-react,tool,Next.js,https://nextjs.org,unknown - check the site before reusing
+no,frontend,fe-react,tool,React Developer Tools,https://react.dev/learn/react-developer-tools,unknown - check the site before reusing
+no,frontend,fe-react,tool,Tailwind CSS,https://tailwindcss.com,unknown - check the site before reusing
+no,frontend,fe-react,resource,React: Learn,https://react.dev/learn,unknown - check the site before reusing
+no,frontend,fe-react,resource,Full Stack Open,https://fullstackopen.com,unknown - check the site before reusing
+no,frontend,fe-react,resource,Next.js Learn,https://nextjs.org/learn,unknown - check the site before reusing
+no,frontend,fe-build-tools,tool,Vite,https://vite.dev,unknown - check the site before reusing
+no,frontend,fe-build-tools,tool,npm,https://www.npmjs.com,unknown - check the site before reusing
+no,frontend,fe-build-tools,tool,pnpm,https://pnpm.io,unknown - check the site before reusing
+no,frontend,fe-build-tools,tool,GitHub,https://github.com,unknown - check the site before reusing
+no,frontend,fe-build-tools,resource,Vite Guide,https://vite.dev/guide,unknown - check the site before reusing
+no,frontend,fe-build-tools,resource,npm Docs,https://docs.npmjs.com,unknown - check the site before reusing
+no,frontend,fe-build-tools,resource,roadmap.sh Frontend,https://roadmap.sh/frontend,unknown - check the site before reusing
+no,frontend,fe-rendering,tool,Lighthouse,https://developer.chrome.com/docs/lighthouse,unknown - check the site before reusing
+no,frontend,fe-rendering,tool,WebPageTest,https://www.webpagetest.org,unknown - check the site before reusing
+no,frontend,fe-rendering,tool,Firefox Developer Tools,https://firefox-source-docs.mozilla.org/devtools-user/,unknown - check the site before reusing
+no,frontend,fe-rendering,resource,web.dev Learn Performance,https://web.dev/learn/performance,unknown - check the site before reusing
+no,frontend,fe-rendering,resource,Core Web Vitals,https://web.dev/articles/vitals,unknown - check the site before reusing
+no,frontend,fe-rendering,resource,How Browsers Work,https://web.dev/articles/howbrowserswork,unknown - check the site before reusing
+no,frontend,fe-hosting,tool,Vercel,https://vercel.com,unknown - check the site before reusing
+no,frontend,fe-hosting,tool,Netlify,https://www.netlify.com,unknown - check the site before reusing
+no,frontend,fe-hosting,tool,GitHub Pages,https://pages.github.com,unknown - check the site before reusing
+no,frontend,fe-hosting,tool,Cloudflare Pages,https://pages.cloudflare.com,unknown - check the site before reusing
+no,frontend,fe-hosting,resource,HTTP Caching,https://web.dev/articles/http-cache,unknown - check the site before reusing
+no,frontend,fe-hosting,resource,Vercel Docs,https://vercel.com/docs,unknown - check the site before reusing
+no,rag,rag-ingest,tool,PyMuPDF,https://pymupdf.readthedocs.io,unknown - check the site before reusing
+no,rag,rag-ingest,tool,python-docx,https://python-docx.readthedocs.io,unknown - check the site before reusing
+no,rag,rag-ingest,tool,python-pptx,https://python-pptx.readthedocs.io,unknown - check the site before reusing
+no,rag,rag-ingest,tool,RapidOCR,https://github.com/RapidAI/RapidOCR,unknown - check the site before reusing
+no,rag,rag-ingest,resource,LangChain Docs,https://docs.langchain.com,unknown - check the site before reusing
+no,rag,rag-chunk,tool,tiktoken,https://github.com/openai/tiktoken,unknown - check the site before reusing
+no,rag,rag-chunk,resource,Pinecone: Chunking Strategies,https://www.pinecone.io/learn/chunking-strategies/,unknown - check the site before reusing
+no,rag,rag-embed,tool,FastEmbed,https://qdrant.github.io/fastembed/,unknown - check the site before reusing
+no,rag,rag-embed,tool,sentence-transformers,https://www.sbert.net,unknown - check the site before reusing
+no,rag,rag-embed,tool,Hugging Face,https://huggingface.co,unknown - check the site before reusing
+no,rag,rag-embed,tool,BGE base model,https://huggingface.co/BAAI/bge-base-en-v1.5,unknown - check the site before reusing
+no,rag,rag-embed,resource,Hugging Face Learn,https://huggingface.co/learn,unknown - check the site before reusing
+no,rag,rag-embed,resource,MTEB Leaderboard,https://huggingface.co/spaces/mteb/leaderboard,unknown - check the site before reusing
+no,rag,rag-retrieve,tool,Qdrant,https://qdrant.tech,unknown - check the site before reusing
+no,rag,rag-retrieve,tool,rank-bm25,https://github.com/dorianbrown/rank_bm25,unknown - check the site before reusing
+no,rag,rag-retrieve,tool,Chroma,https://www.trychroma.com,unknown - check the site before reusing
+no,rag,rag-retrieve,tool,pgvector,https://github.com/pgvector/pgvector,unknown - check the site before reusing
+no,rag,rag-retrieve,resource,Qdrant Documentation,https://qdrant.tech/documentation/,unknown - check the site before reusing
+no,rag,rag-retrieve,resource,"RAG paper (Lewis et al., 2020)",https://arxiv.org/abs/2005.11401,unknown - check the site before reusing
+no,rag,rag-retrieve,resource,Okapi BM25,https://en.wikipedia.org/wiki/Okapi_BM25,unknown - check the site before reusing
+no,rag,rag-grade,tool,LangGraph,https://langchain-ai.github.io/langgraph/,unknown - check the site before reusing
+no,rag,rag-grade,tool,LiteLLM,https://docs.litellm.ai,unknown - check the site before reusing
+no,rag,rag-grade,tool,Ollama,https://ollama.com,unknown - check the site before reusing
+no,rag,rag-grade,tool,Groq API,https://console.groq.com,unknown - check the site before reusing
+no,rag,rag-grade,tool,Gemini API,https://ai.google.dev,unknown - check the site before reusing
+no,rag,rag-grade,resource,Corrective RAG paper,https://arxiv.org/abs/2401.15884,unknown - check the site before reusing
+no,rag,rag-answer,tool,RAGAS,https://docs.ragas.io,unknown - check the site before reusing
+no,rag,rag-answer,tool,Hugging Face Datasets,https://huggingface.co/datasets,unknown - check the site before reusing
+no,rag,rag-answer,tool,pytest,https://docs.pytest.org,unknown - check the site before reusing
+no,ai-tools,ai-chat-assistants,tool,ChatGPT,https://chatgpt.com,unknown - check the site before reusing
+no,ai-tools,ai-chat-assistants,tool,Claude,https://claude.ai,unknown - check the site before reusing
+no,ai-tools,ai-chat-assistants,tool,Gemini,https://gemini.google.com,unknown - check the site before reusing
+no,ai-tools,ai-chat-assistants,tool,Perplexity,https://www.perplexity.ai,unknown - check the site before reusing
+no,ai-tools,ai-chat-assistants,tool,Microsoft Copilot,https://copilot.microsoft.com,unknown - check the site before reusing
+no,ai-tools,ai-chat-assistants,resource,Prompt engineering overview,https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview,unknown - check the site before reusing
+no,ai-tools,ai-chat-assistants,resource,Learn Prompting,https://learnprompting.org,unknown - check the site before reusing
+no,ai-tools,ai-open-models,tool,Llama (Meta),https://www.llama.com,unknown - check the site before reusing
+no,ai-tools,ai-open-models,tool,Qwen,https://huggingface.co/Qwen,unknown - check the site before reusing
+no,ai-tools,ai-open-models,tool,Gemma,https://ai.google.dev/gemma,unknown - check the site before reusing
+no,ai-tools,ai-open-models,tool,Mistral,https://mistral.ai,unknown - check the site before reusing
+no,ai-tools,ai-open-models,tool,DeepSeek,https://huggingface.co/deepseek-ai,unknown - check the site before reusing
+no,ai-tools,ai-open-models,resource,Llama FAQ and licence questions,https://developer.meta.com/ai/faq/,unknown - check the site before reusing
+no,ai-tools,ai-open-models,resource,Open Source AI Definition,https://opensource.org/ai,unknown - check the site before reusing
+no,ai-tools,ai-hugging-face,tool,transformers,https://huggingface.co/docs/transformers,unknown - check the site before reusing
+no,ai-tools,ai-hugging-face,tool,Spaces,https://huggingface.co/spaces,unknown - check the site before reusing
+no,ai-tools,ai-hugging-face,tool,Inference Providers,https://huggingface.co/docs/inference-providers,unknown - check the site before reusing
+no,ai-tools,ai-hugging-face,resource,Hub documentation,https://huggingface.co/docs/hub,unknown - check the site before reusing
+no,ai-tools,ai-hugging-face,resource,Pricing,https://huggingface.co/pricing,unknown - check the site before reusing
+no,ai-tools,ai-local-runners,tool,LM Studio,https://lmstudio.ai,unknown - check the site before reusing
+no,ai-tools,ai-local-runners,tool,llama.cpp,https://github.com/ggml-org/llama.cpp,unknown - check the site before reusing
+no,ai-tools,ai-local-runners,tool,vLLM,https://github.com/vllm-project/vllm,unknown - check the site before reusing
+no,ai-tools,ai-local-runners,resource,Ollama model library,https://ollama.com/library,unknown - check the site before reusing
+no,ai-tools,ai-local-runners,resource,Ollama on GitHub,https://github.com/ollama/ollama,unknown - check the site before reusing
+no,ai-tools,ai-llm-apis,tool,OpenAI API,https://platform.openai.com,unknown - check the site before reusing
+no,ai-tools,ai-llm-apis,tool,Claude API,https://docs.claude.com,unknown - check the site before reusing
+no,ai-tools,ai-llm-apis,tool,OpenRouter,https://openrouter.ai,unknown - check the site before reusing
+no,ai-tools,ai-llm-apis,resource,Gemini API docs,https://ai.google.dev/gemini-api/docs,unknown - check the site before reusing
+no,ai-tools,ai-coding-assistants,tool,GitHub Copilot,https://github.com/features/copilot,unknown - check the site before reusing
+no,ai-tools,ai-coding-assistants,tool,Cursor,https://www.cursor.com,unknown - check the site before reusing
+no,ai-tools,ai-coding-assistants,tool,Google Antigravity,https://antigravity.google,unknown - check the site before reusing
+no,ai-tools,ai-coding-assistants,tool,Continue,https://www.continue.dev,unknown - check the site before reusing
+no,ai-tools,ai-coding-assistants,resource,GitHub Copilot docs,https://docs.github.com/copilot,unknown - check the site before reusing
+no,ai-tools,ai-frameworks,tool,LlamaIndex,https://www.llamaindex.ai,unknown - check the site before reusing
+no,ai-tools,ai-frameworks,tool,Haystack,https://haystack.deepset.ai,unknown - check the site before reusing
+no,ai-tools,ai-vector-db,tool,FAISS,https://github.com/facebookresearch/faiss,unknown - check the site before reusing
+no,ai-tools,ai-vector-db,tool,Pinecone,https://www.pinecone.io,unknown - check the site before reusing
+no,ai-tools,ai-finetune-eval,tool,PEFT,https://github.com/huggingface/peft,unknown - check the site before reusing
+no,ai-tools,ai-finetune-eval,tool,TRL,https://github.com/huggingface/trl,unknown - check the site before reusing
+no,ai-tools,ai-finetune-eval,tool,Unsloth,https://github.com/unslothai/unsloth,unknown - check the site before reusing
+no,ai-tools,ai-finetune-eval,tool,Langfuse,https://langfuse.com,unknown - check the site before reusing
+no,ai-tools,ai-finetune-eval,resource,PEFT documentation,https://huggingface.co/docs/peft,unknown - check the site before reusing
+no,ai-tools,ai-media,tool,Whisper,https://github.com/openai/whisper,unknown - check the site before reusing
+no,ai-tools,ai-media,tool,Diffusers,https://huggingface.co/docs/diffusers,unknown - check the site before reusing
+no,ai-tools,ai-media,tool,ComfyUI,https://github.com/comfyanonymous/ComfyUI,unknown - check the site before reusing
+no,ai-tools,ai-media,tool,ElevenLabs,https://elevenlabs.io,unknown - check the site before reusing
+no,ai-tools,ai-media,tool,Midjourney,https://www.midjourney.com,unknown - check the site before reusing
