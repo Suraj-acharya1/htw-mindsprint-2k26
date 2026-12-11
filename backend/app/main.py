@@ -87,6 +87,7 @@ from app.agent.llm_router import (
     sanitize_error_message,
 )
 from app.config import Settings
+from app.learn import register_learn_routes
 from app.db.sqlite_store import SQLiteStore
 from app.ingestion.chunker import PagePinnedChunker
 from app.ingestion.indexer import (
@@ -2173,6 +2174,8 @@ def create_app(
             "remaining": None if using_byok else max(0, FREE_DAILY_QUOTA - used),
             "using_byok": using_byok,
         }
+
+    register_learn_routes(app, limiter=limiter, cfg=cfg, get_current_user=get_current_user)
 
     @app.get("/health", response_model=HealthResponse)
     async def health_check() -> HealthResponse:

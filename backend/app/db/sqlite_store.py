@@ -480,6 +480,25 @@ class SQLiteStore:
                     messages_json TEXT NOT NULL,
                     created_at TEXT NOT NULL
                 );
+
+                CREATE TABLE IF NOT EXISTS htw_progress (
+                    user_id TEXT NOT NULL,
+                    node_id TEXT NOT NULL,
+                    completed_at TEXT NOT NULL,
+                    PRIMARY KEY (user_id, node_id)
+                );
+
+                CREATE TABLE IF NOT EXISTS htw_quiz_attempts (
+                    attempt_id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    topic_id TEXT NOT NULL,
+                    score INTEGER NOT NULL,
+                    total INTEGER NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_htw_quiz_user
+                    ON htw_quiz_attempts(user_id, created_at DESC);
                 """
             )
 
@@ -1890,6 +1909,99 @@ class SQLiteStore:
             for r in rows
         ]
 
+
+    # ---- HTW Learn: progress, quiz attempts, tutor usage ----
+
+    def mark_learn_progress(self, user_id: str, node_id: str) -> None:
+        """Idempotent: a node is completed once per user."""
+        now = datetime.now(timezone.utc).isoformat()
+        with self._connect() as conn:
+            exists = conn.execute(
+                "SELECT 1 FROM htw_progress WHERE user_id = ? AND node_id = ?",
+                (user_id, node_id),
+            ).fetchone()
+            if exists is None:
+                conn.execute(
+                    "INSERT INTO htw_progress (user_id, node_id, completed_at) VALUES (?, ?, ?)",
+                    (user_id, node_id, now),
+                )
+
+    def list_learn_progress(self, user_id: str) -> list[str]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT node_id FROM htw_progress WHERE user_id = ? ORDER BY completed_at ASC",
+                (user_id,),
+            ).fetchall()
+        return [str(r["node_id"]) for r in rows]
+
+    def add_learn_quiz_attempt(
+        self, user_id: str, topic_id: str, score: int, total: int
+    ) -> dict[str, Any]:
+        attempt_id = str(uuid.uuid4())
+        created_at = datetime.now(timezone.utc).isoformat()
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO htw_quiz_attempts (attempt_id, user_id, topic_id, score, total, created_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (attempt_id, user_id, topic_id, int(score), int(total), created_at),
+            )
+        return {"attempt_id": attempt_id, "topic_id": topic_id, "score": score, "total": total, "created_at": created_at}
+
+    def list_learn_quiz_attempts(self, user_id: str, limit: int = 200) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT attempt_id, topic_id, score, total, created_at
+                FROM htw_quiz_attempts WHERE user_id = ?
+                ORDER BY created_at DESC LIMIT ?
+                """,
+                (user_id, int(limit)),
+            ).fetchall()
+        return [
+            {
+                "attempt_id": str(r["attempt_id"]),
+                "topic_id": str(r["topic_id"]),
+                "score": int(r["score"]),
+                "total": int(r["total"]),
+                "created_at": str(r["created_at"]),
+            }
+            for r in rows
+        ]
+
+    def count_learn_asks_today(self, user_id: str) -> int:
+        """Tutor questions today (UTC). Uses its own activity type so it never eats the StudyRAG quota."""
+        today_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        with self._connect() as conn:
+            row = conn.execute(
+                """
+                SELECT COUNT(*) AS cnt FROM study_activity
+                WHERE user_id = ? AND activity_type = 'learn_ask' AND created_at >= ?
+                """,
+                (user_id, today_prefix),
+            ).fetchone()
+        return int(row["cnt"] or 0) if row is not None else 0
+
+    def list_learn_recent_questions(self, user_id: str, limit: int = 5) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT topic, subject, score, metadata_json, created_at FROM study_activity
+                WHERE user_id = ? AND activity_type = 'learn_ask'
+                ORDER BY created_at DESC LIMIT ?
+                """,
+                (user_id, int(limit)),
+            ).fetchall()
+        out = []
+        for r in rows:
+            try:
+                meta = json.loads(r["metadata_json"] or "{}")
+            except ValueError:
+                meta = {}
+            out.append({"question": str(r["topic"] or ""), "topic_id": meta.get("topic_id"),
+                        "grounded": bool(meta.get("grounded")), "created_at": str(r["created_at"])})
+        return out
 
     def get_daily_quota_usage(self, user_id: str) -> int:
         """Count today's UTC LLM requests (chat, flashcards, quiz) for free-tier daily quota."""

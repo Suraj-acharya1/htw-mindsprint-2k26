@@ -200,3 +200,20 @@ CREATE INDEX IF NOT EXISTS idx_activity_user ON study_activity(user_id, created_
 CREATE INDEX IF NOT EXISTS idx_reviews_user_due ON flashcard_reviews(user_id, next_review_at);
 CREATE INDEX IF NOT EXISTS idx_quiz_user ON quiz_sessions(user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_feedback_user ON feedback(user_id, created_at);
+
+-- HTW Learn module (created automatically by the backend; listed here for Supabase users)
+CREATE TABLE IF NOT EXISTS htw_progress (
+  user_id TEXT NOT NULL,
+  node_id TEXT NOT NULL,
+  completed_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, node_id)
+);
+CREATE TABLE IF NOT EXISTS htw_quiz_attempts (
+  attempt_id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  topic_id TEXT NOT NULL,
+  score INTEGER NOT NULL,
+  total INTEGER NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_htw_quiz_user ON htw_quiz_attempts(user_id, created_at);

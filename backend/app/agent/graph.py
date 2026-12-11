@@ -78,6 +78,7 @@ class AgentState(TypedDict):
     answer: str
     citations: list[dict[str, Any]]
     model_used: Optional[str]
+    not_found_message: str
 
 
 def _parse_json_object(text: str) -> Optional[dict[str, Any]]:
@@ -919,15 +920,16 @@ class AgenticRAGGraph:
         configurable = config.get("configurable") or {}
         on_token: Optional[Callable[[str], Awaitable[None]]] = configurable.get("on_token")
 
+        not_found = state.get("not_found_message") or NOT_FOUND_MESSAGE
         passages = state.get("passages") or []
         strict = state.get("strict_grounding", True)
         allow_external = state.get("allow_external", False) or (not strict)
 
         if (not passages or (strict and not state.get("is_relevant"))) and not allow_external:
             if on_token is not None:
-                await on_token(NOT_FOUND_MESSAGE)
+                await on_token(not_found)
             return {
-                "answer": NOT_FOUND_MESSAGE,
+                "answer": not_found,
                 "citations": [],
                 "model_used": None,
             }
@@ -963,18 +965,18 @@ class AgenticRAGGraph:
                     "the uploaded documents only partially answer the question or the user asked for external resources, "
                     'add a clearly labeled "## Supplemental Explanation (External Resources)" section containing '
                     "well-structured general conceptual answers kept strictly distinct from PDF-cited facts. "
-                    f'Never refuse with "{NOT_FOUND_MESSAGE}".'
+                    f'Never refuse with "{not_found}".'
                 )
             else:
                 grounding_instruction = (
                     "No matching passages were retrieved from the uploaded documents. Explicitly state that no "
                     "direct match was found in the uploaded files, and then provide a helpful, clearly labeled "
                     '"## Supplemental Explanation (External Resources)" answering the user\'s question clearly. '
-                    f'Do NOT stop at "{NOT_FOUND_MESSAGE}".'
+                    f'Do NOT stop at "{not_found}".'
                 )
         else:
             grounding_instruction = (
-                f'If the provided sources do not contain the answer, respond exactly with: "{NOT_FOUND_MESSAGE}"'
+                f'If the provided sources do not contain the answer, respond exactly with: "{not_found}"'
             )
 
         system_prompt = (
@@ -1040,8 +1042,8 @@ class AgenticRAGGraph:
                 model_used = chunk.model
                 chunks.append(chunk.token)
                 await on_token(chunk.token)
-            answer = "".join(chunks).strip() or NOT_FOUND_MESSAGE
-            if answer == NOT_FOUND_MESSAGE:
+            answer = "".join(chunks).strip() or not_found
+            if answer == not_found:
                 citations = []
             return {"answer": answer, "citations": citations, "model_used": model_used}
 
@@ -1053,8 +1055,8 @@ class AgenticRAGGraph:
             max_tokens=4096,
             preferred_provider=state.get("provider"),
         )
-        answer = res.content.strip() or NOT_FOUND_MESSAGE
-        if answer == NOT_FOUND_MESSAGE:
+        answer = res.content.strip() or not_found
+        if answer == not_found:
             citations = []
         return {"answer": answer, "citations": citations, "model_used": res.model}
 
@@ -1070,6 +1072,7 @@ class AgenticRAGGraph:
         study_mode: Literal["study", "exam", "eli5"] = "study",
         strict_grounding: bool = True,
         user_id: Optional[str] = None,
+        not_found_message: Optional[str] = None,
     ) -> AsyncIterator[tuple[str, dict[str, Any]]]:
         """
         Execute the LangGraph agent and yield SSE events:
@@ -1117,6 +1120,7 @@ class AgenticRAGGraph:
             "answer": "",
             "citations": [],
             "model_used": None,
+            "not_found_message": not_found_message or NOT_FOUND_MESSAGE,
         }
 
         final_state: dict[str, Any] = dict(initial_state)
