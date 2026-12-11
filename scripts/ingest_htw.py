@@ -25,6 +25,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = ROOT / 'content' / 'sources'
 SUBJECT_NAMES = {'frontend': 'HTW Frontend', 'rag': 'HTW RAG', 'ai-tools': 'HTW AI Tools'}
 TIMEOUT = 120
+# Free-tier hosts embed slowly (CPU, cold model). Raise with HTW_JOB_TIMEOUT=1200 if needed.
+JOB_TIMEOUT = int(os.environ.get('HTW_JOB_TIMEOUT', '900'))
 
 
 def die(msg):
@@ -60,7 +62,7 @@ def existing_names(headers, subject):
 
 
 def wait_for_job(headers, job_id, name):
-    deadline = time.time() + 300
+    deadline = time.time() + JOB_TIMEOUT
     while time.time() < deadline:
         r = requests.get(f'{API}/upload/status/{job_id}', headers=headers, timeout=TIMEOUT)
         if r.status_code == 200:
@@ -71,7 +73,7 @@ def wait_for_job(headers, job_id, name):
                 print(f'  FAILED: {name}')
                 return False
         time.sleep(2)
-    print(f'  Timed out waiting for {name}')
+    print(f'  Timed out waiting for {name} after {JOB_TIMEOUT}s (it may still finish on the server; re-run later, finished files are skipped)')
     return False
 
 

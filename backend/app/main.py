@@ -106,6 +106,8 @@ from app.ingestion.parser import (
 )
 from app.retrieval.reranker import CrossEncoderReranker, RerankerScorer
 
+logger = logging.getLogger(__name__)
+
 
 class UploadResponse(BaseModel):
     doc_id: str
