@@ -1,0 +1,174 @@
+/* Radial Hub theme: follows the app's existing [data-theme] switch (dark | light).
+   Import once, for example at the top of the hub component: import './hub.css';
+   Tailwind 4 is already loaded by globals.css (@import "tailwindcss"). */
+
+[data-theme='dark'] {
+  --hub-bg: #06080e;
+  --hub-text: #f4f6fb;
+  --hub-muted: #94a3b8;
+  --hub-faint: #475569;              /* decorative only, never for text */
+  --hub-glass-bg: rgba(15, 23, 42, 0.72);
+  --hub-glass-border: rgba(255, 255, 255, 0.08);
+  --hub-glass-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+  --hub-grid-dot: rgba(148, 163, 184, 0.16);
+  --hub-line: rgba(148, 163, 184, 0.25);
+  --hub-line-dim: rgba(148, 163, 184, 0.16);
+  --hub-chip-bg: rgba(0, 0, 0, 0.4);
+  --hub-chip-border: rgba(255, 255, 255, 0.05);
+  --hub-seg-active-bg: rgba(255, 255, 255, 0.12);
+  --hub-row-bg: rgba(255, 255, 255, 0.03);
+  --hub-row-border: rgba(255, 255, 255, 0.07);
+
+  --hub-accent: #f97316;             /* fills, glows */
+  --hub-accent-text: #fdba74;        /* text on dark */
+  --hub-cyan: #22d3ee;
+  --hub-cyan-text: #67e8f9;
+  --hub-green: #34d399;
+  --hub-green-text: #34d399;
+  --hub-red: #f43f5e;
+  --hub-red-text: #fb7185;
+  --hub-amber: #f59e0b;
+  --hub-amber-text: #fbbf24;
+  --on-fill: #06080e;                /* text on gradient or colour fills */
+
+  --hub-bubble-bg: rgba(15, 23, 42, 0.86);
+  --hub-bubble-border: rgba(255, 255, 255, 0.12);
+  --hub-bubble-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --hub-bubble-selected-bg: rgba(30, 20, 18, 0.92);
+  --hub-dim-opacity: 0.48;
+  --hub-core-bg: radial-gradient(circle at 30% 30%, rgba(249, 115, 22, 0.25), rgba(15, 23, 42, 0.92) 70%);
+
+  --hub-zone-bg: rgba(6, 8, 14, 0.68);
+  --hub-zone-border: rgba(255, 255, 255, 0.08);
+  --hub-zone-active-bg: rgba(14, 28, 42, 0.85);
+  --hub-zone-ok-bg: rgba(6, 32, 26, 0.85);
+  --hub-zone-err-bg: rgba(45, 10, 20, 0.85);
+  --hub-zone-warn-bg: rgba(42, 28, 8, 0.85);
+  --hub-break-bg: rgba(244, 63, 94, 0.06);
+  --hub-break-border: rgba(244, 63, 94, 0.25);
+
+  --hub-glow-1: rgba(79, 70, 229, 0.15);
+  --hub-glow-2: rgba(249, 115, 22, 0.12);
+  --hub-glow-3: rgba(6, 182, 212, 0.1);
+  --hub-glow-4: rgba(16, 185, 129, 0.1);
+}
+
+[data-theme='light'] {
+  --hub-bg: #f4f6fb;
+  --hub-text: #0b1020;
+  --hub-muted: #475569;
+  --hub-faint: #94a3b8;
+  --hub-glass-bg: rgba(255, 255, 255, 0.78);
+  --hub-glass-border: rgba(15, 23, 42, 0.1);
+  --hub-glass-shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  --hub-grid-dot: rgba(71, 85, 105, 0.18);
+  --hub-line: rgba(71, 85, 105, 0.3);
+  --hub-line-dim: rgba(71, 85, 105, 0.18);
+  --hub-chip-bg: rgba(15, 23, 42, 0.06);
+  --hub-chip-border: rgba(15, 23, 42, 0.08);
+  --hub-seg-active-bg: #ffffff;
+  --hub-row-bg: rgba(15, 23, 42, 0.03);
+  --hub-row-border: rgba(15, 23, 42, 0.09);
+
+  --hub-accent: #ea580c;
+  --hub-accent-text: #c2410c;
+  --hub-cyan: #0891b2;
+  --hub-cyan-text: #0e7490;
+  --hub-green: #059669;
+  --hub-green-text: #047857;
+  --hub-red: #e11d48;
+  --hub-red-text: #be123c;
+  --hub-amber: #d97706;
+  --hub-amber-text: #b45309;
+  --on-fill: #ffffff;
+
+  --hub-bubble-bg: rgba(255, 255, 255, 0.92);
+  --hub-bubble-border: rgba(15, 23, 42, 0.12);
+  --hub-bubble-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --hub-bubble-selected-bg: #ffedd5;
+  --hub-dim-opacity: 0.6;
+  --hub-core-bg: radial-gradient(circle at 30% 30%, rgba(251, 146, 60, 0.38), rgba(255, 255, 255, 0.96) 70%);
+
+  --hub-zone-bg: rgba(255, 255, 255, 0.85);
+  --hub-zone-border: rgba(15, 23, 42, 0.12);
+  --hub-zone-active-bg: rgba(8, 145, 178, 0.09);
+  --hub-zone-ok-bg: rgba(5, 150, 105, 0.1);
+  --hub-zone-err-bg: rgba(225, 29, 72, 0.08);
+  --hub-zone-warn-bg: rgba(217, 119, 6, 0.1);
+  --hub-break-bg: rgba(225, 29, 72, 0.05);
+  --hub-break-border: rgba(225, 29, 72, 0.28);
+
+  --hub-glow-1: rgba(79, 70, 229, 0.1);
+  --hub-glow-2: rgba(249, 115, 22, 0.1);
+  --hub-glow-3: rgba(6, 182, 212, 0.08);
+  --hub-glow-4: rgba(16, 185, 129, 0.08);
+}
+
+/* The terminal stays dark in BOTH themes, like a real terminal. */
+.hub-terminal {
+  --term-bg: #04060a;
+  --term-border: rgba(255, 255, 255, 0.1);
+  --term-text: #cbd5e1;
+  --term-muted: #94a3b8;
+  --term-ok: #34d399;
+  --term-info: #67e8f9;
+  --term-warn: #fbbf24;
+  --term-err: #fb7185;
+  background: var(--term-bg);
+  border: 1px solid var(--term-border);
+  color: var(--term-text);
+}
+
+.hub-root { background: var(--hub-bg); color: var(--hub-text); }
+.hub-grid { background-image: radial-gradient(var(--hub-grid-dot) 1px, transparent 1px); background-size: 24px 24px; }
+
+.hub-glass {
+  background: var(--hub-glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--hub-glass-border);
+  box-shadow: var(--hub-glass-shadow);
+}
+
+.hub-core {
+  background: var(--hub-core-bg);
+  border: 1.5px solid color-mix(in srgb, var(--hub-accent) 55%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--hub-accent) 8%, transparent), 0 0 42px color-mix(in srgb, var(--hub-accent) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+.hub-core:hover { transform: scale(1.06); box-shadow: 0 0 0 10px color-mix(in srgb, var(--hub-accent) 12%, transparent), 0 0 54px color-mix(in srgb, var(--hub-accent) 42%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+
+.hub-bubble {
+  position: absolute; top: 50%; left: 50%;
+  background: var(--hub-bubble-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--hub-bubble-border);
+  box-shadow: var(--hub-bubble-shadow);
+  transition: transform 0.52s cubic-bezier(0.34, 1.48, 0.64, 1), opacity 0.32s ease, border-color 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.hub-bubble:hover { border-color: color-mix(in srgb, var(--hub-cyan) 65%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--hub-cyan) 28%, transparent); z-index: 25; }
+.hub-bubble.is-selected { border-color: var(--hub-accent) !important; background: var(--hub-bubble-selected-bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hub-accent) 25%, transparent), 0 0 36px color-mix(in srgb, var(--hub-accent) 45%, transparent) !important; z-index: 30; }
+.hub-bubble.is-dimmed { opacity: var(--hub-dim-opacity); filter: saturate(0.7); }
+.hub-bubble.is-dimmed:hover { opacity: 0.95; filter: saturate(1); }
+
+.hub-line { stroke-dasharray: 240; stroke-dashoffset: 240; transition: stroke-dashoffset 0.48s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease, stroke-opacity 0.25s ease; }
+.hub-line.is-open { stroke-dashoffset: 0; }
+
+.hub-zone { background: var(--hub-zone-bg); border: 1px solid var(--hub-zone-border); transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease; }
+.hub-zone.is-active { border-color: color-mix(in srgb, var(--hub-cyan) 75%, transparent); box-shadow: 0 0 20px color-mix(in srgb, var(--hub-cyan) 22%, transparent); background: var(--hub-zone-active-bg); }
+.hub-zone.is-ok { border-color: color-mix(in srgb, var(--hub-green) 85%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--hub-green) 28%, transparent); background: var(--hub-zone-ok-bg); }
+.hub-zone.is-err { border-color: color-mix(in srgb, var(--hub-red) 90%, transparent); box-shadow: 0 0 24px color-mix(in srgb, var(--hub-red) 35%, transparent); background: var(--hub-zone-err-bg); }
+.hub-zone.is-warn { border-color: color-mix(in srgb, var(--hub-amber) 90%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--hub-amber) 30%, transparent); background: var(--hub-zone-warn-bg); }
+
+.hub-packet { transition: left 0.65s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
+
+@keyframes hubShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+.hub-shake { animation: hubShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@keyframes hubPulseRing { 0% { transform: scale(0.95); opacity: 0.7; } 70% { transform: scale(1.22); opacity: 0; } 100% { transform: scale(1.22); opacity: 0; } }
+.hub-pulse-ring { animation: hubPulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-pulse-ring, .hub-shake { animation: none; }
+  .hub-bubble, .hub-line, .hub-packet, .hub-core, .hub-zone { transition: none; }
+}

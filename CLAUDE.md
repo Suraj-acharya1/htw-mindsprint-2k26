@@ -36,6 +36,8 @@ Invariants: retrieval is isolated per user via Qdrant payload filters `user_id` 
 
 **Frontend (`frontend/src`)** is a single-page app: `app/page.tsx` switches `activeView` (dashboard | chat | flashcards). Components are in `components/`, the API client in `lib/api.ts`, shared types in `types/rag.ts`. Theming uses CSS variables in `app/globals.css` toggled via `data-theme`; use only existing variables and honour `prefers-reduced-motion`.
 
+**HTW Learn content** lives in `content/` (seed `learn_seed.json`, library docs in `content/sources/`, eval set). `backend/content/` is a **manual mirror** that Render and Docker use, because only `backend/` is deployed. Change both. The node library documents are generated from the seed (`scripts/generate_docs.py`); regenerate only the node docs, because the script also rewrites the licence manifest. The Learn UI is in `frontend/src/components/learn/`, and the Git hub is in `learn/hub/` (themed by `hub.css`, reached from the Learn home card).
+
 **Tests** in `backend/tests` are named by sprint/feature (`test_upgrade_sprint1–3`, `test_production_fixes`, etc.).
 
 **`ml_finetuning/`** is a separate offline pipeline (dataset build, embedding/QLoRA fine-tuning, RAGAS eval) with its own `requirements.txt` and README.
