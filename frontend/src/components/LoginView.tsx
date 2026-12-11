@@ -186,10 +186,10 @@ export function LoginView({
             <Sparkles className="h-5 w-5" />
           </div>
           <h1 className="font-serif-display text-2xl sm:text-3xl font-normal tracking-tight text-[var(--text-primary)]">
-            StudyRAG
+            HTW
           </h1>
           <p className="mt-1.5 text-xs text-[var(--text-muted)]">
-            Your private, citation-grounded AI study workspace
+            You Know How Things Work: learn with a cited AI tutor
           </p>
         </div>
 

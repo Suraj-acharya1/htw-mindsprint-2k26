@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "StudyRAG — Personal AI Study Workspace",
+  title: "HTW — You Know How Things Work",
   description:
-    "Private multi-subject Agentic RAG study assistant with grounded citations, flashcards, and Supabase persistence.",
+    "Learn how frontend, RAG and AI tools work with interactive node maps, a cited tutor that admits when it doesn't know, and quizzes. Your own notes workspace is included.",
 };
 
 export default function RootLayout({

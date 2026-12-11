@@ -1,7 +1,7 @@
 {
-  "name": "StudyRAG · Multi-Subject AI Study Workspace",
-  "short_name": "StudyRAG",
-  "description": "Multi-subject Agentic RAG study workspace with grounded citations, flashcards, and personalized analytics.",
+  "name": "HTW · You Know How Things Work",
+  "short_name": "HTW",
+  "description": "Interactive node maps, a cited AI tutor and quizzes for frontend, RAG and AI tools, plus a private notes workspace.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

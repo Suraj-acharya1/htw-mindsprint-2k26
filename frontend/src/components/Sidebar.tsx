@@ -287,7 +287,7 @@ export function Sidebar({
           <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--accent-blue)]/15 text-[var(--accent-blue)]">
             <Sparkles className="h-3.5 w-3.5" />
           </span>
-          <span>StudyRAG</span>
+          <span>HTW</span>
         </button>
 
         <div className="flex items-center gap-1">

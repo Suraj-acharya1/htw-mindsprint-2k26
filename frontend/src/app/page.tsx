@@ -142,7 +142,7 @@ export default function HomePage() {
 
   const [activeView, setActiveView] = useState<
     "dashboard" | "chat" | "flashcards" | "learn"
-  >("dashboard");
+  >("learn"); // HTW lands on Learn; My Notes (chat), Dashboard and Flashcards are in the sidebar
   const [flashcardCards, setFlashcardCards] = useState<FlashcardItem[]>([]);
   const [flashcardLinks, setFlashcardLinks] = useState<TopicLinkItem[]>([]);
   const [flashcardGenerating, setFlashcardGenerating] = useState(false);
@@ -350,7 +350,7 @@ export default function HomePage() {
     saveAuthSession(session.access_token, session.user, rememberMe);
     resetUserState();
     setAuthUser(session.user);
-    setActiveView("dashboard");
+    setActiveView("learn");
     await loadUserScopedWorkspace(session.user);
   };
 
