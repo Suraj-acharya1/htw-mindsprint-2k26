@@ -177,6 +177,42 @@ export function NodeInspector({
                 <code>{node.code}</code>
               </pre>
             )}
+            {node.deep && (
+              <div className="space-y-3" aria-label={`Deep dive: ${node.name}`}>
+                <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">How it works, step by step</h3>
+                  <ol className="mt-2 space-y-2">
+                    {node.deep.how_it_works.map((step, i) => (
+                      <li key={i} className="flex gap-2.5 text-sm text-[var(--text-primary)]">
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--badge-info-bg)] text-[13px] font-semibold text-[var(--badge-info-text)]"
+                        >
+                          {i + 1}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+                <section className="rounded-2xl border border-[var(--badge-info-border)] bg-[var(--badge-info-bg)] p-3 text-sm text-[var(--text-primary)]">
+                  <h3 className="font-semibold">Why it matters</h3>
+                  <p className="mt-1">{node.deep.why_it_matters}</p>
+                </section>
+                <section className="rounded-2xl border border-[var(--badge-warn-border)] bg-[var(--badge-warn-bg)] p-3 text-sm text-[var(--text-primary)]">
+                  <h3 className="font-semibold">Common mistakes</h3>
+                  <ul className="mt-1 list-disc space-y-1 pl-5">
+                    {node.deep.common_mistakes.map((m, i) => (
+                      <li key={i}>{m}</li>
+                    ))}
+                  </ul>
+                </section>
+                <section className="rounded-2xl border border-[var(--badge-success-border)] bg-[var(--badge-success-bg)] p-3 text-sm text-[var(--text-primary)]">
+                  <h3 className="font-semibold">Try it yourself</h3>
+                  <p className="mt-1">{node.deep.try_it}</p>
+                </section>
+              </div>
+            )}
             {node.facts && (
               <dl className="grid gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-sm sm:grid-cols-2">
                 {FACT_LABELS.filter(([k]) => node.facts?.[k]).map(([k, label]) => (

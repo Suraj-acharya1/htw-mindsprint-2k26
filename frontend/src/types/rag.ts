@@ -426,6 +426,13 @@ export interface LearnLink {
   type?: string;
 }
 
+export interface LearnDeepDive {
+  how_it_works: string[];
+  why_it_matters: string;
+  common_mistakes: string[];
+  try_it: string;
+}
+
 export interface LearnNode {
   id: string;
   position: number;
@@ -434,6 +441,7 @@ export interface LearnNode {
   eli5: string;
   student: string;
   engineer: string;
+  deep?: LearnDeepDive;
   code?: string;
   facts?: Record<string, string>;
   tools: LearnLink[];
