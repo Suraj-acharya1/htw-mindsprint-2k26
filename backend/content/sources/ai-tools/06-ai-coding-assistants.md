@@ -13,6 +13,23 @@ It reads your open files, suggests completions, answers questions about your cod
 ## Engineer explanation
 Assistants build context from your repo (open files, search, embeddings, rules files such as AGENTS.md), send it to an LLM and apply the returned edits as diffs. Agent modes loop through plan, edit, run tests and read errors. Review diffs and keep secrets out of the context.
 
+## How it works, step by step
+1. The assistant gathers context from your project, such as open files, search results and rules files.
+2. It sends that context and your request to an LLM.
+3. The model returns code edits, which the tool shows as a diff for you to accept or reject.
+4. Agent modes repeat a loop: plan, edit, run the tests, read the errors and fix.
+
+## Why it matters
+They speed up routine work and exploration, but you stay responsible for understanding, reviewing and testing every change.
+
+## Common mistakes
+- Accepting large diffs without reading them.
+- Letting secrets or private code into the context.
+- Skipping tests because the code looks right.
+
+## Try it yourself
+Ask an assistant to explain one function in your project, then ask it to add a test, and review the diff line by line.
+
 ## Key facts
 - Role: A pair programmer built into your editor or terminal.
 - Why it was built: To remove repetitive coding work and speed up debugging and learning.

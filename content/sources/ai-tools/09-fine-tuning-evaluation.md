@@ -13,6 +13,23 @@ Fine-tuning updates a model on your own examples so it fits your domain. QLoRA d
 ## Engineer explanation
 LoRA trains low-rank adapter matrices while the base weights stay frozen, and QLoRA does it on a 4-bit quantised base. For RAG, fine-tuning the embedding model on query and passage pairs can raise Hit@k. Compare before and after on a held-out set with metrics such as faithfulness, context precision and Hit@k, and trace live calls with an observability tool.
 
+## How it works, step by step
+1. Fine-tuning continues training a model on your own examples, so it adapts to your task or style.
+2. LoRA trains small adapter matrices while the base weights stay frozen. QLoRA does this on a 4-bit base to save memory.
+3. For RAG you can fine-tune the embedding model on pairs of questions and passages.
+4. Evaluation compares before and after on a held-out set, using metrics such as faithfulness and Hit@k.
+
+## Why it matters
+Without a test set you cannot tell whether a change helped. Evaluation turns it feels better into evidence.
+
+## Common mistakes
+- Fine-tuning before trying better prompts or better retrieval.
+- Testing on the same data you trained on.
+- Reporting a score without saying how it was measured.
+
+## Try it yourself
+Write 10 questions with known answers for your own project and count how many your system gets right before and after one change.
+
 ## Key facts
 - Role: Tools to specialise a model and prove that it improved.
 - Why it was built: General models don’t know your domain, and ‘it seems better’ is not evidence.

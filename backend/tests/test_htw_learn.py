@@ -193,6 +193,30 @@ def test_topics_list_and_detail_hide_quiz_answers(learner) -> None:
     assert client.get("/learn/topics/nope", headers=h).status_code == 404
 
 
+def test_every_node_has_a_deep_dive_and_it_reaches_the_client(learner) -> None:
+    client, h = learner
+    for tid in ("frontend", "rag", "ai-tools"):
+        body = client.get(f"/learn/topics/{tid}", headers=h).json()
+        for n in body["nodes"]:
+            deep = n.get("deep")
+            assert deep, f"{n['id']} has no deep dive"
+            assert len(deep["how_it_works"]) >= 4 and all(s.strip() for s in deep["how_it_works"])
+            assert len(deep["common_mistakes"]) >= 3
+            assert deep["why_it_matters"].strip() and deep["try_it"].strip()
+            text = " ".join(deep["how_it_works"] + deep["common_mistakes"] + [deep["why_it_matters"], deep["try_it"]]).lower()
+            assert "://" not in text and "www." not in text, "deep dives must not contain links"
+
+
+def test_library_documents_include_the_deep_dive_sections() -> None:
+    # The tutor retrieves from these documents, so the new lessons must be in them.
+    node_docs = [p for p in (CONTENT / "sources").glob("*/*.md") if not p.name.startswith(("00-", "99-"))]
+    assert len(node_docs) == 22
+    for path in node_docs:
+        text = path.read_text(encoding="utf-8")
+        for heading in ("## How it works, step by step", "## Why it matters", "## Common mistakes", "## Try it yourself"):
+            assert heading in text, f"{path.name} lacks {heading}"
+
+
 def test_progress_is_idempotent_and_validated(learner) -> None:
     client, h = learner
     for _ in range(2):

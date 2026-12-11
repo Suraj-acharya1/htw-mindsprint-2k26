@@ -13,6 +13,23 @@ Image tools turn a text description into a picture. Speech tools turn audio into
 ## Engineer explanation
 Diffusion models start from noise and denoise step by step, guided by a text embedding. Whisper is an encoder-decoder transformer for speech recognition. Licences and ownership rules for generated content differ by tool and plan.
 
+## How it works, step by step
+1. Diffusion image models start from noise and remove it step by step, guided by your text prompt.
+2. Speech models such as Whisper turn audio into text, and text-to-speech models turn text into audio.
+3. Many run locally or through hosted tools, with different licences and terms of use.
+4. Outputs can look convincing while being wrong or biased.
+
+## Why it matters
+These tools can add pictures and voice to learning apps, but generated media needs honest labelling and attention to licences.
+
+## Common mistakes
+- Assuming generated content is free of copyright or licence limits.
+- Cloning a real person's voice or likeness without permission.
+- Presenting AI-generated media as real.
+
+## Try it yourself
+Transcribe a short voice note with a speech-to-text tool and check the transcript for mistakes.
+
 ## Key facts
 - Role: Generate and transcribe images, audio and video.
 - Why it was built: To make creative and accessibility work faster, such as captions, voice-overs and visuals.

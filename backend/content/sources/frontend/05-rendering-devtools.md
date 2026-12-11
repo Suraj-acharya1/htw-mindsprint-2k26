@@ -13,6 +13,23 @@ The browser builds the DOM and CSSOM, works out the size and position of every e
 ## Engineer explanation
 Style recalculation, layout, paint, composite. Changing layout properties triggers reflow, while transform and opacity can often be composited without layout. Core Web Vitals (LCP, INP, CLS) measure loading, responsiveness and visual stability.
 
+## How it works, step by step
+1. After parsing, the browser builds a render tree of the elements that are visible.
+2. Layout works out the size and position of every box. Paint draws the pixels for each layer.
+3. Compositing combines the layers, often on the GPU, into the final frame.
+4. Changing width or top forces layout again (a reflow). Changing transform or opacity can often skip layout and paint.
+
+## Why it matters
+The pipeline explains why some animations are smooth and others stutter, and what Core Web Vitals (LCP, INP, CLS) are measuring.
+
+## Common mistakes
+- Animating width, height or top instead of transform.
+- Reading layout values and writing styles in a loop, which forces repeated reflows.
+- Loading images without dimensions, so the page jumps as they arrive (layout shift).
+
+## Try it yourself
+In DevTools, open the Performance tab, record a page load and find the long layout and paint tasks. Then run Lighthouse and read the LCP and CLS results.
+
 ## Example code
 ```
 // Slow: reading and writing layout in a loop forces repeated reflow

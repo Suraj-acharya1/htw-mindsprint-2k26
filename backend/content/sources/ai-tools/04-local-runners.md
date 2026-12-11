@@ -13,6 +13,23 @@ Tools such as Ollama and LM Studio download a model, load it into memory and giv
 ## Engineer explanation
 Quantisation stores weights in fewer bits, such as 4-bit, to cut memory use. Runners built on llama.cpp load GGUF files on CPU or GPU and expose an OpenAI-compatible HTTP endpoint on localhost, so an app can switch between local and hosted models by changing a base URL.
 
+## How it works, step by step
+1. A runner such as Ollama or LM Studio downloads a model file and runs it on your CPU or GPU.
+2. Quantisation stores the weights in fewer bits, for example 4-bit, so the model fits in less memory.
+3. The runner offers a local HTTP endpoint, often compatible with the OpenAI API format.
+4. Your app can switch between a local and a hosted model by changing a base URL.
+
+## Why it matters
+Local models keep data on your machine, work offline and cost nothing per request, though they are usually slower and weaker than the largest hosted models.
+
+## Common mistakes
+- Choosing a model larger than your RAM or VRAM.
+- Expecting hosted-model quality from a small local model.
+- Exposing the local port to the network without protection.
+
+## Try it yourself
+Install a runner, pull a small model and ask it a question with your internet turned off.
+
 ## Key facts
 - Role: Software that downloads and runs language models locally.
 - Why it was built: So people can use AI privately, offline and without per-request fees.

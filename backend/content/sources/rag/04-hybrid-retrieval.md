@@ -13,6 +13,23 @@ Dense search finds chunks with similar meaning. BM25 keyword search finds exact 
 ## Engineer explanation
 RRF scores each document as the sum of 1 / (k + rank) across rankers, where k is commonly 60, so it needs no score calibration between dense and lexical retrievers. A cross-encoder reranker can then rescore the top candidates together with the query.
 
+## How it works, step by step
+1. Dense search finds chunks whose meaning is close to the question's embedding.
+2. Keyword search (BM25) finds chunks that share exact words, names and codes.
+3. Reciprocal Rank Fusion merges the two ranked lists into one, rewarding chunks that rank well in both.
+4. A cross-encoder reranker then reads the question together with each top candidate and orders them more precisely.
+
+## Why it matters
+Meaning search can miss exact identifiers, and keyword search can miss paraphrases. Combining them is more reliable than either alone.
+
+## Common mistakes
+- Using only dense search and missing acronyms and error codes.
+- Skipping reranking and passing noisy chunks to the model.
+- Retrieving too many chunks, which fills the context with irrelevant text.
+
+## Try it yourself
+Search for an exact error code and for a vague description of the same problem, once with each method, and compare the results.
+
 ## Example code
 ```
 def rrf(rankings, k=60):

@@ -13,6 +13,23 @@ Files such as PDFs, slides and Word documents are parsed into text. Page numbers
 ## Engineer explanation
 Parsers like PyMuPDF extract text blocks with page and layout metadata, and scanned pages go through OCR. Keeping structure (headings, tables) and page offsets at this stage decides how good citations can be later.
 
+## How it works, step by step
+1. A parser reads each file type (PDF, Word, PowerPoint, text) and extracts its text.
+2. It keeps structure such as headings, tables and page numbers, because citations later point back to them.
+3. Scanned pages have no text layer, so OCR (optical character recognition) reads the image instead.
+4. The cleaned text and its page offsets are stored, ready for chunking.
+
+## Why it matters
+Garbage in, garbage out: if the parser scrambles a table or drops page numbers, retrieval and citations suffer however good the model is.
+
+## Common mistakes
+- Ignoring scanned PDFs, which then produce empty text without any warning.
+- Throwing away page numbers, so answers cannot cite where they came from.
+- Extracting two-column pages in the wrong reading order.
+
+## Try it yourself
+Extract the text of a PDF that has a table and a scanned page. Check whether the table and the page numbers survived.
+
 ## Example code
 ```
 import pymupdf

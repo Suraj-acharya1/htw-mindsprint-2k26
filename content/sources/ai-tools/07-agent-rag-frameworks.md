@@ -13,6 +13,23 @@ They provide building blocks such as document loaders, text splitters, retriever
 ## Engineer explanation
 LangGraph passes a typed state between nodes with conditional edges, which suits retry loops like corrective RAG. Frameworks add abstraction and some lock-in, so keep your retrieval and prompts testable and thin.
 
+## How it works, step by step
+1. A framework gives you ready-made building blocks: model calls, prompts, tools, memory and retrieval.
+2. LangGraph models an agent as a graph of steps that pass a shared state, with conditional edges for decisions and retries.
+3. LlamaIndex and Haystack focus on loading data and building retrieval pipelines.
+4. You compose these blocks instead of writing every piece yourself.
+
+## Why it matters
+Frameworks save time on common patterns such as retrieval and agent loops, at the price of extra abstraction.
+
+## Common mistakes
+- Adopting a heavy framework for a task that a few functions could do.
+- Not keeping prompts and retrieval testable on their own.
+- Not pinning versions, since these libraries change quickly.
+
+## Try it yourself
+Sketch your own agent on paper as nodes and arrows (retrieve, grade, rewrite, answer) before reading any framework code.
+
 ## Key facts
 - Role: Libraries that connect models, data, tools and control flow.
 - Why it was built: Because every AI app needed the same parts: loading data, retrieving, prompting and looping.

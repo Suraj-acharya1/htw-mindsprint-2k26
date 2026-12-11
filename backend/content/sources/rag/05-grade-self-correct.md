@@ -13,6 +13,23 @@ A grader checks whether the retrieved chunks actually help answer the question. 
 ## Engineer explanation
 Corrective RAG adds a retrieval evaluator that routes between answering, rewriting and retrying, or falling back. In LangGraph this is a state graph: nodes such as retrieve, grade, rewrite and generate, joined by conditional edges based on the grader’s verdict and a retry budget.
 
+## How it works, step by step
+1. After retrieval, a grader checks whether the chunks really contain the evidence needed to answer.
+2. If the evidence is good enough, the agent goes on to answer.
+3. If it is weak, the agent rewrites the question, for example with different keywords, and retrieves again within a retry limit.
+4. If the evidence is still weak, the system says it cannot answer instead of guessing.
+
+## Why it matters
+Self-correction turns a one-shot pipeline into an agent that notices its own weak evidence. It is the main defence against confident wrong answers.
+
+## Common mistakes
+- Not limiting retries, so a bad question loops for too long.
+- A grader that is too lenient, so poor evidence still reaches the model.
+- Hiding the retries from the user. Showing the trace builds trust.
+
+## Try it yourself
+Ask a question the library does not cover and watch the agent trace. It should retry within its limit and then refuse.
+
 ## Example code
 ```
 def route(state):

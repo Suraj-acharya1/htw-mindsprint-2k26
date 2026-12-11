@@ -13,6 +13,23 @@ It stores embeddings and quickly finds the closest ones to a question’s embedd
 ## Engineer explanation
 Approximate nearest-neighbour indexes such as HNSW trade a little accuracy for speed. Production setups add payload filters, hybrid dense plus sparse search and per-tenant isolation.
 
+## How it works, step by step
+1. Chunks are stored as vectors together with a payload of metadata such as file, page and owner.
+2. At query time, the question's vector is compared with the stored vectors to find the nearest ones.
+3. An index such as HNSW makes this approximate nearest-neighbour search fast on large collections.
+4. Payload filters restrict the results, for example to one user or one subject.
+
+## Why it matters
+A vector database makes meaning search fast, and its filters are how you keep each user's data separate.
+
+## Common mistakes
+- Forgetting filters, so one user can retrieve another user's data.
+- Changing the embedding model without rebuilding the index.
+- Storing vectors without the metadata that citations need.
+
+## Try it yourself
+Insert a handful of short texts into a local Qdrant or Chroma collection and run a nearest-neighbour query.
+
 ## Key facts
 - Role: Storage and fast similarity search for embeddings.
 - Why it was built: Normal databases match exact values, but RAG needs ‘closest in meaning’.

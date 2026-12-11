@@ -34,6 +34,13 @@ def node_doc(topic, node):
              '## Simple explanation (ELI5)', node['eli5'], '',
              '## Student explanation', node['student'], '',
              '## Engineer explanation', node['engineer'], '']
+    deep = node.get('deep')
+    if deep:
+        lines.append('## How it works, step by step')
+        lines += [f'{i}. {s}' for i, s in enumerate(deep.get('how_it_works', []), start=1)]
+        lines += ['', '## Why it matters', deep.get('why_it_matters', ''), '', '## Common mistakes']
+        lines += [f'- {m}' for m in deep.get('common_mistakes', [])]
+        lines += ['', '## Try it yourself', deep.get('try_it', ''), '']
     facts = node.get('facts')
     if facts:
         lines.append('## Key facts')

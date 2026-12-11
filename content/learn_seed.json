@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "notes": "Seed content for the HTW Learn module. Before shipping: open every URL and fix any that have moved, check current free-tier limits for hosted services, and read each lesson once so you can defend it to a jury. Levels: eli5, student, engineer. cost values: free, open-source, free-tier (limits change, check the site). Version 2 adds the ai-tools topic, whose nodes also carry a facts object (role, why built, where, how, who, free, paid, why required, better when) and the topic has a decision_guide. Pricing and model names for AI tools change quickly: confirm on each official page.",
+  "version": 3,
+  "notes": "Seed content for the HTW Learn module. Before shipping: open every URL and fix any that have moved, check current free-tier limits for hosted services, and read each lesson once so you can defend it to a jury. Levels: eli5, student, engineer. cost values: free, open-source, free-tier (limits change, check the site). Version 2 adds the ai-tools topic, whose nodes also carry a facts object (role, why built, where, how, who, free, paid, why required, better when) and the topic has a decision_guide. Pricing and model names for AI tools change quickly: confirm on each official page. Version 3 adds a deep object to every node (how_it_works, why_it_matters, common_mistakes, try_it), written with AI assistance and reviewed by the team.",
   "topics": [
     {
       "id": "frontend",
@@ -74,7 +74,22 @@
               "u": "https://cssgridgarden.com",
               "type": "game"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "The browser downloads the HTML and parses it, tag by tag, into a tree of elements called the DOM.",
+              "It downloads the CSS and parses it into rules (the CSSOM), then matches each rule to the elements it applies to.",
+              "When rules clash, specificity and source order decide the winner, and the result is each element's computed style.",
+              "The browser then lays out the boxes, paints them and shows the page. Changing a class later repeats part of this work."
+            ],
+            "why_it_matters": "Every website, including React apps, ends up as HTML and CSS in the browser. Semantic HTML (headings, buttons, labels) is also what screen readers and search engines read, so good structure gives you accessibility almost for free.",
+            "common_mistakes": [
+              "Using a div with a click handler instead of a button, which breaks keyboard and screen-reader use.",
+              "Fighting specificity with !important instead of simplifying the selectors.",
+              "Forgetting the viewport meta tag, so phones show a zoomed-out desktop layout."
+            ],
+            "try_it": "Open any page, right-click an element, choose Inspect, and edit its text and a CSS colour live. The DOM changes, but the file on the server does not."
+          }
         },
         {
           "id": "fe-javascript",
@@ -136,7 +151,22 @@
               "u": "https://www.theodinproject.com",
               "type": "course"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "JavaScript runs on one main thread with a call stack that runs one function at a time.",
+              "Slow work such as network requests and timers is handed to the browser, which queues a callback when it finishes.",
+              "When the stack is empty, the event loop takes the next callback. Promise callbacks (microtasks) run before the next task.",
+              "A long synchronous loop blocks the stack, so clicks and painting must wait."
+            ],
+            "why_it_matters": "The event loop explains why a page freezes during heavy work and why async and await code runs in the order it does.",
+            "common_mistakes": [
+              "Using the result of fetch before its promise has resolved.",
+              "Running heavy loops on the main thread instead of splitting the work or using a Web Worker.",
+              "Mutating shared objects and arrays, then wondering why other code sees the change."
+            ],
+            "try_it": "In the browser console run: console.log('A'); setTimeout(() => console.log('B'), 0); Promise.resolve().then(() => console.log('C')); console.log('D'). Predict the order first, then check it."
+          }
         },
         {
           "id": "fe-react",
@@ -192,7 +222,22 @@
               "u": "https://nextjs.org/learn",
               "type": "course"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "You write components: functions that take props and return a description of the UI (JSX).",
+              "React keeps state for each component. Calling a state setter schedules a re-render.",
+              "On re-render React compares the new description with the previous one (reconciliation).",
+              "It applies only the differences to the real DOM, and runs effects after the update is on screen."
+            ],
+            "why_it_matters": "Small reusable components keep large apps manageable. You describe what the screen should look like for the current state, instead of changing the page step by step.",
+            "common_mistakes": [
+              "Changing state directly instead of using the setter, so React does not see a change.",
+              "Using the array index as a key in lists that can reorder, which mixes up item state.",
+              "Storing values in state that could be computed during render."
+            ],
+            "try_it": "Change the Counter example to count by 2, then add a Reset button. In React Developer Tools, watch which components re-render."
+          }
         },
         {
           "id": "fe-build-tools",
@@ -248,7 +293,22 @@
               "u": "https://roadmap.sh/frontend",
               "type": "roadmap"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "You write modules that import each other, plus TypeScript, JSX and CSS that the browser cannot run as written.",
+              "In development, a dev server transforms files on demand and updates the page without a full reload.",
+              "For production, the build tool bundles modules, removes unused code (tree-shaking), minifies and splits code so each page loads less.",
+              "Output files get a content hash in their name, so browsers can cache them for a long time safely."
+            ],
+            "why_it_matters": "Build tools are why you can use modern syntax and npm packages and still ship small, fast pages.",
+            "common_mistakes": [
+              "Ignoring the lockfile, so installs differ between machines.",
+              "Importing a huge library for one small function and bloating the bundle.",
+              "Putting secrets in variables the bundler exposes to the browser, such as those with a NEXT_PUBLIC_ or VITE_ prefix."
+            ],
+            "try_it": "Run npm run build in a project and look at the size of each output file. Remove one heavy import, rebuild and compare."
+          }
         },
         {
           "id": "fe-rendering",
@@ -304,7 +364,22 @@
               "u": "https://web.dev/articles/howbrowserswork",
               "type": "article"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "After parsing, the browser builds a render tree of the elements that are visible.",
+              "Layout works out the size and position of every box. Paint draws the pixels for each layer.",
+              "Compositing combines the layers, often on the GPU, into the final frame.",
+              "Changing width or top forces layout again (a reflow). Changing transform or opacity can often skip layout and paint."
+            ],
+            "why_it_matters": "The pipeline explains why some animations are smooth and others stutter, and what Core Web Vitals (LCP, INP, CLS) are measuring.",
+            "common_mistakes": [
+              "Animating width, height or top instead of transform.",
+              "Reading layout values and writing styles in a loop, which forces repeated reflows.",
+              "Loading images without dimensions, so the page jumps as they arrive (layout shift)."
+            ],
+            "try_it": "In DevTools, open the Performance tab, record a page load and find the long layout and paint tasks. Then run Lighthouse and read the LCP and CLS results."
+          }
         },
         {
           "id": "fe-hosting",
@@ -354,7 +429,22 @@
               "u": "https://vercel.com/docs",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "You build the site and upload the output files to a host.",
+              "The host gives you a URL and usually a free HTTPS certificate.",
+              "A CDN keeps copies of your files on servers near your visitors, so they load from a nearby location.",
+              "Cache-Control headers say how long browsers and the CDN may reuse a file. HTML is usually revalidated, while hashed assets are cached for long."
+            ],
+            "why_it_matters": "Hosting and CDNs decide how fast and reliable your site feels far from your server, and caching mistakes are a common reason a deploy seems not to update.",
+            "common_mistakes": [
+              "Not setting the API URL variable on the host, so the live site calls localhost.",
+              "Not allowing the site's address in the backend's CORS settings.",
+              "Caching index.html for too long, so visitors keep old JavaScript."
+            ],
+            "try_it": "Deploy a small static site to a free host. In DevTools, open the Network tab and compare the Cache-Control header of the HTML file with that of a JavaScript file."
+          }
         }
       ],
       "quiz": [
@@ -474,7 +564,22 @@
               "u": "https://docs.langchain.com",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "A parser reads each file type (PDF, Word, PowerPoint, text) and extracts its text.",
+              "It keeps structure such as headings, tables and page numbers, because citations later point back to them.",
+              "Scanned pages have no text layer, so OCR (optical character recognition) reads the image instead.",
+              "The cleaned text and its page offsets are stored, ready for chunking."
+            ],
+            "why_it_matters": "Garbage in, garbage out: if the parser scrambles a table or drops page numbers, retrieval and citations suffer however good the model is.",
+            "common_mistakes": [
+              "Ignoring scanned PDFs, which then produce empty text without any warning.",
+              "Throwing away page numbers, so answers cannot cite where they came from.",
+              "Extracting two-column pages in the wrong reading order."
+            ],
+            "try_it": "Extract the text of a PDF that has a table and a scanned page. Check whether the table and the page numbers survived."
+          }
         },
         {
           "id": "rag-chunk",
@@ -512,7 +617,22 @@
               "u": "https://docs.langchain.com",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "Long documents are split into smaller pieces, so a search can return just the relevant part.",
+              "Chunks are cut at natural boundaries such as headings and paragraphs, and sized in tokens to fit the model.",
+              "A small overlap between neighbours stops a sentence from being cut in half.",
+              "Parent-child setups search small child chunks but give the model the larger parent for context."
+            ],
+            "why_it_matters": "Chunk size is a trade-off: too small loses context, too large buries the answer and wastes the model's context window.",
+            "common_mistakes": [
+              "Using one fixed size for every kind of document.",
+              "Using no overlap, so an answer is split across two chunks.",
+              "Splitting in the middle of a code block or table."
+            ],
+            "try_it": "Chunk the same page at two different sizes, ask the same question, and compare which chunks come back."
+          }
         },
         {
           "id": "rag-embed",
@@ -568,7 +688,22 @@
               "u": "https://huggingface.co/spaces/mteb/leaderboard",
               "type": "tool"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "An embedding model turns a piece of text into a list of numbers (a vector) that captures its meaning.",
+              "Texts with similar meaning get vectors that point in similar directions.",
+              "Every chunk is embedded once and stored. The question is embedded the same way at query time.",
+              "Closeness is measured with cosine similarity or the dot product."
+            ],
+            "why_it_matters": "Embeddings let search match meaning, not just exact words, so a question about an app crashing can find a page about error handling.",
+            "common_mistakes": [
+              "Changing the embedding model after indexing without re-indexing, which silently breaks search.",
+              "Embedding questions and chunks with different models.",
+              "Assuming bigger vectors are always better. Quality depends on the model and on your data."
+            ],
+            "try_it": "Embed three short sentences with a small model, for example with FastEmbed, and print which pair is most similar."
+          }
         },
         {
           "id": "rag-retrieve",
@@ -624,7 +759,22 @@
               "u": "https://en.wikipedia.org/wiki/Okapi_BM25",
               "type": "article"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "Dense search finds chunks whose meaning is close to the question's embedding.",
+              "Keyword search (BM25) finds chunks that share exact words, names and codes.",
+              "Reciprocal Rank Fusion merges the two ranked lists into one, rewarding chunks that rank well in both.",
+              "A cross-encoder reranker then reads the question together with each top candidate and orders them more precisely."
+            ],
+            "why_it_matters": "Meaning search can miss exact identifiers, and keyword search can miss paraphrases. Combining them is more reliable than either alone.",
+            "common_mistakes": [
+              "Using only dense search and missing acronyms and error codes.",
+              "Skipping reranking and passing noisy chunks to the model.",
+              "Retrieving too many chunks, which fills the context with irrelevant text."
+            ],
+            "try_it": "Search for an exact error code and for a vague description of the same problem, once with each method, and compare the results."
+          }
         },
         {
           "id": "rag-grade",
@@ -680,7 +830,22 @@
               "u": "https://arxiv.org/abs/2401.15884",
               "type": "paper"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "After retrieval, a grader checks whether the chunks really contain the evidence needed to answer.",
+              "If the evidence is good enough, the agent goes on to answer.",
+              "If it is weak, the agent rewrites the question, for example with different keywords, and retrieves again within a retry limit.",
+              "If the evidence is still weak, the system says it cannot answer instead of guessing."
+            ],
+            "why_it_matters": "Self-correction turns a one-shot pipeline into an agent that notices its own weak evidence. It is the main defence against confident wrong answers.",
+            "common_mistakes": [
+              "Not limiting retries, so a bad question loops for too long.",
+              "A grader that is too lenient, so poor evidence still reaches the model.",
+              "Hiding the retries from the user. Showing the trace builds trust."
+            ],
+            "try_it": "Ask a question the library does not cover and watch the agent trace. It should retry within its limit and then refuse."
+          }
         },
         {
           "id": "rag-answer",
@@ -730,7 +895,22 @@
               "u": "https://arxiv.org/abs/2005.11401",
               "type": "paper"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "The prompt gives the model numbered source passages and tells it to answer only from them.",
+              "The answer must cite the numbers of the passages it used.",
+              "Each citation links back to a file and page, so you can check it yourself.",
+              "Evaluation then measures quality, for example faithfulness (is the answer supported by the sources?) and Hit@k (was the right chunk retrieved?)."
+            ],
+            "why_it_matters": "Citations make answers checkable, and refusing when sources are missing is what separates a trustworthy tutor from a chatbot that makes things up.",
+            "common_mistakes": [
+              "Letting the model add facts that are not in the sources.",
+              "Citations that point to the wrong page.",
+              "Reporting accuracy without a labelled test set."
+            ],
+            "try_it": "Ask the tutor one question the library covers and one it does not, and compare how each is cited or refused."
+          }
         }
       ],
       "quiz": [
@@ -911,7 +1091,22 @@
               "u": "https://learnprompting.org",
               "type": "course"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "You type a prompt, and the assistant sends it with the conversation so far to a large language model (LLM).",
+              "The model predicts the answer one token at a time, which is why replies stream in.",
+              "A system prompt sets its behaviour, and tools such as search, code and file reading can be called when needed.",
+              "The model only remembers what fits in its context window."
+            ],
+            "why_it_matters": "Chat assistants are the fastest way to explore, draft and debug, but they can be confidently wrong, so check important facts against real sources.",
+            "common_mistakes": [
+              "Trusting numbers, quotes and links without checking them.",
+              "Pasting private or secret data into a hosted assistant.",
+              "Writing vague prompts. State your goal, the context and the format you want."
+            ],
+            "try_it": "Ask the same question twice, once with and once without context about your level and goal, and compare the answers."
+          }
         },
         {
           "id": "ai-open-models",
@@ -979,7 +1174,22 @@
               "u": "https://opensource.org/ai",
               "type": "article"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "A lab trains a model and publishes its weights, the learned numbers, so anyone can download them.",
+              "You run the model yourself, on your own hardware or a rented GPU.",
+              "Licences differ. Some are open source, such as Apache 2.0 or MIT, and others, like Llama's, are custom community licences with conditions.",
+              "Smaller or quantised versions run on laptops, while larger ones need GPUs."
+            ],
+            "why_it_matters": "Open weights give you control, privacy and no per-request fee, in return for managing the hardware yourself.",
+            "common_mistakes": [
+              "Assuming open weights means open source. The licence decides what you may do.",
+              "Downloading a model too large for your memory.",
+              "Ignoring the licence before using a model in a product."
+            ],
+            "try_it": "Look up the licences of two open models on their model pages and note one difference in what you are allowed to do."
+          }
         },
         {
           "id": "ai-hugging-face",
@@ -1046,7 +1256,22 @@
               "u": "https://huggingface.co/pricing",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "The Hub hosts models, datasets and Spaces (small demo apps) in git repositories.",
+              "Each model has a model card that describes its use, licence and limits.",
+              "Libraries such as transformers load a model with a few lines of code.",
+              "Spaces and Inference Providers let you try or call models without your own GPU. Limits and prices apply."
+            ],
+            "why_it_matters": "Hugging Face is the usual place to find, compare and try open models and datasets.",
+            "common_mistakes": [
+              "Skipping the model card and the licence.",
+              "Assuming a free Space or API is unlimited.",
+              "Running code from an unknown repository without reading it."
+            ],
+            "try_it": "Open the page of a small model, read its model card, and note its licence and intended use."
+          }
         },
         {
           "id": "ai-local-runners",
@@ -1107,7 +1332,22 @@
               "u": "https://github.com/ollama/ollama",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "A runner such as Ollama or LM Studio downloads a model file and runs it on your CPU or GPU.",
+              "Quantisation stores the weights in fewer bits, for example 4-bit, so the model fits in less memory.",
+              "The runner offers a local HTTP endpoint, often compatible with the OpenAI API format.",
+              "Your app can switch between a local and a hosted model by changing a base URL."
+            ],
+            "why_it_matters": "Local models keep data on your machine, work offline and cost nothing per request, though they are usually slower and weaker than the largest hosted models.",
+            "common_mistakes": [
+              "Choosing a model larger than your RAM or VRAM.",
+              "Expecting hosted-model quality from a small local model.",
+              "Exposing the local port to the network without protection."
+            ],
+            "try_it": "Install a runner, pull a small model and ask it a question with your internet turned off."
+          }
         },
         {
           "id": "ai-llm-apis",
@@ -1180,7 +1420,22 @@
               "u": "https://ai.google.dev/gemini-api/docs",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "You send a request with a model name, messages and parameters to the provider's HTTPS endpoint, with your API key.",
+              "The answer comes back whole or as a stream of tokens.",
+              "You are billed by input and output tokens, and each key has rate limits.",
+              "A router such as LiteLLM or OpenRouter gives one interface across several providers."
+            ],
+            "why_it_matters": "APIs let your own app use powerful models without running them, but cost, limits and privacy depend on the provider.",
+            "common_mistakes": [
+              "Putting the API key in frontend code, where anyone can read it.",
+              "Not handling rate-limit and timeout errors.",
+              "Sending sensitive data without checking the provider's data policy."
+            ],
+            "try_it": "Make one API call from a script with the key in an environment variable, and print the token usage from the response."
+          }
         },
         {
           "id": "ai-coding-assistants",
@@ -1247,7 +1502,22 @@
               "u": "https://docs.claude.com",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "The assistant gathers context from your project, such as open files, search results and rules files.",
+              "It sends that context and your request to an LLM.",
+              "The model returns code edits, which the tool shows as a diff for you to accept or reject.",
+              "Agent modes repeat a loop: plan, edit, run the tests, read the errors and fix."
+            ],
+            "why_it_matters": "They speed up routine work and exploration, but you stay responsible for understanding, reviewing and testing every change.",
+            "common_mistakes": [
+              "Accepting large diffs without reading them.",
+              "Letting secrets or private code into the context.",
+              "Skipping tests because the code looks right."
+            ],
+            "try_it": "Ask an assistant to explain one function in your project, then ask it to add a test, and review the diff line by line."
+          }
         },
         {
           "id": "ai-frameworks",
@@ -1308,7 +1578,22 @@
               "u": "https://docs.langchain.com",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "A framework gives you ready-made building blocks: model calls, prompts, tools, memory and retrieval.",
+              "LangGraph models an agent as a graph of steps that pass a shared state, with conditional edges for decisions and retries.",
+              "LlamaIndex and Haystack focus on loading data and building retrieval pipelines.",
+              "You compose these blocks instead of writing every piece yourself."
+            ],
+            "why_it_matters": "Frameworks save time on common patterns such as retrieval and agent loops, at the price of extra abstraction.",
+            "common_mistakes": [
+              "Adopting a heavy framework for a task that a few functions could do.",
+              "Not keeping prompts and retrieval testable on their own.",
+              "Not pinning versions, since these libraries change quickly."
+            ],
+            "try_it": "Sketch your own agent on paper as nodes and arrows (retrieve, grade, rewrite, answer) before reading any framework code."
+          }
         },
         {
           "id": "ai-vector-db",
@@ -1375,7 +1660,22 @@
               "u": "https://github.com/pgvector/pgvector",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "Chunks are stored as vectors together with a payload of metadata such as file, page and owner.",
+              "At query time, the question's vector is compared with the stored vectors to find the nearest ones.",
+              "An index such as HNSW makes this approximate nearest-neighbour search fast on large collections.",
+              "Payload filters restrict the results, for example to one user or one subject."
+            ],
+            "why_it_matters": "A vector database makes meaning search fast, and its filters are how you keep each user's data separate.",
+            "common_mistakes": [
+              "Forgetting filters, so one user can retrieve another user's data.",
+              "Changing the embedding model without rebuilding the index.",
+              "Storing vectors without the metadata that citations need."
+            ],
+            "try_it": "Insert a handful of short texts into a local Qdrant or Chroma collection and run a nearest-neighbour query."
+          }
         },
         {
           "id": "ai-finetune-eval",
@@ -1442,7 +1742,22 @@
               "u": "https://docs.ragas.io",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "Fine-tuning continues training a model on your own examples, so it adapts to your task or style.",
+              "LoRA trains small adapter matrices while the base weights stay frozen. QLoRA does this on a 4-bit base to save memory.",
+              "For RAG you can fine-tune the embedding model on pairs of questions and passages.",
+              "Evaluation compares before and after on a held-out set, using metrics such as faithfulness and Hit@k."
+            ],
+            "why_it_matters": "Without a test set you cannot tell whether a change helped. Evaluation turns it feels better into evidence.",
+            "common_mistakes": [
+              "Fine-tuning before trying better prompts or better retrieval.",
+              "Testing on the same data you trained on.",
+              "Reporting a score without saying how it was measured."
+            ],
+            "try_it": "Write 10 questions with known answers for your own project and count how many your system gets right before and after one change."
+          }
         },
         {
           "id": "ai-media",
@@ -1509,7 +1824,22 @@
               "u": "https://github.com/openai/whisper",
               "type": "docs"
             }
-          ]
+          ],
+          "deep": {
+            "how_it_works": [
+              "Diffusion image models start from noise and remove it step by step, guided by your text prompt.",
+              "Speech models such as Whisper turn audio into text, and text-to-speech models turn text into audio.",
+              "Many run locally or through hosted tools, with different licences and terms of use.",
+              "Outputs can look convincing while being wrong or biased."
+            ],
+            "why_it_matters": "These tools can add pictures and voice to learning apps, but generated media needs honest labelling and attention to licences.",
+            "common_mistakes": [
+              "Assuming generated content is free of copyright or licence limits.",
+              "Cloning a real person's voice or likeness without permission.",
+              "Presenting AI-generated media as real."
+            ],
+            "try_it": "Transcribe a short voice note with a speech-to-text tool and check the transcript for mistakes."
+          }
         }
       ],
       "quiz": [

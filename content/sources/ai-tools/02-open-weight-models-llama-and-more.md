@@ -13,6 +13,23 @@ Open-weight models such as Meta’s Llama, Qwen, Gemma, Mistral and DeepSeek can
 ## Engineer explanation
 Open weights means the trained parameters are published, not necessarily the training data or code. Llama uses Meta’s Community License, which is source-available rather than open source: it has an acceptable use policy, attribution rules and a separate licence requirement for products with over 700 million monthly users. Other families use licences ranging from Apache 2.0 or MIT to custom terms.
 
+## How it works, step by step
+1. A lab trains a model and publishes its weights, the learned numbers, so anyone can download them.
+2. You run the model yourself, on your own hardware or a rented GPU.
+3. Licences differ. Some are open source, such as Apache 2.0 or MIT, and others, like Llama's, are custom community licences with conditions.
+4. Smaller or quantised versions run on laptops, while larger ones need GPUs.
+
+## Why it matters
+Open weights give you control, privacy and no per-request fee, in return for managing the hardware yourself.
+
+## Common mistakes
+- Assuming open weights means open source. The licence decides what you may do.
+- Downloading a model too large for your memory.
+- Ignoring the licence before using a model in a product.
+
+## Try it yourself
+Look up the licences of two open models on their model pages and note one difference in what you are allowed to do.
+
 ## Key facts
 - Role: Models you can run, inspect and customise yourself.
 - Why it was built: To give developers control, privacy and lower cost than renting a hosted model for every request.

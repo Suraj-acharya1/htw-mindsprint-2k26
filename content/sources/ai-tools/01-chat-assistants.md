@@ -13,6 +13,23 @@ You type a question, a large language model (LLM) writes a helpful reply one pie
 ## Engineer explanation
 An LLM is a transformer trained on large text collections and then tuned to follow instructions. The app wraps it with a system prompt, tool calling (search, code execution, file reading) and conversation history limited by the model’s context window.
 
+## How it works, step by step
+1. You type a prompt, and the assistant sends it with the conversation so far to a large language model (LLM).
+2. The model predicts the answer one token at a time, which is why replies stream in.
+3. A system prompt sets its behaviour, and tools such as search, code and file reading can be called when needed.
+4. The model only remembers what fits in its context window.
+
+## Why it matters
+Chat assistants are the fastest way to explore, draft and debug, but they can be confidently wrong, so check important facts against real sources.
+
+## Common mistakes
+- Trusting numbers, quotes and links without checking them.
+- Pasting private or secret data into a hosted assistant.
+- Writing vague prompts. State your goal, the context and the format you want.
+
+## Try it yourself
+Ask the same question twice, once with and once without context about your level and goal, and compare the answers.
+
 ## Key facts
 - Role: General-purpose helper for writing, learning, analysis and coding questions.
 - Why it was built: To make language models usable by anyone through a simple chat box.

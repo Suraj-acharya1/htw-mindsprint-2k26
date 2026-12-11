@@ -13,6 +13,23 @@ A package manager like npm downloads libraries for you. A build tool such as Vit
 ## Engineer explanation
 Dev servers serve source modules on demand with hot module replacement. Production builds bundle, tree-shake unused exports, split code by route, minify, and fingerprint assets so they can be cached for a long time.
 
+## How it works, step by step
+1. You write modules that import each other, plus TypeScript, JSX and CSS that the browser cannot run as written.
+2. In development, a dev server transforms files on demand and updates the page without a full reload.
+3. For production, the build tool bundles modules, removes unused code (tree-shaking), minifies and splits code so each page loads less.
+4. Output files get a content hash in their name, so browsers can cache them for a long time safely.
+
+## Why it matters
+Build tools are why you can use modern syntax and npm packages and still ship small, fast pages.
+
+## Common mistakes
+- Ignoring the lockfile, so installs differ between machines.
+- Importing a huge library for one small function and bloating the bundle.
+- Putting secrets in variables the bundler exposes to the browser, such as those with a NEXT_PUBLIC_ or VITE_ prefix.
+
+## Try it yourself
+Run npm run build in a project and look at the size of each output file. Remove one heavy import, rebuild and compare.
+
 ## Example code
 ```
 npm create vite@latest my-app -- --template react-ts

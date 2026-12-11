@@ -13,6 +13,23 @@ A React component is a function that returns UI. When its state changes, React r
 ## Engineer explanation
 State updates are batched and scheduled. React re-renders the affected component tree, reconciles the new element tree against the previous one, and commits minimal DOM changes. Effects run after commit, and keys give list items a stable identity.
 
+## How it works, step by step
+1. You write components: functions that take props and return a description of the UI (JSX).
+2. React keeps state for each component. Calling a state setter schedules a re-render.
+3. On re-render React compares the new description with the previous one (reconciliation).
+4. It applies only the differences to the real DOM, and runs effects after the update is on screen.
+
+## Why it matters
+Small reusable components keep large apps manageable. You describe what the screen should look like for the current state, instead of changing the page step by step.
+
+## Common mistakes
+- Changing state directly instead of using the setter, so React does not see a change.
+- Using the array index as a key in lists that can reorder, which mixes up item state.
+- Storing values in state that could be computed during render.
+
+## Try it yourself
+Change the Counter example to count by 2, then add a Reset button. In React Developer Tools, watch which components re-render.
+
 ## Example code
 ```
 function Counter() {

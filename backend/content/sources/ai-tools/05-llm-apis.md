@@ -13,6 +13,23 @@ You send text to a provider’s server with an API key and get a reply back. Pri
 ## Engineer explanation
 Requests carry a model name, messages, parameters and optional tools, and responses can stream tokens. Cost scales with input plus output tokens, and rate limits apply per key. A router such as LiteLLM or OpenRouter gives one interface across providers. Keys must stay on the server.
 
+## How it works, step by step
+1. You send a request with a model name, messages and parameters to the provider's HTTPS endpoint, with your API key.
+2. The answer comes back whole or as a stream of tokens.
+3. You are billed by input and output tokens, and each key has rate limits.
+4. A router such as LiteLLM or OpenRouter gives one interface across several providers.
+
+## Why it matters
+APIs let your own app use powerful models without running them, but cost, limits and privacy depend on the provider.
+
+## Common mistakes
+- Putting the API key in frontend code, where anyone can read it.
+- Not handling rate-limit and timeout errors.
+- Sending sensitive data without checking the provider's data policy.
+
+## Try it yourself
+Make one API call from a script with the key in an environment variable, and print the token usage from the response.
+
 ## Key facts
 - Role: The way developers put language models inside their own products.
 - Why it was built: So apps can use strong models without hosting them.

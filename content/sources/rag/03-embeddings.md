@@ -13,6 +13,23 @@ An embedding model turns text into a vector, which is a list of numbers. Texts w
 ## Engineer explanation
 Bi-encoder models map text to fixed-size vectors, for example 768 dimensions for BGE-base. Similarity is usually cosine similarity or dot product on normalised vectors. Fine-tuning on query and passage pairs from your domain can improve Hit@k.
 
+## How it works, step by step
+1. An embedding model turns a piece of text into a list of numbers (a vector) that captures its meaning.
+2. Texts with similar meaning get vectors that point in similar directions.
+3. Every chunk is embedded once and stored. The question is embedded the same way at query time.
+4. Closeness is measured with cosine similarity or the dot product.
+
+## Why it matters
+Embeddings let search match meaning, not just exact words, so a question about an app crashing can find a page about error handling.
+
+## Common mistakes
+- Changing the embedding model after indexing without re-indexing, which silently breaks search.
+- Embedding questions and chunks with different models.
+- Assuming bigger vectors are always better. Quality depends on the model and on your data.
+
+## Try it yourself
+Embed three short sentences with a small model, for example with FastEmbed, and print which pair is most similar.
+
 ## Example code
 ```
 from fastembed import TextEmbedding
