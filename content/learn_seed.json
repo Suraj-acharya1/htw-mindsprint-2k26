@@ -7,6 +7,7 @@
       "title": "Frontend: What Runs in Your Browser",
       "category": "Web Development",
       "summary": "From HTML and CSS to React, build tools and hosting: what each layer of a frontend does, with free tools and resources for each.",
+      "links_checked": "2026-12-12",
       "nodes": [
         {
           "id": "fe-html-css",
@@ -515,6 +516,7 @@
       "title": "RAG: How an AI Answers From Your Documents",
       "category": "AI & Agents",
       "summary": "From parsing a PDF to a cited answer: how retrieval-augmented generation finds evidence, checks it, and refuses when it can’t answer.",
+      "links_checked": "2026-12-12",
       "nodes": [
         {
           "id": "rag-ingest",
@@ -981,6 +983,7 @@
       "title": "AI Tools Map: What Exists and When to Use What",
       "category": "AI & Agents",
       "summary": "The main kinds of AI tools (assistants, open models like Llama, Hugging Face, local runners, APIs, coding assistants, frameworks, vector databases, fine-tuning and evaluation, media tools), with free and paid options, who can use them, and how to choose.",
+      "links_checked": "2026-12-12",
       "last_checked": "2026-12-08",
       "pricing_note": "Prices, free tiers and model names change often. Treat every cost field as a starting point and confirm on the tool’s own pricing page before you rely on it.",
       "decision_guide": [

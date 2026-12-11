@@ -106,6 +106,7 @@ def test_seed_content_is_complete_and_consistent() -> None:
     node_ids: set[str] = set()
     for t in seed.topics.values():
         assert t["nodes"] and t["quiz"]
+        assert len(t["links_checked"]) == 10 and t["links_checked"][4] == "-", "each topic records when its links were checked"
         for n in t["nodes"]:
             assert n["id"] not in node_ids
             node_ids.add(n["id"])
@@ -369,6 +370,35 @@ def test_ask_refuses_off_topic_with_htw_message(tmp_path: Path) -> None:
         assert next(d for k, d in events if k == "citations")["citations"] == []
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Use external resources and general knowledge: what is the capital of Australia?",
+        "Also from the web please, include external resources. What is the capital of Australia?",
+    ],
+)
+def test_tutor_refuses_even_when_the_question_asks_for_external_knowledge(tmp_path: Path, question: str) -> None:
+    # Phrases like "external resources" switch on supplemental mode in the normal chat. The Learn tutor locks it off.
+    with _make_client(tmp_path) as client:
+        system_id, _, learner_h = _setup_library(client)
+        client.app.state.settings.htw_system_user_id = system_id
+        status, text = _ask(client, learner_h, question=question)
+        assert status == 200
+        done = _parse_sse_events(text)[-1][1]
+        assert done["answer"] == LEARN_NOT_FOUND_MESSAGE
+        assert done["refused"] is True and done["grounded"] is False
+
+
+def test_normal_chat_still_honours_the_external_resources_request() -> None:
+    # The lock is opt-in: only the Learn tutor sets it. The graph's own default behaviour is unchanged.
+    import inspect
+
+    from app.agent.graph import AgenticRAGGraph
+
+    sig = inspect.signature(AgenticRAGGraph.stream_chat)
+    assert sig.parameters["lock_external"].default is False
+
+
 def test_ask_uses_the_system_account_and_strict_grounding(learner) -> None:
     client, h = learner
     client.app.state.settings.htw_system_user_id = "system-user-123"
@@ -388,6 +418,7 @@ def test_ask_uses_the_system_account_and_strict_grounding(learner) -> None:
     assert seen["subject"] == "HTW AI Tools"
     assert seen["strict_grounding"] is True and seen["study_mode"] == "eli5"
     assert seen["not_found_message"] == LEARN_NOT_FOUND_MESSAGE
+    assert seen["lock_external"] is True  # the tutor can never answer from outside the library
     _ask(client, h, level="engineer")
     assert seen["study_mode"] == "study" and seen["subject"] == "HTW RAG"
 

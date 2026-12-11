@@ -41,8 +41,9 @@ Frontend on **Vercel** and backend on **Render**. CORS is set through `ALLOWED_O
 - **Safeguards:** answers use only retrieved sources, with citations, and the tutor says when it cannot find an answer.
 
 ## 7. Honest status and limitations
-- **Built and verified:** the Learn module (topics, node map, three explanation levels, deep-dive lessons, tools and resources, server-graded quiz, progress), the Git and GitHub radial hub, and the left-panel workspace. 70 backend tests pass. The frontend lints and builds. A scripted browser run (Edge) passed 86 checks across Learn, the Git hub, every left-panel item, light and dark themes and a phone-width layout.
+- **Built and verified:** the Learn module (topics, node map, three explanation levels, deep-dive lessons, tools and resources, server-graded quiz, progress), the Git and GitHub radial hub, and the left-panel workspace. 75 backend tests pass. The frontend lints and builds. A scripted browser run (Edge) passed 86 checks across Learn, the Git hub, every left-panel item, light and dark themes and a phone-width layout.
 - **Content:** 22 nodes in 3 topics. The deep-dive text was written with AI assistance and must be reviewed by the team. 119 tool and resource links were checked: 114 open, 5 block automated checks, none broken.
+- **Scope and currency:** the library is small (3 topics, 22 nodes) and updated by hand. Nothing refreshes itself and the tutor does not search the live web. Web development is covered only through the Frontend topic (nothing on backend, databases or APIs). The tutor is locked to the indexed library, so no wording in a question can make it answer from outside it.
 - **Evaluation:** no retrieval or tutor results are claimed. They will be reported only after a real run on the labelled question set.
 - **Not tested:** the cited tutor with a live LLM key and the indexed HTW library, and real password-reset emails. Free-tier servers may sleep, and API quotas are limited.
 - **Third-party:** open-source libraries and models (FastAPI, LangGraph, Qdrant, Next.js, FastEmbed models). See `htw/DISCLOSURE_TEMPLATE.md` for the full new / AI-assisted / third-party list.

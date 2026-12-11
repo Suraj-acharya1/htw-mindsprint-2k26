@@ -478,6 +478,7 @@ export interface LearnTopic {
   category?: string | null;
   summary?: string | null;
   last_checked?: string;
+  links_checked?: string;
   pricing_note?: string;
   decision_guide?: LearnDecision[];
   nodes: LearnNode[];

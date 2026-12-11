@@ -348,6 +348,12 @@ export function LearnView({
                 <p className="text-sm text-[var(--text-muted)]">
                   {topic.summary} {topic.completed_nodes}/{topic.nodes.length} steps completed.
                 </p>
+                {topic.links_checked && (
+                  <p className="mt-1 text-[13px] text-[var(--text-muted)]">
+                    Official links last opened and checked on {topic.links_checked}. Prices, versions and free tiers
+                    change, so confirm on the official page. This library is small and updated by hand.
+                  </p>
+                )}
               </div>
               <TopicMap
                 nodes={topic.nodes}
