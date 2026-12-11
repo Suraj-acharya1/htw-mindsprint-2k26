@@ -55,5 +55,5 @@ prompt = 'You are a tutor. Explain DNS to a first-year student in 5 bullet point
 - Microsoft Copilot (free-tier): Assistant built into Microsoft products. Link: https://copilot.microsoft.com
 
 ## Learning resources
-- Prompt engineering overview (docs): Practical guide to writing clear prompts. Link: https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview
+- Prompt engineering overview (docs): Practical guide to writing clear prompts. Link: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 - Learn Prompting (course): Free course on prompting techniques. Link: https://learnprompting.org

@@ -40,7 +40,7 @@ for (const el of items) el.style.width = el.offsetWidth + 10 + 'px';
 - Lighthouse (free): Audits performance, accessibility and best practices. Link: https://developer.chrome.com/docs/lighthouse
 - Chrome DevTools Performance panel (free): Record and inspect what the browser does frame by frame. Link: https://developer.chrome.com/docs/devtools
 - WebPageTest (free-tier): Test page speed from different locations and networks. Link: https://www.webpagetest.org
-- Firefox Developer Tools (free): Another strong set of inspection and debugging tools. Link: https://firefox-source-docs.mozilla.org/devtools-user/
+- Firefox Developer Tools (free): Another strong set of inspection and debugging tools. Link: https://source.firefox.dev/docs/devtools-user/
 
 ## Learning resources
 - web.dev Learn Performance (course): A free course on making pages load and respond quickly. Link: https://web.dev/learn/performance

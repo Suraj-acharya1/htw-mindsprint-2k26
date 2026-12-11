@@ -51,10 +51,10 @@ Ask an assistant to explain one function in your project, then ask it to add a t
 ## Free and paid tools
 - GitHub Copilot (free-tier): Completions and chat inside VS Code and other editors. Link: https://github.com/features/copilot
 - Cursor (free-tier): AI-first code editor. Link: https://www.cursor.com
-- Claude Code (paid): Agentic coding in the terminal, desktop app and IDEs. Link: https://docs.claude.com
+- Claude Code (paid): Agentic coding in the terminal, desktop app and IDEs. Link: https://platform.claude.com/docs/en/home
 - Google Antigravity (free-tier): Agent-first development environment from Google. Link: https://antigravity.google
 - Continue (open-source): Open-source assistant for VS Code and JetBrains. Link: https://www.continue.dev
 
 ## Learning resources
 - GitHub Copilot docs (docs): Setup and best practices. Link: https://docs.github.com/copilot
-- Claude Code docs (docs): Install and workflows. Link: https://docs.claude.com
+- Claude Code docs (docs): Install and workflows. Link: https://platform.claude.com/docs/en/home

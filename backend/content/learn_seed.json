@@ -342,7 +342,7 @@
             {
               "n": "Firefox Developer Tools",
               "d": "Another strong set of inspection and debugging tools.",
-              "u": "https://firefox-source-docs.mozilla.org/devtools-user/",
+              "u": "https://source.firefox.dev/docs/devtools-user/",
               "cost": "free"
             }
           ],
@@ -1085,7 +1085,7 @@
             {
               "n": "Prompt engineering overview",
               "d": "Practical guide to writing clear prompts.",
-              "u": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+              "u": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
               "type": "docs"
             },
             {
@@ -1382,7 +1382,7 @@
             {
               "n": "Claude API",
               "d": "Anthropic’s models through the Claude Platform.",
-              "u": "https://docs.claude.com",
+              "u": "https://platform.claude.com/docs/en/home",
               "cost": "paid"
             },
             {
@@ -1414,7 +1414,7 @@
             {
               "n": "Claude API docs",
               "d": "Quickstart, tool use and streaming.",
-              "u": "https://docs.claude.com",
+              "u": "https://platform.claude.com/docs/en/home",
               "type": "docs"
             },
             {
@@ -1476,7 +1476,7 @@
             {
               "n": "Claude Code",
               "d": "Agentic coding in the terminal, desktop app and IDEs.",
-              "u": "https://docs.claude.com",
+              "u": "https://platform.claude.com/docs/en/home",
               "cost": "paid"
             },
             {
@@ -1502,7 +1502,7 @@
             {
               "n": "Claude Code docs",
               "d": "Install and workflows.",
-              "u": "https://docs.claude.com",
+              "u": "https://platform.claude.com/docs/en/home",
               "type": "docs"
             }
           ],
@@ -1798,7 +1798,7 @@
             {
               "n": "ComfyUI",
               "d": "Node-based interface for running image models locally.",
-              "u": "https://github.com/comfyanonymous/ComfyUI",
+              "u": "https://github.com/Comfy-Org/ComfyUI",
               "cost": "open-source"
             },
             {

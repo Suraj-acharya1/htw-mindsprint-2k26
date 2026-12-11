@@ -52,7 +52,7 @@ print(model.transcribe('lecture.mp3')['text'])
 ## Free and paid tools
 - Whisper (open-source): Open-source speech-to-text from OpenAI. Link: https://github.com/openai/whisper
 - Diffusers (open-source): Hugging Face library for image generation models. Link: https://huggingface.co/docs/diffusers
-- ComfyUI (open-source): Node-based interface for running image models locally. Link: https://github.com/comfyanonymous/ComfyUI
+- ComfyUI (open-source): Node-based interface for running image models locally. Link: https://github.com/Comfy-Org/ComfyUI
 - ElevenLabs (free-tier): Hosted text-to-speech and voice tools. Link: https://elevenlabs.io
 - Midjourney (paid): Hosted image generation. Link: https://www.midjourney.com
 

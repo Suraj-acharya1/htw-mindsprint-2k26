@@ -52,12 +52,12 @@ print(r.choices[0].message.content)
 
 ## Free and paid tools
 - OpenAI API (paid): GPT models, embeddings and more. Link: https://platform.openai.com
-- Claude API (paid): Anthropic’s models through the Claude Platform. Link: https://docs.claude.com
+- Claude API (paid): Anthropic’s models through the Claude Platform. Link: https://platform.claude.com/docs/en/home
 - Gemini API (free-tier): Google’s models with a free tier in AI Studio. Link: https://ai.google.dev
 - Groq (free-tier): Fast hosted open models with a free tier. Link: https://console.groq.com
 - OpenRouter (free-tier): One API for many models from many providers. Link: https://openrouter.ai
 - LiteLLM (open-source): Open-source router with one interface for many providers. Link: https://docs.litellm.ai
 
 ## Learning resources
-- Claude API docs (docs): Quickstart, tool use and streaming. Link: https://docs.claude.com
+- Claude API docs (docs): Quickstart, tool use and streaming. Link: https://platform.claude.com/docs/en/home
 - Gemini API docs (docs): Quickstart and model list. Link: https://ai.google.dev/gemini-api/docs

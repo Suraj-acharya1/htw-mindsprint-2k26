@@ -32,7 +32,7 @@ no,frontend,fe-build-tools,resource,npm Docs,https://docs.npmjs.com,unknown - ch
 no,frontend,fe-build-tools,resource,roadmap.sh Frontend,https://roadmap.sh/frontend,unknown - check the site before reusing
 no,frontend,fe-rendering,tool,Lighthouse,https://developer.chrome.com/docs/lighthouse,unknown - check the site before reusing
 no,frontend,fe-rendering,tool,WebPageTest,https://www.webpagetest.org,unknown - check the site before reusing
-no,frontend,fe-rendering,tool,Firefox Developer Tools,https://firefox-source-docs.mozilla.org/devtools-user/,unknown - check the site before reusing
+no,frontend,fe-rendering,tool,Firefox Developer Tools,https://source.firefox.dev/docs/devtools-user/,unknown - check the site before reusing
 no,frontend,fe-rendering,resource,web.dev Learn Performance,https://web.dev/learn/performance,unknown - check the site before reusing
 no,frontend,fe-rendering,resource,Core Web Vitals,https://web.dev/articles/vitals,unknown - check the site before reusing
 no,frontend,fe-rendering,resource,How Browsers Work,https://web.dev/articles/howbrowserswork,unknown - check the site before reusing
@@ -76,7 +76,7 @@ no,ai-tools,ai-chat-assistants,tool,Claude,https://claude.ai,unknown - check the
 no,ai-tools,ai-chat-assistants,tool,Gemini,https://gemini.google.com,unknown - check the site before reusing
 no,ai-tools,ai-chat-assistants,tool,Perplexity,https://www.perplexity.ai,unknown - check the site before reusing
 no,ai-tools,ai-chat-assistants,tool,Microsoft Copilot,https://copilot.microsoft.com,unknown - check the site before reusing
-no,ai-tools,ai-chat-assistants,resource,Prompt engineering overview,https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview,unknown - check the site before reusing
+no,ai-tools,ai-chat-assistants,resource,Prompt engineering overview,https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview,unknown - check the site before reusing
 no,ai-tools,ai-chat-assistants,resource,Learn Prompting,https://learnprompting.org,unknown - check the site before reusing
 no,ai-tools,ai-open-models,tool,Llama (Meta),https://www.llama.com,unknown - check the site before reusing
 no,ai-tools,ai-open-models,tool,Qwen,https://huggingface.co/Qwen,unknown - check the site before reusing
@@ -96,7 +96,7 @@ no,ai-tools,ai-local-runners,tool,vLLM,https://github.com/vllm-project/vllm,unkn
 no,ai-tools,ai-local-runners,resource,Ollama model library,https://ollama.com/library,unknown - check the site before reusing
 no,ai-tools,ai-local-runners,resource,Ollama on GitHub,https://github.com/ollama/ollama,unknown - check the site before reusing
 no,ai-tools,ai-llm-apis,tool,OpenAI API,https://platform.openai.com,unknown - check the site before reusing
-no,ai-tools,ai-llm-apis,tool,Claude API,https://docs.claude.com,unknown - check the site before reusing
+no,ai-tools,ai-llm-apis,tool,Claude API,https://platform.claude.com/docs/en/home,unknown - check the site before reusing
 no,ai-tools,ai-llm-apis,tool,OpenRouter,https://openrouter.ai,unknown - check the site before reusing
 no,ai-tools,ai-llm-apis,resource,Gemini API docs,https://ai.google.dev/gemini-api/docs,unknown - check the site before reusing
 no,ai-tools,ai-coding-assistants,tool,GitHub Copilot,https://github.com/features/copilot,unknown - check the site before reusing
@@ -115,6 +115,6 @@ no,ai-tools,ai-finetune-eval,tool,Langfuse,https://langfuse.com,unknown - check 
 no,ai-tools,ai-finetune-eval,resource,PEFT documentation,https://huggingface.co/docs/peft,unknown - check the site before reusing
 no,ai-tools,ai-media,tool,Whisper,https://github.com/openai/whisper,unknown - check the site before reusing
 no,ai-tools,ai-media,tool,Diffusers,https://huggingface.co/docs/diffusers,unknown - check the site before reusing
-no,ai-tools,ai-media,tool,ComfyUI,https://github.com/comfyanonymous/ComfyUI,unknown - check the site before reusing
+no,ai-tools,ai-media,tool,ComfyUI,https://github.com/Comfy-Org/ComfyUI,unknown - check the site before reusing
 no,ai-tools,ai-media,tool,ElevenLabs,https://elevenlabs.io,unknown - check the site before reusing
 no,ai-tools,ai-media,tool,Midjourney,https://www.midjourney.com,unknown - check the site before reusing
