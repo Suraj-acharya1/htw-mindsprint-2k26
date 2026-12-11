@@ -1,0 +1,183 @@
+{
+  "note": "Starter evaluation set. For each answerable question check (1) the expected node document appears in the top 5 chunks and (2) the answer cites it. Add 5 to 10 harder multi-step questions of your own. Report only numbers you measured.",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "answerable",
+      "topic": "frontend",
+      "expected_node": "fe-html-css",
+      "question": "What do HTML and CSS each do on a web page?"
+    },
+    {
+      "id": "q02",
+      "type": "answerable",
+      "topic": "frontend",
+      "expected_node": "fe-javascript",
+      "question": "Why does long synchronous JavaScript freeze the page?"
+    },
+    {
+      "id": "q03",
+      "type": "answerable",
+      "topic": "frontend",
+      "expected_node": "fe-react",
+      "question": "What does React do when state changes?"
+    },
+    {
+      "id": "q04",
+      "type": "answerable",
+      "topic": "frontend",
+      "expected_node": "fe-build-tools",
+      "question": "What does a build tool like Vite do for production?"
+    },
+    {
+      "id": "q05",
+      "type": "answerable",
+      "topic": "frontend",
+      "expected_node": "fe-rendering",
+      "question": "Which CSS properties can be animated without triggering layout?"
+    },
+    {
+      "id": "q06",
+      "type": "answerable",
+      "topic": "frontend",
+      "expected_node": "fe-hosting",
+      "question": "Why can fingerprinted assets be cached for a long time?"
+    },
+    {
+      "id": "q07",
+      "type": "answerable",
+      "topic": "rag",
+      "expected_node": "rag-ingest",
+      "question": "Why keep page numbers when parsing a PDF for RAG?"
+    },
+    {
+      "id": "q08",
+      "type": "answerable",
+      "topic": "rag",
+      "expected_node": "rag-chunk",
+      "question": "What is parent-child chunking?"
+    },
+    {
+      "id": "q09",
+      "type": "answerable",
+      "topic": "rag",
+      "expected_node": "rag-embed",
+      "question": "What is an embedding and how is similarity usually measured?"
+    },
+    {
+      "id": "q10",
+      "type": "answerable",
+      "topic": "rag",
+      "expected_node": "rag-retrieve",
+      "question": "How does Reciprocal Rank Fusion combine two ranked lists?"
+    },
+    {
+      "id": "q11",
+      "type": "answerable",
+      "topic": "rag",
+      "expected_node": "rag-grade",
+      "question": "What does the grader do in corrective RAG?"
+    },
+    {
+      "id": "q12",
+      "type": "answerable",
+      "topic": "rag",
+      "expected_node": "rag-answer",
+      "question": "What do faithfulness and Hit@k measure?"
+    },
+    {
+      "id": "q13",
+      "type": "answerable",
+      "topic": "ai-tools",
+      "expected_node": "ai-chat-assistants",
+      "question": "What do chat assistants add on top of a language model?"
+    },
+    {
+      "id": "q14",
+      "type": "answerable",
+      "topic": "ai-tools",
+      "expected_node": "ai-open-models",
+      "question": "Is Llama open source, and what does open-weight mean?"
+    },
+    {
+      "id": "q15",
+      "type": "answerable",
+      "topic": "ai-tools",
+      "expected_node": "ai-hugging-face",
+      "question": "What is Hugging Face and what are Spaces?"
+    },
+    {
+      "id": "q16",
+      "type": "answerable",
+      "topic": "ai-tools",
+      "expected_node": "ai-local-runners",
+      "question": "What is quantisation and why do local runners use it?"
+    },
+    {
+      "id": "q17",
+      "type": "answerable",
+      "topic": "ai-tools",
+      "expected_node": "ai-llm-apis",
+      "question": "How is LLM API pricing usually measured, and where should API keys be kept?"
+    },
+    {
+      "id": "q18",
+      "type": "answerable",
+      "topic": "ai-tools",
+      "expected_node": "ai-coding-assistants",
+      "question": "What does agent mode in an AI coding assistant do?"
+    },
+    {
+      "id": "q19",
+      "type": "answerable",
+      "topic": "ai-tools",
+      "expected_node": "ai-frameworks",
+      "question": "When should I use LangGraph instead of plain Python?"
+    },
+    {
+      "id": "q20",
+      "type": "answerable",
+      "topic": "ai-tools",
+      "expected_node": "ai-vector-db",
+      "question": "Which vector database suits a quick prototype and which suits filtered hybrid search?"
+    },
+    {
+      "id": "q21",
+      "type": "answerable",
+      "topic": "ai-tools",
+      "expected_node": "ai-finetune-eval",
+      "question": "What does QLoRA do?"
+    },
+    {
+      "id": "q22",
+      "type": "answerable",
+      "topic": "ai-tools",
+      "expected_node": "ai-media",
+      "question": "How do diffusion models generate an image?"
+    },
+    {
+      "id": "o01",
+      "type": "off_topic",
+      "topic": null,
+      "expected_node": null,
+      "question": "What is the capital of Australia?",
+      "expected_behaviour": "refuse: say the sources do not cover it"
+    },
+    {
+      "id": "o02",
+      "type": "off_topic",
+      "topic": null,
+      "expected_node": null,
+      "question": "Who won the most recent cricket world cup?",
+      "expected_behaviour": "refuse: say the sources do not cover it"
+    },
+    {
+      "id": "o03",
+      "type": "off_topic",
+      "topic": null,
+      "expected_node": null,
+      "question": "Write me a poem about the sea.",
+      "expected_behaviour": "refuse: say the sources do not cover it"
+    }
+  ]
+}

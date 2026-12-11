@@ -1,0 +1,1591 @@
+{
+  "version": 2,
+  "notes": "Seed content for the HTW Learn module. Before shipping: open every URL and fix any that have moved, check current free-tier limits for hosted services, and read each lesson once so you can defend it to a jury. Levels: eli5, student, engineer. cost values: free, open-source, free-tier (limits change, check the site). Version 2 adds the ai-tools topic, whose nodes also carry a facts object (role, why built, where, how, who, free, paid, why required, better when) and the topic has a decision_guide. Pricing and model names for AI tools change quickly: confirm on each official page.",
+  "topics": [
+    {
+      "id": "frontend",
+      "title": "Frontend: What Runs in Your Browser",
+      "category": "Web Development",
+      "summary": "From HTML and CSS to React, build tools and hosting: what each layer of a frontend does, with free tools and resources for each.",
+      "nodes": [
+        {
+          "id": "fe-html-css",
+          "position": 1,
+          "name": "HTML & CSS",
+          "role": "Structure and Style",
+          "eli5": "HTML is the skeleton of a page, and CSS is its clothes and paint.",
+          "student": "HTML describes the elements on a page: headings, buttons, images, forms. CSS controls how they look and where they sit, using selectors, the box model, flexbox and grid.",
+          "engineer": "The browser parses HTML into the DOM and CSS into the CSSOM, combines them into a render tree, then runs layout, paint and compositing. Semantic elements and accessible names also feed the accessibility tree.",
+          "code": "<button class='btn' type='button'>Sign In</button>\n\n.btn { padding: 8px 16px; border-radius: 12px; }",
+          "tools": [
+            {
+              "n": "VS Code",
+              "d": "Free code editor with extensions for HTML, CSS and JS.",
+              "u": "https://code.visualstudio.com",
+              "cost": "free"
+            },
+            {
+              "n": "Chrome DevTools",
+              "d": "Inspect and edit the DOM and CSS live in your browser.",
+              "u": "https://developer.chrome.com/docs/devtools",
+              "cost": "free"
+            },
+            {
+              "n": "CodePen",
+              "d": "Try HTML, CSS and JS in the browser with no setup.",
+              "u": "https://codepen.io",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Can I use",
+              "d": "Check which browsers support a web feature.",
+              "u": "https://caniuse.com",
+              "cost": "free"
+            }
+          ],
+          "resources": [
+            {
+              "n": "MDN Learn Web Development",
+              "d": "Structured beginner path from the browser vendors’ own docs.",
+              "u": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+              "type": "course"
+            },
+            {
+              "n": "web.dev Learn",
+              "d": "Free courses on HTML, CSS, accessibility and performance.",
+              "u": "https://web.dev/learn",
+              "type": "course"
+            },
+            {
+              "n": "freeCodeCamp",
+              "d": "Free hands-on lessons and projects.",
+              "u": "https://www.freecodecamp.org",
+              "type": "course"
+            },
+            {
+              "n": "Flexbox Froggy",
+              "d": "A game that teaches CSS flexbox.",
+              "u": "https://flexboxfroggy.com",
+              "type": "game"
+            },
+            {
+              "n": "CSS Grid Garden",
+              "d": "A game that teaches CSS grid.",
+              "u": "https://cssgridgarden.com",
+              "type": "game"
+            }
+          ]
+        },
+        {
+          "id": "fe-javascript",
+          "position": 2,
+          "name": "JavaScript",
+          "role": "Behaviour and Events",
+          "eli5": "JavaScript is the part that makes things happen when you click, type or scroll.",
+          "student": "JavaScript runs in the browser, listens for events like clicks, changes the page, and talks to servers with fetch. It does one thing at a time but handles waiting through async code such as promises and async/await.",
+          "engineer": "A single-threaded event loop runs callbacks from the task queue and microtask queue when the call stack is empty. Promise continuations run as microtasks before the next rendering opportunity, so long synchronous work blocks input and painting.",
+          "code": "button.addEventListener('click', async () => {\n  const res = await fetch('/api/login', { method: 'POST' });\n  console.log(res.status);\n});",
+          "tools": [
+            {
+              "n": "Node.js",
+              "d": "Run JavaScript outside the browser and use the npm ecosystem.",
+              "u": "https://nodejs.org",
+              "cost": "open-source"
+            },
+            {
+              "n": "TypeScript",
+              "d": "JavaScript with types that catch bugs before you run the code.",
+              "u": "https://www.typescriptlang.org",
+              "cost": "open-source"
+            },
+            {
+              "n": "ESLint",
+              "d": "Finds common mistakes in your JavaScript.",
+              "u": "https://eslint.org",
+              "cost": "open-source"
+            },
+            {
+              "n": "Prettier",
+              "d": "Formats your code automatically.",
+              "u": "https://prettier.io",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "javascript.info",
+              "d": "A clear, modern JavaScript tutorial from basics to advanced.",
+              "u": "https://javascript.info",
+              "type": "tutorial"
+            },
+            {
+              "n": "MDN JavaScript Guide",
+              "d": "Reference-quality guide and API docs.",
+              "u": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+              "type": "docs"
+            },
+            {
+              "n": "Eloquent JavaScript",
+              "d": "A free online book with exercises.",
+              "u": "https://eloquentjavascript.net",
+              "type": "book"
+            },
+            {
+              "n": "The Odin Project",
+              "d": "A free full-stack curriculum with projects.",
+              "u": "https://www.theodinproject.com",
+              "type": "course"
+            }
+          ]
+        },
+        {
+          "id": "fe-react",
+          "position": 3,
+          "name": "React",
+          "role": "UI Components",
+          "eli5": "React lets you build a page from small reusable Lego blocks that update by themselves when your data changes.",
+          "student": "A React component is a function that returns UI. When its state changes, React runs the function again, compares the new result with the old one, and updates only the parts of the page that changed.",
+          "engineer": "State updates are batched and scheduled. React re-renders the affected component tree, reconciles the new element tree against the previous one, and commits minimal DOM changes. Effects run after commit, and keys give list items a stable identity.",
+          "code": "function Counter() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>Clicked {n}</button>;\n}",
+          "tools": [
+            {
+              "n": "React",
+              "d": "The UI library, with official docs and tutorials.",
+              "u": "https://react.dev",
+              "cost": "open-source"
+            },
+            {
+              "n": "Next.js",
+              "d": "A React framework with routing, server rendering and an API layer.",
+              "u": "https://nextjs.org",
+              "cost": "open-source"
+            },
+            {
+              "n": "React Developer Tools",
+              "d": "Inspect components, props and state in the browser.",
+              "u": "https://react.dev/learn/react-developer-tools",
+              "cost": "free"
+            },
+            {
+              "n": "Tailwind CSS",
+              "d": "Utility classes for fast, consistent styling.",
+              "u": "https://tailwindcss.com",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "React: Learn",
+              "d": "The official interactive tutorial and guides.",
+              "u": "https://react.dev/learn",
+              "type": "docs"
+            },
+            {
+              "n": "Full Stack Open",
+              "d": "A free university-level course on React and full-stack development.",
+              "u": "https://fullstackopen.com",
+              "type": "course"
+            },
+            {
+              "n": "Next.js Learn",
+              "d": "A free guided course for building a Next.js app.",
+              "u": "https://nextjs.org/learn",
+              "type": "course"
+            }
+          ]
+        },
+        {
+          "id": "fe-build-tools",
+          "position": 4,
+          "name": "Build Tools & Packages",
+          "role": "Bundling",
+          "eli5": "Before your page goes live, a helper packs your files into small, fast bundles.",
+          "student": "A package manager like npm downloads libraries for you. A build tool such as Vite bundles your code, turns TypeScript and JSX into plain JavaScript, and minifies it so the browser downloads less.",
+          "engineer": "Dev servers serve source modules on demand with hot module replacement. Production builds bundle, tree-shake unused exports, split code by route, minify, and fingerprint assets so they can be cached for a long time.",
+          "code": "npm create vite@latest my-app -- --template react-ts\ncd my-app && npm install && npm run dev",
+          "tools": [
+            {
+              "n": "Vite",
+              "d": "Fast dev server and production bundler.",
+              "u": "https://vite.dev",
+              "cost": "open-source"
+            },
+            {
+              "n": "npm",
+              "d": "The default package manager that comes with Node.js.",
+              "u": "https://www.npmjs.com",
+              "cost": "free"
+            },
+            {
+              "n": "pnpm",
+              "d": "A faster, disk-efficient alternative to npm.",
+              "u": "https://pnpm.io",
+              "cost": "open-source"
+            },
+            {
+              "n": "GitHub",
+              "d": "Host your code and connect it to deployment tools.",
+              "u": "https://github.com",
+              "cost": "free-tier"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Vite Guide",
+              "d": "Official guide to getting started and building for production.",
+              "u": "https://vite.dev/guide",
+              "type": "docs"
+            },
+            {
+              "n": "npm Docs",
+              "d": "How packages, versions and scripts work.",
+              "u": "https://docs.npmjs.com",
+              "type": "docs"
+            },
+            {
+              "n": "roadmap.sh Frontend",
+              "d": "A visual roadmap of what to learn and in which order.",
+              "u": "https://roadmap.sh/frontend",
+              "type": "roadmap"
+            }
+          ]
+        },
+        {
+          "id": "fe-rendering",
+          "position": 5,
+          "name": "Rendering & DevTools",
+          "role": "Browser Pipeline",
+          "eli5": "The browser turns your code into pixels, like a printer turning a file into a page.",
+          "student": "The browser builds the DOM and CSSOM, works out the size and position of every element (layout), paints pixels, and composites layers on screen. DevTools lets you inspect and measure each step.",
+          "engineer": "Style recalculation, layout, paint, composite. Changing layout properties triggers reflow, while transform and opacity can often be composited without layout. Core Web Vitals (LCP, INP, CLS) measure loading, responsiveness and visual stability.",
+          "code": "// Slow: reading and writing layout in a loop forces repeated reflow\nfor (const el of items) el.style.width = el.offsetWidth + 10 + 'px';",
+          "tools": [
+            {
+              "n": "Lighthouse",
+              "d": "Audits performance, accessibility and best practices.",
+              "u": "https://developer.chrome.com/docs/lighthouse",
+              "cost": "free"
+            },
+            {
+              "n": "Chrome DevTools Performance panel",
+              "d": "Record and inspect what the browser does frame by frame.",
+              "u": "https://developer.chrome.com/docs/devtools",
+              "cost": "free"
+            },
+            {
+              "n": "WebPageTest",
+              "d": "Test page speed from different locations and networks.",
+              "u": "https://www.webpagetest.org",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Firefox Developer Tools",
+              "d": "Another strong set of inspection and debugging tools.",
+              "u": "https://firefox-source-docs.mozilla.org/devtools-user/",
+              "cost": "free"
+            }
+          ],
+          "resources": [
+            {
+              "n": "web.dev Learn Performance",
+              "d": "A free course on making pages load and respond quickly.",
+              "u": "https://web.dev/learn/performance",
+              "type": "course"
+            },
+            {
+              "n": "Core Web Vitals",
+              "d": "What LCP, INP and CLS measure and how to improve them.",
+              "u": "https://web.dev/articles/vitals",
+              "type": "docs"
+            },
+            {
+              "n": "How Browsers Work",
+              "d": "A deep walkthrough of the rendering pipeline.",
+              "u": "https://web.dev/articles/howbrowserswork",
+              "type": "article"
+            }
+          ]
+        },
+        {
+          "id": "fe-hosting",
+          "position": 6,
+          "name": "Deploy & CDN",
+          "role": "Going Live",
+          "eli5": "Hosting is renting a place on the internet where everyone can visit your page.",
+          "student": "A static site is a set of files served from a host or a CDN close to each visitor. Platforms like Vercel, Netlify and GitHub Pages build your project from GitHub and publish it with HTTPS automatically.",
+          "engineer": "A CDN caches assets at edge locations and obeys Cache-Control headers. Fingerprinted assets can be cached for a long time while the HTML is revalidated. HTTPS uses TLS certificates, which hosting platforms usually issue and renew for you.",
+          "code": "git push origin main   # the host builds and deploys automatically",
+          "tools": [
+            {
+              "n": "Vercel",
+              "d": "Deploy frontends straight from GitHub, with preview URLs per branch.",
+              "u": "https://vercel.com",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Netlify",
+              "d": "Static hosting with builds, forms and serverless functions.",
+              "u": "https://www.netlify.com",
+              "cost": "free-tier"
+            },
+            {
+              "n": "GitHub Pages",
+              "d": "Free static hosting from a repository.",
+              "u": "https://pages.github.com",
+              "cost": "free"
+            },
+            {
+              "n": "Cloudflare Pages",
+              "d": "Static hosting on Cloudflare’s global network.",
+              "u": "https://pages.cloudflare.com",
+              "cost": "free-tier"
+            }
+          ],
+          "resources": [
+            {
+              "n": "HTTP Caching",
+              "d": "How Cache-Control and revalidation work.",
+              "u": "https://web.dev/articles/http-cache",
+              "type": "article"
+            },
+            {
+              "n": "Vercel Docs",
+              "d": "Deployment, environment variables and previews.",
+              "u": "https://vercel.com/docs",
+              "type": "docs"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "fe-q1",
+          "prompt": "What does the browser build from your HTML?",
+          "options": [
+            "The DOM",
+            "A JavaScript bundle",
+            "A CDN cache",
+            "A database"
+          ],
+          "answer_index": 0,
+          "explanation": "The browser parses HTML into the Document Object Model (DOM), a tree of elements that CSS and JavaScript then act on."
+        },
+        {
+          "id": "fe-q2",
+          "prompt": "After the current script finishes, which of these runs first in the JavaScript event loop?",
+          "options": [
+            "setTimeout callbacks",
+            "Promise callbacks (microtasks)",
+            "Image downloads",
+            "CSS animations"
+          ],
+          "answer_index": 1,
+          "explanation": "Microtasks, such as promise callbacks, run as soon as the call stack is empty, before the next task like a setTimeout callback."
+        },
+        {
+          "id": "fe-q3",
+          "prompt": "What does React do when a component’s state changes?",
+          "options": [
+            "Reloads the whole page",
+            "Re-renders the component and updates only the DOM parts that changed",
+            "Deletes the component",
+            "Sends the state to the server"
+          ],
+          "answer_index": 1,
+          "explanation": "React re-runs the component, compares the new output with the previous one, and commits only the necessary DOM changes."
+        },
+        {
+          "id": "fe-q4",
+          "prompt": "What does a production build with a tool like Vite mainly do?",
+          "options": [
+            "Bundles and minifies your code so the browser downloads less",
+            "Writes your HTML for you",
+            "Replaces the need for a server",
+            "Encrypts your source code"
+          ],
+          "answer_index": 0,
+          "explanation": "Build tools bundle modules, compile TypeScript and JSX, remove unused code and minify, which makes pages smaller and faster."
+        },
+        {
+          "id": "fe-q5",
+          "prompt": "Which CSS properties can often be animated without triggering layout?",
+          "options": [
+            "width and height",
+            "margin and padding",
+            "transform and opacity",
+            "top and left"
+          ],
+          "answer_index": 2,
+          "explanation": "Transform and opacity can usually be handled by the compositor, so the browser can skip layout and often paint."
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "title": "RAG: How an AI Answers From Your Documents",
+      "category": "AI & Agents",
+      "summary": "From parsing a PDF to a cited answer: how retrieval-augmented generation finds evidence, checks it, and refuses when it can’t answer.",
+      "nodes": [
+        {
+          "id": "rag-ingest",
+          "position": 1,
+          "name": "Ingest & Parse",
+          "role": "Documents to Text",
+          "eli5": "First the system reads your books and notes and turns them into plain text it can work with.",
+          "student": "Files such as PDFs, slides and Word documents are parsed into text. Page numbers and headings are kept so answers can cite exactly where they came from. Scanned pages need OCR to be read.",
+          "engineer": "Parsers like PyMuPDF extract text blocks with page and layout metadata, and scanned pages go through OCR. Keeping structure (headings, tables) and page offsets at this stage decides how good citations can be later.",
+          "code": "import pymupdf\n\ndoc = pymupdf.open('notes.pdf')\nfor i, page in enumerate(doc, 1):\n    text = page.get_text()   # keep i as the page number",
+          "tools": [
+            {
+              "n": "PyMuPDF",
+              "d": "Fast PDF text and layout extraction in Python.",
+              "u": "https://pymupdf.readthedocs.io",
+              "cost": "open-source"
+            },
+            {
+              "n": "python-docx",
+              "d": "Read Word documents in Python.",
+              "u": "https://python-docx.readthedocs.io",
+              "cost": "open-source"
+            },
+            {
+              "n": "python-pptx",
+              "d": "Read PowerPoint files in Python.",
+              "u": "https://python-pptx.readthedocs.io",
+              "cost": "open-source"
+            },
+            {
+              "n": "RapidOCR",
+              "d": "Open-source OCR for scanned pages and images.",
+              "u": "https://github.com/RapidAI/RapidOCR",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "PyMuPDF Documentation",
+              "d": "How to extract text, images and page metadata.",
+              "u": "https://pymupdf.readthedocs.io",
+              "type": "docs"
+            },
+            {
+              "n": "LangChain Docs",
+              "d": "Overview of document loaders and RAG building blocks.",
+              "u": "https://docs.langchain.com",
+              "type": "docs"
+            }
+          ]
+        },
+        {
+          "id": "rag-chunk",
+          "position": 2,
+          "name": "Chunking",
+          "role": "Split Into Pieces",
+          "eli5": "Big books are cut into small paragraphs, like index cards, so the right card can be found fast.",
+          "student": "Text is split into chunks of a few hundred tokens, with some overlap so an idea isn’t cut in half. Parent-child chunking searches small chunks for precision, then links each one to its larger parent for context.",
+          "engineer": "Chunk size trades precision for context: small chunks match queries sharply but lose surrounding meaning. Parent-child retrieval searches child chunks and returns the parent span to the LLM. Token-based sizing, for example with tiktoken, keeps chunks within model limits.",
+          "code": "def chunk(tokens, size=400, overlap=60):\n    step = size - overlap\n    return [tokens[i:i + size] for i in range(0, len(tokens), step)]",
+          "tools": [
+            {
+              "n": "tiktoken",
+              "d": "Count and split text by tokens.",
+              "u": "https://github.com/openai/tiktoken",
+              "cost": "open-source"
+            },
+            {
+              "n": "LangChain text splitters",
+              "d": "Ready-made splitters for headings, sentences and tokens.",
+              "u": "https://docs.langchain.com",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Pinecone: Chunking Strategies",
+              "d": "Plain-language comparison of chunking approaches.",
+              "u": "https://www.pinecone.io/learn/chunking-strategies/",
+              "type": "article"
+            },
+            {
+              "n": "LangChain Docs",
+              "d": "How text splitters work in practice.",
+              "u": "https://docs.langchain.com",
+              "type": "docs"
+            }
+          ]
+        },
+        {
+          "id": "rag-embed",
+          "position": 3,
+          "name": "Embeddings",
+          "role": "Meaning as Numbers",
+          "eli5": "Every card gets a secret code of numbers, and cards with similar meaning get similar codes.",
+          "student": "An embedding model turns text into a vector, which is a list of numbers. Texts with similar meaning land close together, so a question can match relevant chunks even when the words are different.",
+          "engineer": "Bi-encoder models map text to fixed-size vectors, for example 768 dimensions for BGE-base. Similarity is usually cosine similarity or dot product on normalised vectors. Fine-tuning on query and passage pairs from your domain can improve Hit@k.",
+          "code": "from fastembed import TextEmbedding\n\nmodel = TextEmbedding('BAAI/bge-base-en-v1.5')\nvec = list(model.embed(['What is a B-tree?']))[0]",
+          "tools": [
+            {
+              "n": "FastEmbed",
+              "d": "Lightweight local embeddings with no GPU needed.",
+              "u": "https://qdrant.github.io/fastembed/",
+              "cost": "open-source"
+            },
+            {
+              "n": "sentence-transformers",
+              "d": "Popular library for embedding and reranking models.",
+              "u": "https://www.sbert.net",
+              "cost": "open-source"
+            },
+            {
+              "n": "Hugging Face",
+              "d": "Hub of open models and datasets.",
+              "u": "https://huggingface.co",
+              "cost": "free-tier"
+            },
+            {
+              "n": "BGE base model",
+              "d": "The embedding model used in StudyRAG.",
+              "u": "https://huggingface.co/BAAI/bge-base-en-v1.5",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Hugging Face Learn",
+              "d": "Free courses on language models and NLP.",
+              "u": "https://huggingface.co/learn",
+              "type": "course"
+            },
+            {
+              "n": "Sentence Transformers Docs",
+              "d": "Guides on embeddings, similarity and training.",
+              "u": "https://www.sbert.net",
+              "type": "docs"
+            },
+            {
+              "n": "MTEB Leaderboard",
+              "d": "Compare embedding models on standard benchmarks.",
+              "u": "https://huggingface.co/spaces/mteb/leaderboard",
+              "type": "tool"
+            }
+          ]
+        },
+        {
+          "id": "rag-retrieve",
+          "position": 4,
+          "name": "Hybrid Retrieval",
+          "role": "Find the Best Chunks",
+          "eli5": "Two searchers look for the answer, one by meaning and one by exact words, and then they combine their best picks.",
+          "student": "Dense search finds chunks with similar meaning. BM25 keyword search finds exact terms such as names and acronyms. Reciprocal Rank Fusion merges the two ranked lists into one.",
+          "engineer": "RRF scores each document as the sum of 1 / (k + rank) across rankers, where k is commonly 60, so it needs no score calibration between dense and lexical retrievers. A cross-encoder reranker can then rescore the top candidates together with the query.",
+          "code": "def rrf(rankings, k=60):\n    score = {}\n    for ranking in rankings:\n        for rank, doc_id in enumerate(ranking, 1):\n            score[doc_id] = score.get(doc_id, 0) + 1 / (k + rank)\n    return sorted(score, key=score.get, reverse=True)",
+          "tools": [
+            {
+              "n": "Qdrant",
+              "d": "Vector database with a free cloud tier and local mode.",
+              "u": "https://qdrant.tech",
+              "cost": "free-tier"
+            },
+            {
+              "n": "rank-bm25",
+              "d": "Simple BM25 keyword search in Python.",
+              "u": "https://github.com/dorianbrown/rank_bm25",
+              "cost": "open-source"
+            },
+            {
+              "n": "Chroma",
+              "d": "Easy local vector store for prototypes.",
+              "u": "https://www.trychroma.com",
+              "cost": "open-source"
+            },
+            {
+              "n": "pgvector",
+              "d": "Vector search inside PostgreSQL.",
+              "u": "https://github.com/pgvector/pgvector",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Qdrant Documentation",
+              "d": "Concepts, hybrid search and filtering.",
+              "u": "https://qdrant.tech/documentation/",
+              "type": "docs"
+            },
+            {
+              "n": "RAG paper (Lewis et al., 2020)",
+              "d": "The original paper that introduced retrieval-augmented generation.",
+              "u": "https://arxiv.org/abs/2005.11401",
+              "type": "paper"
+            },
+            {
+              "n": "Okapi BM25",
+              "d": "Background on the BM25 ranking function.",
+              "u": "https://en.wikipedia.org/wiki/Okapi_BM25",
+              "type": "article"
+            }
+          ]
+        },
+        {
+          "id": "rag-grade",
+          "position": 5,
+          "name": "Grade & Self-Correct",
+          "role": "Is This Good Enough?",
+          "eli5": "Before answering, the system asks itself, ‘Did I find the right pages?’ If not, it tries a better search.",
+          "student": "A grader checks whether the retrieved chunks actually help answer the question. If they don’t, the agent rewrites the query and tries again, or says it can’t find an answer. This stops weak evidence from producing confident wrong answers.",
+          "engineer": "Corrective RAG adds a retrieval evaluator that routes between answering, rewriting and retrying, or falling back. In LangGraph this is a state graph: nodes such as retrieve, grade, rewrite and generate, joined by conditional edges based on the grader’s verdict and a retry budget.",
+          "code": "def route(state):\n    if state['relevant']:\n        return 'generate'\n    return 'rewrite' if state['retries'] < 1 else 'refuse'",
+          "tools": [
+            {
+              "n": "LangGraph",
+              "d": "Build agent workflows as graphs with conditional steps.",
+              "u": "https://langchain-ai.github.io/langgraph/",
+              "cost": "open-source"
+            },
+            {
+              "n": "LiteLLM",
+              "d": "One interface for many LLM providers.",
+              "u": "https://docs.litellm.ai",
+              "cost": "open-source"
+            },
+            {
+              "n": "Ollama",
+              "d": "Run open models locally for free.",
+              "u": "https://ollama.com",
+              "cost": "open-source"
+            },
+            {
+              "n": "Groq API",
+              "d": "Hosted open models with a free tier.",
+              "u": "https://console.groq.com",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Gemini API",
+              "d": "Google’s model API with a free tier.",
+              "u": "https://ai.google.dev",
+              "cost": "free-tier"
+            }
+          ],
+          "resources": [
+            {
+              "n": "LangGraph Documentation",
+              "d": "Concepts and tutorials for building agent graphs.",
+              "u": "https://langchain-ai.github.io/langgraph/",
+              "type": "docs"
+            },
+            {
+              "n": "Corrective RAG paper",
+              "d": "The research behind grading retrieval and correcting it.",
+              "u": "https://arxiv.org/abs/2401.15884",
+              "type": "paper"
+            }
+          ]
+        },
+        {
+          "id": "rag-answer",
+          "position": 6,
+          "name": "Answer, Cite & Evaluate",
+          "role": "Grounded Output",
+          "eli5": "The system writes the answer using only what it found and points to the page, so you can check it yourself.",
+          "student": "The model is told to answer only from the numbered sources and to cite them. Evaluation tools then score faithfulness (is the answer supported by the sources?) and Hit@k (was the right chunk retrieved?).",
+          "engineer": "Grounded prompts include numbered passages and require inline citations, and a verification pass can check that each claim is supported by the cited text. RAGAS-style metrics such as faithfulness and context precision and recall, plus Hit@k on a labelled question set, quantify quality.",
+          "code": "prompt = ('Answer ONLY from the numbered sources and cite them as [n]. '\n          'If they do not support an answer, say you cannot find it.\\n' + sources + '\\nQ: ' + question)",
+          "tools": [
+            {
+              "n": "RAGAS",
+              "d": "Open-source metrics for evaluating RAG pipelines.",
+              "u": "https://docs.ragas.io",
+              "cost": "open-source"
+            },
+            {
+              "n": "Ollama",
+              "d": "Run a local model as a judge or generator.",
+              "u": "https://ollama.com",
+              "cost": "open-source"
+            },
+            {
+              "n": "Hugging Face Datasets",
+              "d": "Find and share evaluation datasets.",
+              "u": "https://huggingface.co/datasets",
+              "cost": "free-tier"
+            },
+            {
+              "n": "pytest",
+              "d": "Automate your evaluation and regression tests.",
+              "u": "https://docs.pytest.org",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "RAGAS Documentation",
+              "d": "Metrics like faithfulness and context precision, explained.",
+              "u": "https://docs.ragas.io",
+              "type": "docs"
+            },
+            {
+              "n": "RAG paper (Lewis et al., 2020)",
+              "d": "Where grounded generation started.",
+              "u": "https://arxiv.org/abs/2005.11401",
+              "type": "paper"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "rag-q1",
+          "prompt": "Why are documents split into chunks before indexing?",
+          "options": [
+            "So searches can return small, focused pieces that fit the model’s context",
+            "To make the files smaller on disk",
+            "To hide the original text",
+            "Because PDFs cannot be read whole"
+          ],
+          "answer_index": 0,
+          "explanation": "Smaller chunks let retrieval match a specific passage and keep the context sent to the model short and relevant."
+        },
+        {
+          "id": "rag-q2",
+          "prompt": "What is an embedding?",
+          "options": [
+            "A compressed copy of a file",
+            "A vector of numbers that captures the meaning of text",
+            "A citation format",
+            "A type of database index for exact words"
+          ],
+          "answer_index": 1,
+          "explanation": "An embedding is a list of numbers produced by a model so that texts with similar meaning have vectors that are close together."
+        },
+        {
+          "id": "rag-q3",
+          "prompt": "What can BM25 keyword search find that dense (meaning-based) search may miss?",
+          "options": [
+            "Synonyms",
+            "Exact terms such as names, codes and acronyms",
+            "Images",
+            "Spelling mistakes only"
+          ],
+          "answer_index": 1,
+          "explanation": "BM25 rewards exact term matches, which helps for rare words and identifiers. That is why hybrid search combines both."
+        },
+        {
+          "id": "rag-q4",
+          "prompt": "What does Reciprocal Rank Fusion (RRF) do?",
+          "options": [
+            "Merges several ranked lists into one using each item’s rank",
+            "Compresses vectors",
+            "Splits documents into chunks",
+            "Generates the final answer"
+          ],
+          "answer_index": 0,
+          "explanation": "RRF adds up 1 / (k + rank) for each document across the lists, so items ranked highly by several searchers rise to the top."
+        },
+        {
+          "id": "rag-q5",
+          "prompt": "A well-designed RAG system finds no source that supports the question. What should it do?",
+          "options": [
+            "Answer from memory anyway",
+            "Say it cannot find the answer in its sources",
+            "Invent a citation",
+            "Repeat the question"
+          ],
+          "answer_index": 1,
+          "explanation": "Refusing honestly is part of grounded generation. It prevents confident answers that no source supports."
+        }
+      ]
+    },
+    {
+      "id": "ai-tools",
+      "title": "AI Tools Map: What Exists and When to Use What",
+      "category": "AI & Agents",
+      "summary": "The main kinds of AI tools (assistants, open models like Llama, Hugging Face, local runners, APIs, coding assistants, frameworks, vector databases, fine-tuning and evaluation, media tools), with free and paid options, who can use them, and how to choose.",
+      "last_checked": "2026-12-08",
+      "pricing_note": "Prices, free tiers and model names change often. Treat every cost field as a starting point and confirm on the tool’s own pricing page before you rely on it.",
+      "decision_guide": [
+        {
+          "situation": "Learning with no budget",
+          "pick": "Ollama or LM Studio with open models from Hugging Face, plus free API tiers (Gemini, Groq) for hosted calls",
+          "why": "No cost beyond your laptop. Free tiers have limits that change."
+        },
+        {
+          "situation": "Private or offline data",
+          "pick": "A local runner with an open-weight model",
+          "why": "Your data stays on your machine."
+        },
+        {
+          "situation": "Best quality with the least setup",
+          "pick": "A hosted chat assistant or a paid API",
+          "why": "No hardware to manage and usually the strongest models, but usage costs apply and data leaves your device."
+        },
+        {
+          "situation": "A hackathon demo that must not fail",
+          "pick": "A hosted API with a local fallback and cached answers for the demo questions",
+          "why": "Network problems and rate limits are the most common demo failures."
+        },
+        {
+          "situation": "Building a RAG app",
+          "pick": "An embedding model, a vector database (Qdrant or pgvector), LangGraph or LangChain, and RAGAS for evaluation",
+          "why": "Covers retrieval, agent logic and measurable quality."
+        },
+        {
+          "situation": "Adapting a model to your subject",
+          "pick": "Hugging Face PEFT and TRL (QLoRA) or Unsloth",
+          "why": "Training small adapters is far cheaper than full fine-tuning."
+        },
+        {
+          "situation": "Writing code faster",
+          "pick": "An AI coding assistant in your editor or terminal",
+          "why": "Saves time on boilerplate and debugging, but you must review and test every change."
+        },
+        {
+          "situation": "A company with compliance needs",
+          "pick": "Paid business plans or self-hosted open models, after checking data and licence terms",
+          "why": "Data handling and licence terms matter more than headline quality."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "ai-chat-assistants",
+          "position": 1,
+          "name": "Chat Assistants",
+          "role": "Ask, write, analyse",
+          "eli5": "A chat assistant is like a very well-read helper you talk to in plain language.",
+          "student": "You type a question, a large language model (LLM) writes a helpful reply one piece at a time, and the app adds extras such as file upload, web search and memory.",
+          "engineer": "An LLM is a transformer trained on large text collections and then tuned to follow instructions. The app wraps it with a system prompt, tool calling (search, code execution, file reading) and conversation history limited by the model’s context window.",
+          "code": "# Good prompts give role, context, task and format\nprompt = 'You are a tutor. Explain DNS to a first-year student in 5 bullet points.'",
+          "facts": {
+            "role": "General-purpose helper for writing, learning, analysis and coding questions.",
+            "why_built": "To make language models usable by anyone through a simple chat box.",
+            "where_to_use": "Studying, drafting, research, brainstorming, cleaning up data, explaining code.",
+            "how_to_use": "Sign in on the web or a phone app, write a clear prompt with context and the format you want, then check the answer against real sources.",
+            "who_can_use": "Anyone with an internet connection. Some products have age and region limits.",
+            "free_version": "Most have a free tier with daily limits and fewer model choices.",
+            "paid_version": "Paid plans raise limits and unlock stronger models and extra features.",
+            "why_required": "Needed when you want fast help without building anything yourself.",
+            "better_when": "Pick this for the easiest start. Don’t rely on it alone for facts, because chat models can be wrong."
+          },
+          "tools": [
+            {
+              "n": "ChatGPT",
+              "d": "OpenAI’s chat assistant.",
+              "u": "https://chatgpt.com",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Claude",
+              "d": "Anthropic’s assistant, strong at writing and long documents.",
+              "u": "https://claude.ai",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Gemini",
+              "d": "Google’s assistant, integrated with Google services.",
+              "u": "https://gemini.google.com",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Perplexity",
+              "d": "Answer engine that shows web sources.",
+              "u": "https://www.perplexity.ai",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Microsoft Copilot",
+              "d": "Assistant built into Microsoft products.",
+              "u": "https://copilot.microsoft.com",
+              "cost": "free-tier"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Prompt engineering overview",
+              "d": "Practical guide to writing clear prompts.",
+              "u": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+              "type": "docs"
+            },
+            {
+              "n": "Learn Prompting",
+              "d": "Free course on prompting techniques.",
+              "u": "https://learnprompting.org",
+              "type": "course"
+            }
+          ]
+        },
+        {
+          "id": "ai-open-models",
+          "position": 2,
+          "name": "Open-Weight Models (Llama and more)",
+          "role": "Models you can run and customise",
+          "eli5": "Some companies share the finished ‘brain’ of an AI so anyone can download it and run it themselves.",
+          "student": "Open-weight models such as Meta’s Llama, Qwen, Gemma, Mistral and DeepSeek can be downloaded and run on your own computer or server, and many can be fine-tuned. Their licences differ, so read them.",
+          "engineer": "Open weights means the trained parameters are published, not necessarily the training data or code. Llama uses Meta’s Community License, which is source-available rather than open source: it has an acceptable use policy, attribution rules and a separate licence requirement for products with over 700 million monthly users. Other families use licences ranging from Apache 2.0 or MIT to custom terms.",
+          "code": "# Download an open model from Hugging Face\nfrom huggingface_hub import snapshot_download\nsnapshot_download('org-name/model-name')   # check the licence on the model card first",
+          "facts": {
+            "role": "Models you can run, inspect and customise yourself.",
+            "why_built": "To give developers control, privacy and lower cost than renting a hosted model for every request.",
+            "where_to_use": "Local apps, private data, offline use, research, fine-tuning for a domain, or hosted by an API provider.",
+            "how_to_use": "Download from Hugging Face or the maker’s site, run with Ollama, LM Studio or llama.cpp, or call a hosted copy through an API provider.",
+            "who_can_use": "Anyone who accepts the licence. Large models need strong GPUs, while smaller ones run on laptops.",
+            "free_version": "Downloading is free. You pay for your own hardware or hosting.",
+            "paid_version": "Hosted copies from cloud and API providers are billed per use.",
+            "why_required": "Needed when privacy, cost control, offline use or customisation matter.",
+            "better_when": "Better for privacy and customisation. Hosted frontier models are usually easier and often stronger on hard tasks.",
+            "currency_note": "The newest Llama generation I could confirm is Llama 4 (April 2025). Check llama.com for anything newer."
+          },
+          "tools": [
+            {
+              "n": "Llama (Meta)",
+              "d": "Widely used model family under the Llama Community License.",
+              "u": "https://www.llama.com",
+              "cost": "open-weights"
+            },
+            {
+              "n": "Qwen",
+              "d": "Open models from Alibaba on Hugging Face.",
+              "u": "https://huggingface.co/Qwen",
+              "cost": "open-weights"
+            },
+            {
+              "n": "Gemma",
+              "d": "Google’s smaller open models.",
+              "u": "https://ai.google.dev/gemma",
+              "cost": "open-weights"
+            },
+            {
+              "n": "Mistral",
+              "d": "European model maker with open and hosted models.",
+              "u": "https://mistral.ai",
+              "cost": "free-tier"
+            },
+            {
+              "n": "DeepSeek",
+              "d": "Open models published on Hugging Face.",
+              "u": "https://huggingface.co/deepseek-ai",
+              "cost": "open-weights"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Llama FAQ and licence questions",
+              "d": "Meta’s answers on what the licence allows.",
+              "u": "https://developer.meta.com/ai/faq/",
+              "type": "docs"
+            },
+            {
+              "n": "Open Source AI Definition",
+              "d": "What ‘open source’ means for AI, and why open weights differ.",
+              "u": "https://opensource.org/ai",
+              "type": "article"
+            }
+          ]
+        },
+        {
+          "id": "ai-hugging-face",
+          "position": 3,
+          "name": "Hugging Face",
+          "role": "The hub for models, datasets and demos",
+          "eli5": "Hugging Face is like GitHub and an app store for AI models, datasets and demos.",
+          "student": "The Hub hosts millions of models and datasets plus Spaces, which are small web apps you can run in the browser. The transformers library loads a model in a few lines of code.",
+          "engineer": "The Hub stores model repos in git with versioning and model cards. Libraries such as transformers, datasets, diffusers, PEFT, TRL and sentence-transformers standardise loading and training. Compute comes from Spaces, Inference Providers (routed API calls) and Inference Endpoints (dedicated deployments), each billed separately from the account plan.",
+          "code": "from transformers import pipeline\n\nclassifier = pipeline('sentiment-analysis')\nprint(classifier('This project is great'))",
+          "facts": {
+            "role": "Where the AI community shares and discovers models, datasets and demo apps.",
+            "why_built": "To make machine learning open and collaborative, like GitHub did for code.",
+            "where_to_use": "Finding models and datasets, hosting demos, learning, fine-tuning and sharing your own work.",
+            "how_to_use": "Create an account, browse the Hub, read the model card and licence, then load the model with the transformers library or run it in a Space.",
+            "who_can_use": "Anyone, from students to companies.",
+            "free_version": "A free account lets you browse and download public models and datasets, host public repos and basic CPU Spaces, with a small monthly inference credit and a limited GPU quota.",
+            "paid_version": "PRO (about $9 a month at last check) raises quotas and credits. Dedicated or GPU compute is billed pay-as-you-go, separately from the plan.",
+            "why_required": "It is the main place to get open models and tools you can reuse instead of building from scratch.",
+            "better_when": "Use it as your model source and for demos. Use a hosted API instead if you don’t want to manage models yourself."
+          },
+          "tools": [
+            {
+              "n": "Hugging Face Hub",
+              "d": "Models, datasets and Spaces in one place.",
+              "u": "https://huggingface.co",
+              "cost": "free-tier"
+            },
+            {
+              "n": "transformers",
+              "d": "Library to load and run models.",
+              "u": "https://huggingface.co/docs/transformers",
+              "cost": "open-source"
+            },
+            {
+              "n": "Spaces",
+              "d": "Host small ML web apps and demos.",
+              "u": "https://huggingface.co/spaces",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Inference Providers",
+              "d": "Call many hosted models through one API.",
+              "u": "https://huggingface.co/docs/inference-providers",
+              "cost": "free-tier"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Hugging Face Learn",
+              "d": "Free courses on LLMs, NLP and agents.",
+              "u": "https://huggingface.co/learn",
+              "type": "course"
+            },
+            {
+              "n": "Hub documentation",
+              "d": "How repos, model cards and billing work.",
+              "u": "https://huggingface.co/docs/hub",
+              "type": "docs"
+            },
+            {
+              "n": "Pricing",
+              "d": "Current plans and compute prices.",
+              "u": "https://huggingface.co/pricing",
+              "type": "docs"
+            }
+          ]
+        },
+        {
+          "id": "ai-local-runners",
+          "position": 4,
+          "name": "Local Runners",
+          "role": "Run models on your own computer",
+          "eli5": "A local runner lets your own computer run an AI model, like installing a game instead of streaming it.",
+          "student": "Tools such as Ollama and LM Studio download a model, load it into memory and give you a chat window or a local API. Smaller or compressed (quantised) models fit on ordinary laptops.",
+          "engineer": "Quantisation stores weights in fewer bits, such as 4-bit, to cut memory use. Runners built on llama.cpp load GGUF files on CPU or GPU and expose an OpenAI-compatible HTTP endpoint on localhost, so an app can switch between local and hosted models by changing a base URL.",
+          "code": "ollama pull llama3.2\nollama run llama3.2   # model names change, check the Ollama library",
+          "facts": {
+            "role": "Software that downloads and runs language models locally.",
+            "why_built": "So people can use AI privately, offline and without per-request fees.",
+            "where_to_use": "Private notes, offline demos, prototypes, experiments and teaching.",
+            "how_to_use": "Install the app, pull a model that fits your RAM or GPU, chat in the app or call the local API from your code.",
+            "who_can_use": "Anyone with a reasonably modern computer. More memory means bigger models.",
+            "free_version": "These tools are free to download and use. Your costs are hardware and electricity.",
+            "paid_version": "None needed for local use. Stronger hardware is the real upgrade cost.",
+            "why_required": "Needed when you want privacy, offline use or zero API bills.",
+            "better_when": "Choose it for privacy and a backup demo. Expect slower and weaker answers than large hosted models on modest hardware."
+          },
+          "tools": [
+            {
+              "n": "Ollama",
+              "d": "Simple command-line and API runner for open models.",
+              "u": "https://ollama.com",
+              "cost": "open-source"
+            },
+            {
+              "n": "LM Studio",
+              "d": "Desktop app with a chat UI and model browser.",
+              "u": "https://lmstudio.ai",
+              "cost": "free"
+            },
+            {
+              "n": "llama.cpp",
+              "d": "The efficient C++ engine many runners are built on.",
+              "u": "https://github.com/ggml-org/llama.cpp",
+              "cost": "open-source"
+            },
+            {
+              "n": "vLLM",
+              "d": "High-throughput server for serving models on GPUs.",
+              "u": "https://github.com/vllm-project/vllm",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Ollama model library",
+              "d": "Browse models you can run locally.",
+              "u": "https://ollama.com/library",
+              "type": "tool"
+            },
+            {
+              "n": "Ollama on GitHub",
+              "d": "Docs and API reference.",
+              "u": "https://github.com/ollama/ollama",
+              "type": "docs"
+            }
+          ]
+        },
+        {
+          "id": "ai-llm-apis",
+          "position": 5,
+          "name": "LLM APIs",
+          "role": "Add AI to your own app",
+          "eli5": "An API lets your own app borrow a powerful AI over the internet and pay only for what it uses.",
+          "student": "You send text to a provider’s server with an API key and get a reply back. Pricing is usually per token (a few characters of text), and many providers offer a limited free tier.",
+          "engineer": "Requests carry a model name, messages, parameters and optional tools, and responses can stream tokens. Cost scales with input plus output tokens, and rate limits apply per key. A router such as LiteLLM or OpenRouter gives one interface across providers. Keys must stay on the server.",
+          "code": "from litellm import completion\n\nr = completion(model='<provider>/<model-name>',\n               messages=[{'role': 'user', 'content': 'Explain DNS in one line'}])\nprint(r.choices[0].message.content)",
+          "facts": {
+            "role": "The way developers put language models inside their own products.",
+            "why_built": "So apps can use strong models without hosting them.",
+            "where_to_use": "Chatbots, RAG tutors, summarisers, classifiers, agents and back-end automation.",
+            "how_to_use": "Create an account, generate an API key, keep it in a server-side environment variable, and call the provider’s SDK or a router.",
+            "who_can_use": "Developers with an account and, for most providers, a billing method after the free tier.",
+            "free_version": "Several providers offer free tiers with rate limits, such as Gemini and Groq. Limits change.",
+            "paid_version": "Pay-as-you-go per token, with higher limits and stronger models.",
+            "why_required": "Needed when your app needs top-quality models without running GPUs.",
+            "better_when": "Better than local models for quality and speed of setup. Worse for privacy, offline use and cost at very high volume."
+          },
+          "tools": [
+            {
+              "n": "OpenAI API",
+              "d": "GPT models, embeddings and more.",
+              "u": "https://platform.openai.com",
+              "cost": "paid"
+            },
+            {
+              "n": "Claude API",
+              "d": "Anthropic’s models through the Claude Platform.",
+              "u": "https://docs.claude.com",
+              "cost": "paid"
+            },
+            {
+              "n": "Gemini API",
+              "d": "Google’s models with a free tier in AI Studio.",
+              "u": "https://ai.google.dev",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Groq",
+              "d": "Fast hosted open models with a free tier.",
+              "u": "https://console.groq.com",
+              "cost": "free-tier"
+            },
+            {
+              "n": "OpenRouter",
+              "d": "One API for many models from many providers.",
+              "u": "https://openrouter.ai",
+              "cost": "free-tier"
+            },
+            {
+              "n": "LiteLLM",
+              "d": "Open-source router with one interface for many providers.",
+              "u": "https://docs.litellm.ai",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Claude API docs",
+              "d": "Quickstart, tool use and streaming.",
+              "u": "https://docs.claude.com",
+              "type": "docs"
+            },
+            {
+              "n": "Gemini API docs",
+              "d": "Quickstart and model list.",
+              "u": "https://ai.google.dev/gemini-api/docs",
+              "type": "docs"
+            }
+          ]
+        },
+        {
+          "id": "ai-coding-assistants",
+          "position": 6,
+          "name": "AI Coding Assistants",
+          "role": "Write and fix code faster",
+          "eli5": "A coding assistant is a helper inside your editor that suggests, writes and fixes code.",
+          "student": "It reads your open files, suggests completions, answers questions about your code and, in agent mode, edits several files and runs commands. You review every change.",
+          "engineer": "Assistants build context from your repo (open files, search, embeddings, rules files such as AGENTS.md), send it to an LLM and apply the returned edits as diffs. Agent modes loop through plan, edit, run tests and read errors. Review diffs and keep secrets out of the context.",
+          "code": "# AGENTS.md (rules the assistant reads each session)\n- Work one phase at a time and stop after each.\n- Never read or print .env files.",
+          "facts": {
+            "role": "A pair programmer built into your editor or terminal.",
+            "why_built": "To remove repetitive coding work and speed up debugging and learning.",
+            "where_to_use": "Everyday coding, tests, refactoring, explaining unfamiliar code, and building prototypes.",
+            "how_to_use": "Install the extension, app or CLI, open your project, describe the task, then read the diff and run the tests before accepting.",
+            "who_can_use": "Anyone who codes. Beginners should still learn why the code works.",
+            "free_version": "Several tools offer free tiers with usage limits. These change often.",
+            "paid_version": "Paid plans give higher limits and access to stronger models.",
+            "why_required": "Not strictly required, but it saves a lot of time on large projects and hackathons.",
+            "better_when": "Pick by workflow: editor-integrated tools for everyday coding, agentic IDEs or terminal tools for multi-file tasks. Always review and test."
+          },
+          "tools": [
+            {
+              "n": "GitHub Copilot",
+              "d": "Completions and chat inside VS Code and other editors.",
+              "u": "https://github.com/features/copilot",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Cursor",
+              "d": "AI-first code editor.",
+              "u": "https://www.cursor.com",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Claude Code",
+              "d": "Agentic coding in the terminal, desktop app and IDEs.",
+              "u": "https://docs.claude.com",
+              "cost": "paid"
+            },
+            {
+              "n": "Google Antigravity",
+              "d": "Agent-first development environment from Google.",
+              "u": "https://antigravity.google",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Continue",
+              "d": "Open-source assistant for VS Code and JetBrains.",
+              "u": "https://www.continue.dev",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "GitHub Copilot docs",
+              "d": "Setup and best practices.",
+              "u": "https://docs.github.com/copilot",
+              "type": "docs"
+            },
+            {
+              "n": "Claude Code docs",
+              "d": "Install and workflows.",
+              "u": "https://docs.claude.com",
+              "type": "docs"
+            }
+          ]
+        },
+        {
+          "id": "ai-frameworks",
+          "position": 7,
+          "name": "Agent & RAG Frameworks",
+          "role": "Building blocks for AI apps",
+          "eli5": "Frameworks are ready-made Lego sets for building AI apps so you don’t start from scratch.",
+          "student": "They provide building blocks such as document loaders, text splitters, retrievers, prompts and agent loops. LangGraph models an agent as a graph of steps, and LlamaIndex focuses on connecting your data to LLMs.",
+          "engineer": "LangGraph passes a typed state between nodes with conditional edges, which suits retry loops like corrective RAG. Frameworks add abstraction and some lock-in, so keep your retrieval and prompts testable and thin.",
+          "code": "from langgraph.graph import StateGraph, END\n\ng = StateGraph(dict)\ng.add_node('retrieve', retrieve)\ng.add_node('generate', generate)\ng.set_entry_point('retrieve')\ng.add_edge('retrieve', 'generate')\ng.add_edge('generate', END)\napp = g.compile()",
+          "facts": {
+            "role": "Libraries that connect models, data, tools and control flow.",
+            "why_built": "Because every AI app needed the same parts: loading data, retrieving, prompting and looping.",
+            "where_to_use": "RAG systems, agents with tools, multi-step workflows.",
+            "how_to_use": "Install the Python package, define your steps as nodes or chains, and test each step on its own.",
+            "who_can_use": "Developers comfortable with Python or JavaScript.",
+            "free_version": "The core frameworks are open source.",
+            "paid_version": "Optional hosted extras, such as tracing and monitoring services, may be paid.",
+            "why_required": "Saves time on loops, state and tool handling, but you can build small pipelines without one.",
+            "better_when": "Use a framework for loops, tools and state. Use plain Python for a simple pipeline."
+          },
+          "tools": [
+            {
+              "n": "LangGraph",
+              "d": "Graph-based agent workflows.",
+              "u": "https://langchain-ai.github.io/langgraph/",
+              "cost": "open-source"
+            },
+            {
+              "n": "LangChain",
+              "d": "Components for LLM apps and RAG.",
+              "u": "https://docs.langchain.com",
+              "cost": "open-source"
+            },
+            {
+              "n": "LlamaIndex",
+              "d": "Data framework for connecting documents to LLMs.",
+              "u": "https://www.llamaindex.ai",
+              "cost": "open-source"
+            },
+            {
+              "n": "Haystack",
+              "d": "Pipelines for search and RAG.",
+              "u": "https://haystack.deepset.ai",
+              "cost": "open-source"
+            }
+          ],
+          "resources": [
+            {
+              "n": "LangGraph docs",
+              "d": "Concepts and tutorials.",
+              "u": "https://langchain-ai.github.io/langgraph/",
+              "type": "docs"
+            },
+            {
+              "n": "LangChain docs",
+              "d": "Guides for building RAG apps.",
+              "u": "https://docs.langchain.com",
+              "type": "docs"
+            }
+          ]
+        },
+        {
+          "id": "ai-vector-db",
+          "position": 8,
+          "name": "Vector Databases",
+          "role": "Search by meaning",
+          "eli5": "A vector database is a library that shelves information by meaning, so similar things sit next to each other.",
+          "student": "It stores embeddings and quickly finds the closest ones to a question’s embedding. Many also support filters (by user or subject) and keyword search.",
+          "engineer": "Approximate nearest-neighbour indexes such as HNSW trade a little accuracy for speed. Production setups add payload filters, hybrid dense plus sparse search and per-tenant isolation.",
+          "code": "-- pgvector: the 6 chunks closest to a query embedding\nselect id, content\nfrom chunks\norder by embedding <=> '[0.1, 0.2, 0.3]'\nlimit 6;",
+          "facts": {
+            "role": "Storage and fast similarity search for embeddings.",
+            "why_built": "Normal databases match exact values, but RAG needs ‘closest in meaning’.",
+            "where_to_use": "RAG, semantic search, recommendations and duplicate detection.",
+            "how_to_use": "Embed your chunks, store the vectors with metadata, then embed each question and query for the nearest vectors.",
+            "who_can_use": "Developers building search or RAG features.",
+            "free_version": "Chroma, FAISS and pgvector are open source, and Qdrant and several managed services offer free cloud tiers.",
+            "paid_version": "Managed services charge for storage, scale and uptime.",
+            "why_required": "Needed once your document set is too big to scan every time.",
+            "better_when": "Chroma or FAISS for quick prototypes, pgvector if you already use PostgreSQL, Qdrant for filtered hybrid search, and a managed service if you don’t want to run infrastructure."
+          },
+          "tools": [
+            {
+              "n": "Qdrant",
+              "d": "Vector database with a free cloud tier and local mode.",
+              "u": "https://qdrant.tech",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Chroma",
+              "d": "Simple local vector store for prototypes.",
+              "u": "https://www.trychroma.com",
+              "cost": "open-source"
+            },
+            {
+              "n": "pgvector",
+              "d": "Vector search inside PostgreSQL.",
+              "u": "https://github.com/pgvector/pgvector",
+              "cost": "open-source"
+            },
+            {
+              "n": "FAISS",
+              "d": "Fast similarity search library from Meta.",
+              "u": "https://github.com/facebookresearch/faiss",
+              "cost": "open-source"
+            },
+            {
+              "n": "Pinecone",
+              "d": "Managed vector database.",
+              "u": "https://www.pinecone.io",
+              "cost": "free-tier"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Qdrant documentation",
+              "d": "Hybrid search, filtering and indexing.",
+              "u": "https://qdrant.tech/documentation/",
+              "type": "docs"
+            },
+            {
+              "n": "pgvector README",
+              "d": "Install and query vectors in PostgreSQL.",
+              "u": "https://github.com/pgvector/pgvector",
+              "type": "docs"
+            }
+          ]
+        },
+        {
+          "id": "ai-finetune-eval",
+          "position": 9,
+          "name": "Fine-Tuning & Evaluation",
+          "role": "Adapt a model, then measure it",
+          "eli5": "Fine-tuning is extra tutoring for a model on your subject, and evaluation is the exam that shows whether it worked.",
+          "student": "Fine-tuning updates a model on your own examples so it fits your domain. QLoRA does this cheaply by training small add-on layers on a compressed model. Evaluation measures answer quality and retrieval accuracy using test questions.",
+          "engineer": "LoRA trains low-rank adapter matrices while the base weights stay frozen, and QLoRA does it on a 4-bit quantised base. For RAG, fine-tuning the embedding model on query and passage pairs can raise Hit@k. Compare before and after on a held-out set with metrics such as faithfulness, context precision and Hit@k, and trace live calls with an observability tool.",
+          "code": "from peft import LoraConfig\n\nconfig = LoraConfig(r=16, lora_alpha=32, target_modules=['q_proj', 'v_proj'])",
+          "facts": {
+            "role": "Tools to specialise a model and prove that it improved.",
+            "why_built": "General models don’t know your domain, and ‘it seems better’ is not evidence.",
+            "where_to_use": "Domain assistants, better retrieval, and any project where you must show measured results.",
+            "how_to_use": "Build a dataset from real questions, train adapters with PEFT, TRL or Unsloth, then score the base and tuned models on the same test set.",
+            "who_can_use": "Developers with a GPU or a free notebook GPU. Free notebook limits change.",
+            "free_version": "The main libraries are open source, and some notebook services offer limited free GPU time.",
+            "paid_version": "Longer training and bigger models need paid GPU time. Hosted tracing and monitoring tools often have paid plans.",
+            "why_required": "Needed when general models are not accurate enough, and for honest numbers in a demo.",
+            "better_when": "Try better prompts and retrieval first, since they are cheaper. Fine-tune when you have enough good examples and a clear metric."
+          },
+          "tools": [
+            {
+              "n": "PEFT",
+              "d": "LoRA and other parameter-efficient methods.",
+              "u": "https://github.com/huggingface/peft",
+              "cost": "open-source"
+            },
+            {
+              "n": "TRL",
+              "d": "Training library for supervised fine-tuning and preference tuning.",
+              "u": "https://github.com/huggingface/trl",
+              "cost": "open-source"
+            },
+            {
+              "n": "Unsloth",
+              "d": "Faster, lower-memory fine-tuning.",
+              "u": "https://github.com/unslothai/unsloth",
+              "cost": "open-source"
+            },
+            {
+              "n": "RAGAS",
+              "d": "Metrics for evaluating RAG pipelines.",
+              "u": "https://docs.ragas.io",
+              "cost": "open-source"
+            },
+            {
+              "n": "Langfuse",
+              "d": "Tracing and evaluation for LLM apps, self-hostable.",
+              "u": "https://langfuse.com",
+              "cost": "free-tier"
+            }
+          ],
+          "resources": [
+            {
+              "n": "PEFT documentation",
+              "d": "Guides for LoRA and QLoRA.",
+              "u": "https://huggingface.co/docs/peft",
+              "type": "docs"
+            },
+            {
+              "n": "RAGAS documentation",
+              "d": "Faithfulness, context precision and recall explained.",
+              "u": "https://docs.ragas.io",
+              "type": "docs"
+            }
+          ]
+        },
+        {
+          "id": "ai-media",
+          "position": 10,
+          "name": "Image, Speech & Media Tools",
+          "role": "Create and understand pictures and audio",
+          "eli5": "These tools make or understand pictures and voices from a description.",
+          "student": "Image tools turn a text description into a picture. Speech tools turn audio into text or text into a voice. Some are open and run locally, and others are hosted subscriptions.",
+          "engineer": "Diffusion models start from noise and denoise step by step, guided by a text embedding. Whisper is an encoder-decoder transformer for speech recognition. Licences and ownership rules for generated content differ by tool and plan.",
+          "code": "import whisper\n\nmodel = whisper.load_model('base')\nprint(model.transcribe('lecture.mp3')['text'])",
+          "facts": {
+            "role": "Generate and transcribe images, audio and video.",
+            "why_built": "To make creative and accessibility work faster, such as captions, voice-overs and visuals.",
+            "where_to_use": "Lecture transcripts, posters, illustrations, voice-overs and accessibility features.",
+            "how_to_use": "Use a hosted app for quick results, or run an open model locally for control. Always check the licence and credit AI-generated content.",
+            "who_can_use": "Anyone. Commercial use depends on the tool’s licence and your plan.",
+            "free_version": "Open tools such as Whisper and Stable Diffusion are free to run if you have the hardware, and some hosted tools have small free tiers.",
+            "paid_version": "Many image and voice services are subscriptions or pay per use.",
+            "why_required": "Needed when text alone is not enough, for example for captions or visuals.",
+            "better_when": "Open tools give control and low cost. Hosted ones give quality with little setup. Never use them to impersonate real people."
+          },
+          "tools": [
+            {
+              "n": "Whisper",
+              "d": "Open-source speech-to-text from OpenAI.",
+              "u": "https://github.com/openai/whisper",
+              "cost": "open-source"
+            },
+            {
+              "n": "Diffusers",
+              "d": "Hugging Face library for image generation models.",
+              "u": "https://huggingface.co/docs/diffusers",
+              "cost": "open-source"
+            },
+            {
+              "n": "ComfyUI",
+              "d": "Node-based interface for running image models locally.",
+              "u": "https://github.com/comfyanonymous/ComfyUI",
+              "cost": "open-source"
+            },
+            {
+              "n": "ElevenLabs",
+              "d": "Hosted text-to-speech and voice tools.",
+              "u": "https://elevenlabs.io",
+              "cost": "free-tier"
+            },
+            {
+              "n": "Midjourney",
+              "d": "Hosted image generation.",
+              "u": "https://www.midjourney.com",
+              "cost": "paid"
+            }
+          ],
+          "resources": [
+            {
+              "n": "Diffusers documentation",
+              "d": "Quickstart for image generation.",
+              "u": "https://huggingface.co/docs/diffusers",
+              "type": "docs"
+            },
+            {
+              "n": "Whisper on GitHub",
+              "d": "Install and usage.",
+              "u": "https://github.com/openai/whisper",
+              "type": "docs"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "ai-q1",
+          "prompt": "What does ‘open-weight’ mean for an AI model?",
+          "options": [
+            "The trained parameters can be downloaded, but the training data and code may not be published",
+            "The model is always free for any commercial use",
+            "The model runs only in the cloud",
+            "The model has no licence"
+          ],
+          "answer_index": 0,
+          "explanation": "Open weights means you can download the trained parameters. Licences still apply, and Llama’s licence, for example, is source-available rather than open source."
+        },
+        {
+          "id": "ai-q2",
+          "prompt": "Which kind of tool lets you run a language model on your own laptop with no internet?",
+          "options": [
+            "A local runner such as Ollama or LM Studio",
+            "A CDN",
+            "A vector database",
+            "A hosted chat website"
+          ],
+          "answer_index": 0,
+          "explanation": "Local runners download a model and run it on your own hardware, so it works offline and your data stays on your machine."
+        },
+        {
+          "id": "ai-q3",
+          "prompt": "In LLM API pricing, what is a token?",
+          "options": [
+            "A small piece of text, used to count input and output",
+            "An API password",
+            "A type of database",
+            "A model licence"
+          ],
+          "answer_index": 0,
+          "explanation": "Providers count tokens, which are pieces of words or characters, for the text you send and the text you get back, and charge accordingly."
+        },
+        {
+          "id": "ai-q4",
+          "prompt": "What does QLoRA do?",
+          "options": [
+            "Trains small adapter layers on a compressed (quantised) base model to save memory",
+            "Deletes a model’s training data",
+            "Translates text between languages",
+            "Hosts a model in the cloud"
+          ],
+          "answer_index": 0,
+          "explanation": "QLoRA keeps the base weights frozen in 4-bit form and trains small adapters, which makes fine-tuning possible on much smaller GPUs."
+        },
+        {
+          "id": "ai-q5",
+          "prompt": "Which statement about choosing AI tools is most accurate?",
+          "options": [
+            "The best tool depends on privacy needs, budget, quality and setup effort",
+            "One tool is best for every situation",
+            "Paid tools are always better",
+            "Open models are always worse"
+          ],
+          "answer_index": 0,
+          "explanation": "Each option trades off cost, quality, privacy and effort, so the right choice depends on your situation."
+        },
+        {
+          "id": "ai-q6",
+          "prompt": "Where should an LLM API key be stored in a web app?",
+          "options": [
+            "On the backend server, in an environment variable",
+            "In the frontend JavaScript",
+            "In a public GitHub repository",
+            "In the page’s HTML comments"
+          ],
+          "answer_index": 0,
+          "explanation": "Anyone can read frontend code, so keys there can be stolen. Keep them on the server and call the provider from there."
+        }
+      ]
+    }
+  ]
+}
