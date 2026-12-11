@@ -435,8 +435,52 @@ body {
   animation: htw-pulse 2.2s ease-in-out infinite;
 }
 @keyframes htw-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 var(--badge-info-border); }
-  50% { box-shadow: 0 0 0 6px transparent; }
+  0%, 100% { box-shadow: 0 0 0 1px var(--accent-blue), 0 0 26px -6px var(--accent-blue); }
+  50% { box-shadow: 0 0 0 1px var(--accent-blue), 0 0 8px -4px var(--accent-blue); }
+}
+
+/* ── HTW Learn: glass panels, dot grid and node cards (design reference: Gemini "HTW OS") ──
+   Built only from the existing theme variables, so dark and light both work. */
+.htw-dotgrid {
+  padding: 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.5rem;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text-muted) 30%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+.htw-glass {
+  background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-composer);
+}
+.htw-glass-node {
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-composer);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.htw-glass-node:hover {
+  transform: translateY(-2px);
+}
+.htw-glass-node.htw-node-selected {
+  background: color-mix(in srgb, var(--accent-blue) 12%, var(--bg-surface));
+}
+@media (prefers-reduced-motion: reduce) {
+  .htw-glass-node {
+    transition: none;
+  }
+  .htw-glass-node:hover {
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .htw-edge,

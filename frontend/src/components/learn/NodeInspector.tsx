@@ -112,7 +112,7 @@ export function NodeInspector({
   return (
     <section
       aria-label={`Inspector: ${node.name}`}
-      className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 sm:p-4"
+      className="htw-glass rounded-3xl p-3 sm:p-4"
     >
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">

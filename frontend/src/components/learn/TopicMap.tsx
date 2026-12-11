@@ -22,7 +22,7 @@ export function TopicMap({ nodes, selectedId, onSelect }: TopicMapProps) {
     selectedIdx < 0 ? -1 : selectedIdx < nodes.length - 1 ? selectedIdx : selectedIdx - 1;
 
   return (
-    <ol className="htw-map" aria-label="Topic map: choose a step to learn">
+    <ol className="htw-map htw-dotgrid" aria-label="Topic map: choose a step to learn">
       {nodes.map((node, idx) => {
         const selected = node.id === selectedId;
         const isLast = idx === nodes.length - 1;
@@ -33,10 +33,10 @@ export function TopicMap({ nodes, selectedId, onSelect }: TopicMapProps) {
               onClick={() => onSelect(node.id)}
               aria-pressed={selected}
               aria-label={`Step ${node.position}: ${node.name}${node.completed ? " (completed)" : ""}`}
-              className={`flex min-h-[84px] w-full flex-col items-start gap-1 rounded-2xl border p-3 text-left transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-blue)] ${
+              className={`htw-glass-node flex min-h-[84px] w-full flex-col items-start gap-1 rounded-2xl border p-3 text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-blue)] ${
                 selected
-                  ? "htw-node-selected border-[var(--accent-blue)] bg-[var(--badge-info-bg)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-pill-hover)]"
+                  ? "htw-node-selected border-[var(--accent-blue)]"
+                  : "border-[var(--border-subtle)] hover:border-[var(--border-pill-hover)]"
               }`}
             >
               <span className="flex w-full items-center justify-between gap-2 text-[13px] text-[var(--text-muted)]">

@@ -238,7 +238,7 @@ export function LearnView({
                       <button
                         type="button"
                         onClick={() => void openTopic(t.id)}
-                        className="flex h-full w-full flex-col gap-2 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-left hover:border-[var(--border-pill-hover)] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-blue)]"
+                        className="htw-glass-node flex h-full w-full flex-col gap-2 rounded-3xl border border-[var(--border-subtle)] p-4 text-left hover:border-[var(--border-pill-hover)] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-blue)]"
                       >
                         <span className="flex items-start justify-between gap-3">
                           <span>
