@@ -438,6 +438,7 @@ def register_learn_routes(
                     subject=subject,
                     study_mode="eli5" if payload.level == "eli5" else "study",
                     strict_grounding=True,
+                    lock_external=True,  # the tutor never answers from outside the HTW library
                     user_id=system_user,
                     not_found_message=LEARN_NOT_FOUND_MESSAGE,
                 ):

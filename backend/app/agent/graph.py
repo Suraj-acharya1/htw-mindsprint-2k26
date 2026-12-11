@@ -59,6 +59,7 @@ class AgentState(TypedDict):
     history: list[dict[str, str]]
     contextualized: bool
     allow_external: bool
+    lock_external: bool
     requested_subject: Optional[str]
     target_subject: Optional[str]
     doc_id: Optional[str]
@@ -536,7 +537,10 @@ class AgenticRAGGraph:
         """
         raw_query = state["query"].strip()
         strict = state.get("strict_grounding", True)
-        allow_external = (not strict) or bool(_EXTERNAL_RESOURCE_RE.search(raw_query))
+        # lock_external (set by the HTW Learn tutor) means no wording in a question and no model
+        # judgement can switch on answers from outside the indexed library.
+        locked = bool(state.get("lock_external"))
+        allow_external = False if locked else ((not strict) or bool(_EXTERNAL_RESOURCE_RE.search(raw_query)))
 
         raw_history = state.get("history") or []
         recent_history = [
@@ -608,7 +612,7 @@ class AgenticRAGGraph:
             parsed = _parse_json_object(res.content)
             if parsed and str(parsed.get("rewritten_query") or "").strip():
                 rewritten = str(parsed["rewritten_query"]).strip()
-                if parsed.get("allow_external") is True:
+                if parsed.get("allow_external") is True and not locked:
                     allow_external = True
             elif res.content.strip() and not res.content.strip().startswith("{"):
                 rewritten = res.content.strip()
@@ -924,6 +928,8 @@ class AgenticRAGGraph:
         passages = state.get("passages") or []
         strict = state.get("strict_grounding", True)
         allow_external = state.get("allow_external", False) or (not strict)
+        if state.get("lock_external"):
+            allow_external = False
 
         if (not passages or (strict and not state.get("is_relevant"))) and not allow_external:
             if on_token is not None:
@@ -1073,6 +1079,7 @@ class AgenticRAGGraph:
         strict_grounding: bool = True,
         user_id: Optional[str] = None,
         not_found_message: Optional[str] = None,
+        lock_external: bool = False,
     ) -> AsyncIterator[tuple[str, dict[str, Any]]]:
         """
         Execute the LangGraph agent and yield SSE events:
@@ -1100,7 +1107,8 @@ class AgenticRAGGraph:
             "original_query": query,
             "history": normalized_history,
             "contextualized": False,
-            "allow_external": not strict_grounding,
+            "allow_external": not strict_grounding and not lock_external,
+            "lock_external": lock_external,
             "requested_subject": subject,
             "target_subject": None,
             "doc_id": doc_id,
