@@ -74,6 +74,11 @@ class Settings(BaseSettings):
     fast_full_doc_max_chars: int = 20000
     retrieval_timeout_s: float = 10.0
     max_crag_retries: int = 2
+    # HTW Learn module
+    htw_system_user_id: Optional[str] = None  # user whose library (HTW * subjects) the tutor searches
+    learn_daily_limit: int = 60  # tutor questions per user per day (separate from FREE_DAILY_QUOTA)
+    rate_limit_learn: str = "30/minute"
+    learn_seed_path: Optional[Path] = None  # defaults to <repo>/content/learn_seed.json
     allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
     @property

@@ -346,3 +346,149 @@ body {
     font-size: 11.5pt !important;
   }
 }
+
+/* ── HTW Learn: animated node map (existing theme variables only) ─────────── */
+.htw-map {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 1.75rem;
+  column-gap: 2rem;
+}
+@media (min-width: 768px) {
+  .htw-map {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.htw-node-wrap {
+  position: relative;
+}
+/* Connector to the next node: vertical on phones, horizontal on wider screens. */
+.htw-edge {
+  position: absolute;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--accent-blue) 0 6px,
+    transparent 6px 12px
+  );
+  background-size: 2px 12px;
+  background-repeat: repeat-y;
+  opacity: 0.55;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 1.75rem;
+  animation: htw-dash-y 1s linear infinite;
+  pointer-events: none;
+}
+.htw-packet {
+  position: absolute;
+  left: -3px;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent-coral);
+  box-shadow: 0 0 10px var(--accent-coral);
+  animation: htw-packet-y 1.1s ease-in-out infinite;
+}
+@media (min-width: 768px) {
+  .htw-edge {
+    left: 100%;
+    top: 50%;
+    width: 2rem;
+    height: 2px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--accent-blue) 0 6px,
+      transparent 6px 12px
+    );
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+    animation: htw-dash-x 1s linear infinite;
+  }
+  .htw-edge.htw-edge-row-end {
+    display: none;
+  }
+  .htw-packet {
+    left: 0;
+    top: -3px;
+    animation: htw-packet-x 1.1s ease-in-out infinite;
+  }
+}
+@keyframes htw-dash-y {
+  to { background-position: 0 12px; }
+}
+@keyframes htw-dash-x {
+  to { background-position: 12px 0; }
+}
+@keyframes htw-packet-y {
+  from { transform: translateY(0); opacity: 0.2; }
+  50% { opacity: 1; }
+  to { transform: translateY(1.55rem); opacity: 0.2; }
+}
+@keyframes htw-packet-x {
+  from { transform: translateX(0); opacity: 0.2; }
+  50% { opacity: 1; }
+  to { transform: translateX(1.8rem); opacity: 0.2; }
+}
+.htw-node-selected {
+  animation: htw-pulse 2.2s ease-in-out infinite;
+}
+@keyframes htw-pulse {
+  0%, 100% { box-shadow: 0 0 0 1px var(--accent-blue), 0 0 26px -6px var(--accent-blue); }
+  50% { box-shadow: 0 0 0 1px var(--accent-blue), 0 0 8px -4px var(--accent-blue); }
+}
+
+/* ── HTW Learn: glass panels, dot grid and node cards (design reference: Gemini "HTW OS") ──
+   Built only from the existing theme variables, so dark and light both work. */
+.htw-dotgrid {
+  padding: 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.5rem;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text-muted) 30%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+.htw-glass {
+  background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-composer);
+}
+.htw-glass-node {
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-composer);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.htw-glass-node:hover {
+  transform: translateY(-2px);
+}
+.htw-glass-node.htw-node-selected {
+  background: color-mix(in srgb, var(--accent-blue) 12%, var(--bg-surface));
+}
+@media (prefers-reduced-motion: reduce) {
+  .htw-glass-node {
+    transition: none;
+  }
+  .htw-glass-node:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .htw-edge,
+  .htw-packet,
+  .htw-node-selected {
+    animation: none;
+  }
+  .htw-packet {
+    opacity: 1;
+  }
+}

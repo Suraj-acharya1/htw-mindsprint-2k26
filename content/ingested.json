@@ -1,0 +1,142 @@
+[
+  {
+    "file": "00-overview.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "01-chat-assistants.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "02-open-weight-models-llama-and-more.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "03-hugging-face.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "04-local-runners.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "05-llm-apis.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "06-ai-coding-assistants.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "07-agent-rag-frameworks.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "08-vector-databases.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "09-fine-tuning-evaluation.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "10-image-speech-media-tools.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "99-questions-and-answers.md",
+    "subject": "HTW AI Tools",
+    "ok": true
+  },
+  {
+    "file": "00-overview.md",
+    "subject": "HTW Frontend",
+    "ok": true
+  },
+  {
+    "file": "01-html-css.md",
+    "subject": "HTW Frontend",
+    "ok": true
+  },
+  {
+    "file": "02-javascript.md",
+    "subject": "HTW Frontend",
+    "ok": true
+  },
+  {
+    "file": "03-react.md",
+    "subject": "HTW Frontend",
+    "ok": true
+  },
+  {
+    "file": "04-build-tools-packages.md",
+    "subject": "HTW Frontend",
+    "ok": true
+  },
+  {
+    "file": "05-rendering-devtools.md",
+    "subject": "HTW Frontend",
+    "ok": true
+  },
+  {
+    "file": "06-deploy-cdn.md",
+    "subject": "HTW Frontend",
+    "ok": true
+  },
+  {
+    "file": "99-questions-and-answers.md",
+    "subject": "HTW Frontend",
+    "ok": true
+  },
+  {
+    "file": "00-overview.md",
+    "subject": "HTW RAG",
+    "ok": true
+  },
+  {
+    "file": "01-ingest-parse.md",
+    "subject": "HTW RAG",
+    "ok": true
+  },
+  {
+    "file": "02-chunking.md",
+    "subject": "HTW RAG",
+    "ok": true
+  },
+  {
+    "file": "03-embeddings.md",
+    "subject": "HTW RAG",
+    "ok": true
+  },
+  {
+    "file": "04-hybrid-retrieval.md",
+    "subject": "HTW RAG",
+    "ok": true
+  },
+  {
+    "file": "05-grade-self-correct.md",
+    "subject": "HTW RAG",
+    "ok": true
+  },
+  {
+    "file": "06-answer-cite-evaluate.md",
+    "subject": "HTW RAG",
+    "ok": true
+  },
+  {
+    "file": "99-questions-and-answers.md",
+    "subject": "HTW RAG",
+    "ok": true
+  }
+]

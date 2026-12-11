@@ -109,6 +109,10 @@ def test_ingest_multipage_pdf_and_search_exact_page_metadata(tmp_path: Path) -> 
     parser = PDFParser(
         ocr_fn=lambda _img_bytes: "Scanned Diagram Notes\n\nBragg diffraction peaks satisfy n lambda = 2 d sin theta."
     )
+    # /upload parses with fast_mode=True, which deliberately skips slow OCR on multi-page PDFs.
+    # This test covers the OCR path, so force the full parse.
+    _fast_parse = parser.parse
+    parser.parse = lambda **kw: _fast_parse(**{**kw, "fast_mode": False})
     app = create_app(
         settings=settings,
         embedder=DeterministicHashEmbedder(),

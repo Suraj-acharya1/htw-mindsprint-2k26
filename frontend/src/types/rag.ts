@@ -413,3 +413,115 @@ export interface UserPreferences {
   studyMode: StudyMode;
   lowPower3D?: boolean;
 }
+
+// ── HTW Learn module ─────────────────────────────────────────────────────────
+
+export type LearnLevel = "eli5" | "student" | "engineer";
+
+export interface LearnLink {
+  n: string;
+  d: string;
+  u: string;
+  cost?: string;
+  type?: string;
+}
+
+export interface LearnNode {
+  id: string;
+  position: number;
+  name: string;
+  role: string;
+  eli5: string;
+  student: string;
+  engineer: string;
+  code?: string;
+  facts?: Record<string, string>;
+  tools: LearnLink[];
+  resources: LearnLink[];
+  completed: boolean;
+}
+
+export interface LearnQuizQuestion {
+  id: string;
+  prompt: string;
+  options: string[];
+}
+
+export interface LearnDecision {
+  situation: string;
+  pick: string;
+  why: string;
+}
+
+export interface LearnTopicCard {
+  id: string;
+  title: string;
+  category?: string | null;
+  summary?: string | null;
+  node_count: number;
+  quiz_count: number;
+  completed_nodes: number;
+  best_quiz?: { score: number; total: number } | null;
+}
+
+export interface LearnTopic {
+  id: string;
+  title: string;
+  category?: string | null;
+  summary?: string | null;
+  last_checked?: string;
+  pricing_note?: string;
+  decision_guide?: LearnDecision[];
+  nodes: LearnNode[];
+  quiz: LearnQuizQuestion[];
+  completed_nodes: number;
+}
+
+export interface LearnSummary {
+  topics: LearnTopicCard[];
+  total_nodes: number;
+  completed_nodes: number;
+  quiz_attempts: { attempt_id: string; topic_id: string; score: number; total: number; created_at: string }[];
+  recent_questions: { question: string; topic_id?: string | null; grounded: boolean; created_at: string }[];
+  streak_days: number;
+  ask_today: number;
+  ask_limit: number;
+}
+
+export interface LearnQuizResult {
+  topic_id: string;
+  score: number;
+  total: number;
+  results: {
+    question_id: string;
+    chosen_index: number | null;
+    correct_index: number;
+    correct: boolean;
+    explanation: string;
+  }[];
+}
+
+export interface LearnLabResponse {
+  doc_id: string;
+  text: string;
+  chunks: { index: number; start: number; end: number; heading: string; text: string }[];
+  retrieved: { index: number; score: number }[];
+  retriever: string;
+  settings: { min_chars: number; max_chars: number; overlap: number };
+}
+
+export interface LearnEvalResponse {
+  available: boolean;
+  measured_at?: string;
+  settings?: Record<string, string | number>;
+  summary?: Record<string, number | null>;
+}
+
+export interface LearnDonePayload {
+  answer: string;
+  grounded?: boolean;
+  refused?: boolean;
+  level?: LearnLevel;
+  first_token_ms?: number | null;
+  total_ms?: number | null;
+}

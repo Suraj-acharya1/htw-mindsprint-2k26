@@ -1,0 +1,390 @@
+{
+  "label": "cached",
+  "note": "Pre-written from the HTW lesson text, not generated live. Used only when the tutor cannot be reached.",
+  "entries": [
+    {
+      "id": "q01",
+      "question": "What do HTML and CSS each do on a web page?",
+      "topic_id": "frontend",
+      "answer": "**HTML & CSS.** HTML describes the elements on a page: headings, buttons, images, forms. CSS controls how they look and where they sit, using selectors, the box model, flexbox and grid.",
+      "sources": [
+        {
+          "node_id": "fe-html-css",
+          "node_name": "HTML & CSS",
+          "file_name": "01-html-css.md"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "Why does long synchronous JavaScript freeze the page?",
+      "topic_id": "frontend",
+      "answer": "**JavaScript.** JavaScript runs in the browser, listens for events like clicks, changes the page, and talks to servers with fetch. It does one thing at a time but handles waiting through async code such as promises and async/await.",
+      "sources": [
+        {
+          "node_id": "fe-javascript",
+          "node_name": "JavaScript",
+          "file_name": "02-javascript.md"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "What does React do when state changes?",
+      "topic_id": "frontend",
+      "answer": "**React.** A React component is a function that returns UI. When its state changes, React runs the function again, compares the new result with the old one, and updates only the parts of the page that changed.",
+      "sources": [
+        {
+          "node_id": "fe-react",
+          "node_name": "React",
+          "file_name": "03-react.md"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "What does a build tool like Vite do for production?",
+      "topic_id": "frontend",
+      "answer": "**Build Tools & Packages.** A package manager like npm downloads libraries for you. A build tool such as Vite bundles your code, turns TypeScript and JSX into plain JavaScript, and minifies it so the browser downloads less.",
+      "sources": [
+        {
+          "node_id": "fe-build-tools",
+          "node_name": "Build Tools & Packages",
+          "file_name": "04-build-tools-packages.md"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "Which CSS properties can be animated without triggering layout?",
+      "topic_id": "frontend",
+      "answer": "**Rendering & DevTools.** The browser builds the DOM and CSSOM, works out the size and position of every element (layout), paints pixels, and composites layers on screen. DevTools lets you inspect and measure each step.",
+      "sources": [
+        {
+          "node_id": "fe-rendering",
+          "node_name": "Rendering & DevTools",
+          "file_name": "05-rendering-devtools.md"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "Why can fingerprinted assets be cached for a long time?",
+      "topic_id": "frontend",
+      "answer": "**Deploy & CDN.** A static site is a set of files served from a host or a CDN close to each visitor. Platforms like Vercel, Netlify and GitHub Pages build your project from GitHub and publish it with HTTPS automatically.",
+      "sources": [
+        {
+          "node_id": "fe-hosting",
+          "node_name": "Deploy & CDN",
+          "file_name": "06-deploy-cdn.md"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "Why keep page numbers when parsing a PDF for RAG?",
+      "topic_id": "rag",
+      "answer": "**Ingest & Parse.** Files such as PDFs, slides and Word documents are parsed into text. Page numbers and headings are kept so answers can cite exactly where they came from. Scanned pages need OCR to be read.",
+      "sources": [
+        {
+          "node_id": "rag-ingest",
+          "node_name": "Ingest & Parse",
+          "file_name": "01-ingest-parse.md"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "What is parent-child chunking?",
+      "topic_id": "rag",
+      "answer": "**Chunking.** Text is split into chunks of a few hundred tokens, with some overlap so an idea isn’t cut in half. Parent-child chunking searches small chunks for precision, then links each one to its larger parent for context.",
+      "sources": [
+        {
+          "node_id": "rag-chunk",
+          "node_name": "Chunking",
+          "file_name": "02-chunking.md"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "What is an embedding and how is similarity usually measured?",
+      "topic_id": "rag",
+      "answer": "**Embeddings.** An embedding model turns text into a vector, which is a list of numbers. Texts with similar meaning land close together, so a question can match relevant chunks even when the words are different.",
+      "sources": [
+        {
+          "node_id": "rag-embed",
+          "node_name": "Embeddings",
+          "file_name": "03-embeddings.md"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "How does Reciprocal Rank Fusion combine two ranked lists?",
+      "topic_id": "rag",
+      "answer": "**Hybrid Retrieval.** Dense search finds chunks with similar meaning. BM25 keyword search finds exact terms such as names and acronyms. Reciprocal Rank Fusion merges the two ranked lists into one.",
+      "sources": [
+        {
+          "node_id": "rag-retrieve",
+          "node_name": "Hybrid Retrieval",
+          "file_name": "04-hybrid-retrieval.md"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "What does the grader do in corrective RAG?",
+      "topic_id": "rag",
+      "answer": "**Grade & Self-Correct.** A grader checks whether the retrieved chunks actually help answer the question. If they don’t, the agent rewrites the query and tries again, or says it can’t find an answer. This stops weak evidence from producing confident wrong answers.",
+      "sources": [
+        {
+          "node_id": "rag-grade",
+          "node_name": "Grade & Self-Correct",
+          "file_name": "05-grade-self-correct.md"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "What do faithfulness and Hit@k measure?",
+      "topic_id": "rag",
+      "answer": "**Answer, Cite & Evaluate.** The model is told to answer only from the numbered sources and to cite them. Evaluation tools then score faithfulness (is the answer supported by the sources?) and Hit@k (was the right chunk retrieved?).",
+      "sources": [
+        {
+          "node_id": "rag-answer",
+          "node_name": "Answer, Cite & Evaluate",
+          "file_name": "06-answer-cite-evaluate.md"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "What do chat assistants add on top of a language model?",
+      "topic_id": "ai-tools",
+      "answer": "**Chat Assistants.** You type a question, a large language model (LLM) writes a helpful reply one piece at a time, and the app adds extras such as file upload, web search and memory.",
+      "sources": [
+        {
+          "node_id": "ai-chat-assistants",
+          "node_name": "Chat Assistants",
+          "file_name": "01-chat-assistants.md"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "Is Llama open source, and what does open-weight mean?",
+      "topic_id": "ai-tools",
+      "answer": "**Open-Weight Models (Llama and more).** Open-weight models such as Meta’s Llama, Qwen, Gemma, Mistral and DeepSeek can be downloaded and run on your own computer or server, and many can be fine-tuned. Their licences differ, so read them.",
+      "sources": [
+        {
+          "node_id": "ai-open-models",
+          "node_name": "Open-Weight Models (Llama and more)",
+          "file_name": "02-open-weight-models-llama-and-more.md"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "What is Hugging Face and what are Spaces?",
+      "topic_id": "ai-tools",
+      "answer": "**Hugging Face.** The Hub hosts millions of models and datasets plus Spaces, which are small web apps you can run in the browser. The transformers library loads a model in a few lines of code.",
+      "sources": [
+        {
+          "node_id": "ai-hugging-face",
+          "node_name": "Hugging Face",
+          "file_name": "03-hugging-face.md"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "What is quantisation and why do local runners use it?",
+      "topic_id": "ai-tools",
+      "answer": "**Local Runners.** Tools such as Ollama and LM Studio download a model, load it into memory and give you a chat window or a local API. Smaller or compressed (quantised) models fit on ordinary laptops.",
+      "sources": [
+        {
+          "node_id": "ai-local-runners",
+          "node_name": "Local Runners",
+          "file_name": "04-local-runners.md"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "How is LLM API pricing usually measured, and where should API keys be kept?",
+      "topic_id": "ai-tools",
+      "answer": "**LLM APIs.** You send text to a provider’s server with an API key and get a reply back. Pricing is usually per token (a few characters of text), and many providers offer a limited free tier.",
+      "sources": [
+        {
+          "node_id": "ai-llm-apis",
+          "node_name": "LLM APIs",
+          "file_name": "05-llm-apis.md"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "What does agent mode in an AI coding assistant do?",
+      "topic_id": "ai-tools",
+      "answer": "**AI Coding Assistants.** It reads your open files, suggests completions, answers questions about your code and, in agent mode, edits several files and runs commands. You review every change.",
+      "sources": [
+        {
+          "node_id": "ai-coding-assistants",
+          "node_name": "AI Coding Assistants",
+          "file_name": "06-ai-coding-assistants.md"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "When should I use LangGraph instead of plain Python?",
+      "topic_id": "ai-tools",
+      "answer": "**Agent & RAG Frameworks.** They provide building blocks such as document loaders, text splitters, retrievers, prompts and agent loops. LangGraph models an agent as a graph of steps, and LlamaIndex focuses on connecting your data to LLMs.",
+      "sources": [
+        {
+          "node_id": "ai-frameworks",
+          "node_name": "Agent & RAG Frameworks",
+          "file_name": "07-agent-rag-frameworks.md"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "Which vector database suits a quick prototype and which suits filtered hybrid search?",
+      "topic_id": "ai-tools",
+      "answer": "**Vector Databases.** It stores embeddings and quickly finds the closest ones to a question’s embedding. Many also support filters (by user or subject) and keyword search.",
+      "sources": [
+        {
+          "node_id": "ai-vector-db",
+          "node_name": "Vector Databases",
+          "file_name": "08-vector-databases.md"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "question": "What does QLoRA do?",
+      "topic_id": "ai-tools",
+      "answer": "**Fine-Tuning & Evaluation.** Fine-tuning updates a model on your own examples so it fits your domain. QLoRA does this cheaply by training small add-on layers on a compressed model. Evaluation measures answer quality and retrieval accuracy using test questions.",
+      "sources": [
+        {
+          "node_id": "ai-finetune-eval",
+          "node_name": "Fine-Tuning & Evaluation",
+          "file_name": "09-fine-tuning-evaluation.md"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "question": "How do diffusion models generate an image?",
+      "topic_id": "ai-tools",
+      "answer": "**Image, Speech & Media Tools.** Image tools turn a text description into a picture. Speech tools turn audio into text or text into a voice. Some are open and run locally, and others are hosted subscriptions.",
+      "sources": [
+        {
+          "node_id": "ai-media",
+          "node_name": "Image, Speech & Media Tools",
+          "file_name": "10-image-speech-media-tools.md"
+        }
+      ]
+    },
+    {
+      "id": "h01",
+      "question": "Why does parent-child chunking help retrieval, and which later step makes use of the larger parent?",
+      "topic_id": "rag",
+      "answer": "**Chunking.** Text is split into chunks of a few hundred tokens, with some overlap so an idea isn’t cut in half. Parent-child chunking searches small chunks for precision, then links each one to its larger parent for context.\n\n**Hybrid Retrieval.** Dense search finds chunks with similar meaning. BM25 keyword search finds exact terms such as names and acronyms. Reciprocal Rank Fusion merges the two ranked lists into one.",
+      "sources": [
+        {
+          "node_id": "rag-chunk",
+          "node_name": "Chunking",
+          "file_name": "02-chunking.md"
+        },
+        {
+          "node_id": "rag-retrieve",
+          "node_name": "Hybrid Retrieval",
+          "file_name": "04-hybrid-retrieval.md"
+        }
+      ]
+    },
+    {
+      "id": "h02",
+      "question": "How do embeddings and BM25 differ, and how are their results combined?",
+      "topic_id": "rag",
+      "answer": "**Embeddings.** An embedding model turns text into a vector, which is a list of numbers. Texts with similar meaning land close together, so a question can match relevant chunks even when the words are different.\n\n**Hybrid Retrieval.** Dense search finds chunks with similar meaning. BM25 keyword search finds exact terms such as names and acronyms. Reciprocal Rank Fusion merges the two ranked lists into one.",
+      "sources": [
+        {
+          "node_id": "rag-embed",
+          "node_name": "Embeddings",
+          "file_name": "03-embeddings.md"
+        },
+        {
+          "node_id": "rag-retrieve",
+          "node_name": "Hybrid Retrieval",
+          "file_name": "04-hybrid-retrieval.md"
+        }
+      ]
+    },
+    {
+      "id": "h03",
+      "question": "If retrieved chunks are weak, what does the agent do next and how does that reduce wrong answers?",
+      "topic_id": "rag",
+      "answer": "**Grade & Self-Correct.** A grader checks whether the retrieved chunks actually help answer the question. If they don’t, the agent rewrites the query and tries again, or says it can’t find an answer. This stops weak evidence from producing confident wrong answers.\n\n**Answer, Cite & Evaluate.** The model is told to answer only from the numbered sources and to cite them. Evaluation tools then score faithfulness (is the answer supported by the sources?) and Hit@k (was the right chunk retrieved?).",
+      "sources": [
+        {
+          "node_id": "rag-grade",
+          "node_name": "Grade & Self-Correct",
+          "file_name": "05-grade-self-correct.md"
+        },
+        {
+          "node_id": "rag-answer",
+          "node_name": "Answer, Cite & Evaluate",
+          "file_name": "06-answer-cite-evaluate.md"
+        }
+      ]
+    },
+    {
+      "id": "h04",
+      "question": "Which two metrics can check an answer is supported by the sources and that the right chunk was retrieved?",
+      "topic_id": "rag",
+      "answer": "**Answer, Cite & Evaluate.** The model is told to answer only from the numbered sources and to cite them. Evaluation tools then score faithfulness (is the answer supported by the sources?) and Hit@k (was the right chunk retrieved?).",
+      "sources": [
+        {
+          "node_id": "rag-answer",
+          "node_name": "Answer, Cite & Evaluate",
+          "file_name": "06-answer-cite-evaluate.md"
+        }
+      ]
+    },
+    {
+      "id": "h05",
+      "question": "What steps does the browser take after building the DOM before pixels appear, and which tool lets me inspect them?",
+      "topic_id": "frontend",
+      "answer": "**Rendering & DevTools.** The browser builds the DOM and CSSOM, works out the size and position of every element (layout), paints pixels, and composites layers on screen. DevTools lets you inspect and measure each step.",
+      "sources": [
+        {
+          "node_id": "fe-rendering",
+          "node_name": "Rendering & DevTools",
+          "file_name": "05-rendering-devtools.md"
+        }
+      ]
+    },
+    {
+      "id": "h06",
+      "question": "I have no budget and private data: which tools should I combine and why?",
+      "topic_id": "ai-tools",
+      "answer": "**Local Runners.** Tools such as Ollama and LM Studio download a model, load it into memory and give you a chat window or a local API. Smaller or compressed (quantised) models fit on ordinary laptops.\n\n**Open-Weight Models (Llama and more).** Open-weight models such as Meta’s Llama, Qwen, Gemma, Mistral and DeepSeek can be downloaded and run on your own computer or server, and many can be fine-tuned. Their licences differ, so read them.",
+      "sources": [
+        {
+          "node_id": "ai-local-runners",
+          "node_name": "Local Runners",
+          "file_name": "04-local-runners.md"
+        },
+        {
+          "node_id": "ai-open-models",
+          "node_name": "Open-Weight Models (Llama and more)",
+          "file_name": "02-open-weight-models-llama-and-more.md"
+        }
+      ]
+    }
+  ]
+}
