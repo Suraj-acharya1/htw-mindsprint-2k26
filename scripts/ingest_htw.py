@@ -75,7 +75,13 @@ def delete_docs(headers, doc_ids, name):
 def wait_for_job(headers, job_id, name):
     deadline = time.time() + JOB_TIMEOUT
     while time.time() < deadline:
-        r = requests.get(f'{API}/upload/status/{job_id}', headers=headers, timeout=TIMEOUT)
+        try:
+            r = requests.get(f'{API}/upload/status/{job_id}', headers=headers, timeout=TIMEOUT)
+        except requests.exceptions.RequestException as exc:
+            # Free hosts drop connections while busy or restarting. Wait and keep polling.
+            print(f'  (connection hiccup, retrying: {type(exc).__name__})')
+            time.sleep(10)
+            continue
         if r.status_code == 200:
             status = r.json().get('status')
             if status == 'completed':
@@ -83,7 +89,7 @@ def wait_for_job(headers, job_id, name):
             if status == 'failed':
                 print(f'  FAILED: {name}')
                 return False
-        time.sleep(2)
+        time.sleep(5)
     print(f'  Timed out waiting for {name} after {JOB_TIMEOUT}s (it may still finish on the server; re-run later, finished files are skipped)')
     return False
 
@@ -104,14 +110,20 @@ def main():
             elif path.name in have and not force:
                 print(f'skip   {subject} / {path.name}')
                 continue
-            with path.open('rb') as fh:
-                r = requests.post(
-                    f'{API}/upload',
-                    headers=headers,
-                    files={'file': (path.name, fh, 'text/markdown')},
-                    data={'subject': subject, 'background': 'true'},
-                    timeout=TIMEOUT,
-                )
+            try:
+                with path.open('rb') as fh:
+                    r = requests.post(
+                        f'{API}/upload',
+                        headers=headers,
+                        files={'file': (path.name, fh, 'text/markdown')},
+                        data={'subject': subject, 'background': 'true'},
+                        timeout=TIMEOUT,
+                    )
+            except requests.exceptions.RequestException as exc:
+                print(f'FAIL   {subject} / {path.name}: {type(exc).__name__} (re-run with --replace to retry)')
+                report.append({'file': path.name, 'subject': subject, 'ok': False})
+                time.sleep(15)
+                continue
             if r.status_code not in (200, 202):
                 print(f'FAIL   {subject} / {path.name}: {r.status_code} {r.text[:200]}')
                 report.append({'file': path.name, 'subject': subject, 'ok': False})
