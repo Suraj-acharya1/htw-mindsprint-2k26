@@ -7,7 +7,7 @@ import GitHubHub from "@/components/learn/hub/GitHubHub";
 import { HowBuilt } from "@/components/learn/HowBuilt";
 import { NodeInspector, type InspectorTab } from "@/components/learn/NodeInspector";
 import { QuizView } from "@/components/learn/QuizView";
-import { TopicMap } from "@/components/learn/TopicMap";
+import { FlowMap } from "@/components/learn/FlowMap";
 import { fetchLearnSummary, fetchLearnTopic, markLearnProgress } from "@/lib/api";
 import type { LearnLevel, LearnSummary, LearnTopic, ThemeMode } from "@/types/rag";
 
@@ -355,8 +355,9 @@ export function LearnView({
                   </p>
                 )}
               </div>
-              <TopicMap
-                nodes={topic.nodes}
+              <FlowMap
+                key={topic.id}
+                topic={topic}
                 selectedId={nodeId}
                 onSelect={(id) => {
                   setNodeId(id);

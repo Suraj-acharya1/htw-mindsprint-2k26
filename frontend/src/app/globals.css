@@ -492,3 +492,9 @@ body {
     opacity: 1;
   }
 }
+
+/* ── HTW Learn: failed node in Break It mode (existing error tokens only) ── */
+.htw-node-failed {
+  background: color-mix(in srgb, var(--badge-error-bg) 70%, var(--bg-surface));
+  box-shadow: 0 0 0 1px var(--badge-error-border), 0 0 22px -8px var(--badge-error-text);
+}
