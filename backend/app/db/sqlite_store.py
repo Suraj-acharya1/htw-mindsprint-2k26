@@ -3,8 +3,10 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import re
 import sqlite3
+import threading
 import uuid
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -12,7 +14,20 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterator, Optional, Sequence
 
+from app.db.pg_pool import PgPool
 from app.streaks import streak_stats
+
+_POOL_INIT_LOCK = threading.Lock()
+
+
+def _is_connection_error(exc: BaseException) -> bool:
+    """True when the connection itself (not our SQL) failed, so it must not be re-used."""
+    try:
+        import psycopg
+
+        return isinstance(exc, (psycopg.OperationalError, psycopg.InterfaceError))
+    except ImportError:  # pragma: no cover - psycopg is only needed for PostgreSQL
+        return False
 
 
 @dataclass
@@ -242,26 +257,59 @@ class SQLiteStore:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.init_db()
 
+    def _get_pool(self) -> PgPool:
+        """Create the PostgreSQL pool on first use (SQLite never needs one)."""
+        pool = getattr(self, "_pg_pool", None)
+        if pool is None:
+            with _POOL_INIT_LOCK:
+                pool = getattr(self, "_pg_pool", None)
+                if pool is None:
+                    import psycopg
+                    from psycopg.rows import dict_row
+
+                    url = self.database_url
+
+                    def connect() -> Any:
+                        return psycopg.connect(
+                            url,
+                            row_factory=dict_row,
+                            connect_timeout=15,
+                            # Supabase's pooler (pgbouncer) can't reuse prepared statements across
+                            # sessions, and a long-lived connection would otherwise auto-prepare.
+                            prepare_threshold=None,
+                            keepalives=1,
+                            keepalives_idle=30,
+                            keepalives_interval=10,
+                            keepalives_count=3,
+                        )
+
+                    try:
+                        size = int(os.environ.get("DB_POOL_SIZE", "5"))
+                    except ValueError:
+                        size = 5
+                    pool = PgPool(connect, max_size=size)
+                    self._pg_pool = pool
+        return pool
+
     @contextmanager
     def _connect(self) -> Iterator[Any]:
         if self.is_postgres:
-            import psycopg
-            from psycopg.rows import dict_row
-
-            raw_conn = psycopg.connect(
-                self.database_url,
-                row_factory=dict_row,
-                connect_timeout=15,
-            )
-            conn = _PgCompatConnection(raw_conn)
+            pool = self._get_pool()
+            lease = pool.acquire()
+            conn = _PgCompatConnection(lease.conn)
+            broken = False
             try:
                 yield conn
                 conn.commit()
-            except Exception:
-                conn.rollback()
+            except Exception as exc:
+                broken = _is_connection_error(exc)
+                try:
+                    conn.rollback()
+                except Exception:  # noqa: BLE001 - a dead connection cannot roll back
+                    broken = True
                 raise
             finally:
-                conn.close()
+                pool.release(lease, broken=broken)
             return
 
         conn = sqlite3.connect(str(self.db_path), timeout=30.0)
