@@ -45,12 +45,22 @@ class EmbeddingProvider(Protocol):
 _EMBED_LOCK = threading.Lock()
 
 
+def _env_flag(name: str, default: bool) -> bool:
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
 def _embed_batch_size() -> int:
-    """Texts embedded per ONNX call. Set EMBED_BATCH_SIZE to change it (1 to 128, default 8)."""
+    """Texts embedded per ONNX call. Set EMBED_BATCH_SIZE to change it (1 to 128, default 4).
+
+    Measured locally with the memory arena off: peak memory about 273 MB at batch 4, 325 MB at batch 8.
+    """
     try:
-        return max(1, min(128, int(os.environ.get("EMBED_BATCH_SIZE", "8"))))
+        return max(1, min(128, int(os.environ.get("EMBED_BATCH_SIZE", "4"))))
     except ValueError:
-        return 8
+        return 4
 
 
 class FastEmbedProvider:
@@ -72,7 +82,18 @@ class FastEmbedProvider:
             from fastembed import TextEmbedding
 
             logger.info("Loading FastEmbed model: %s", self.model_name)
-            self._model = TextEmbedding(model_name=self.model_name)
+            # ONNX Runtime's memory arena keeps the memory it grew to while embedding. A local test showed
+            # the process holding about 135 MB extra after the first document and never giving it back,
+            # which is what tipped the 512 MB Render server over. Without the arena memory returns to
+            # about 220 MB after each document, at roughly 15 to 25% lower speed. Set ONNX_MEM_ARENA=1 to
+            # turn the arena back on (for example on a server with plenty of memory).
+            if _env_flag("ONNX_MEM_ARENA", default=False):
+                self._model = TextEmbedding(model_name=self.model_name)
+            else:
+                try:
+                    self._model = TextEmbedding(model_name=self.model_name, enable_cpu_mem_arena=False)
+                except TypeError:  # an older fastembed without this option
+                    self._model = TextEmbedding(model_name=self.model_name)
         return self._model
 
     def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
@@ -84,8 +105,8 @@ class FastEmbedProvider:
             for t in texts
         ]
         # Peak memory grows steeply with batch size: on a local test (160 chunks of ~300 words) batch 64
-        # peaked at about +1050 MB while batch 8 peaked at about +135 MB, at the same speed. The free
-        # Render instance has 512 MB, so a large batch killed the server mid-upload. Keep it small.
+        # peaked at about +1050 MB while batch 8 peaked at about +135 MB. The free Render instance has
+        # 512 MB, so a large batch killed the server mid-upload. Keep it small.
         batch = _embed_batch_size()
         # One document is embedded at a time, so two uploads cannot add their peaks together.
         with _EMBED_LOCK:
