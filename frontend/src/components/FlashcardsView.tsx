@@ -28,6 +28,8 @@ import {
   submitFlashcardReview,
 } from "@/lib/api";
 import { useLowPower3D } from "@/lib/useLowPower3D";
+import { EncouragementToast } from "@/components/EncouragementToast";
+import { quizFeedback, type Feedback } from "@/lib/encouragement";
 import type {
   ActivePdfTarget,
   DocumentItem,
@@ -147,6 +149,7 @@ export function FlashcardsView({
   const [textAnswers, setTextAnswers] = useState<Record<string, string>>({});
   const [grading, setGrading] = useState(false);
   const [quizResult, setQuizResult] = useState<QuizGradeResponse | null>(null);
+  const [quizFeedbackMsg, setQuizFeedbackMsg] = useState<Feedback | null>(null);
 
   useEffect(() => {
     setQuizSubject(selectedSubject || "all");
@@ -259,6 +262,7 @@ export function FlashcardsView({
     setQuizLoading(true);
     setQuizError(null);
     setQuizResult(null);
+    setQuizFeedbackMsg(null);
     setMcqAnswers({});
     setTextAnswers({});
     try {
@@ -298,6 +302,7 @@ export function FlashcardsView({
         provider,
       });
       setQuizResult(graded);
+      setQuizFeedbackMsg(quizFeedback(graded.score_percent));
       onActivityUpdated?.();
     } catch (err) {
       setQuizError(
@@ -1208,6 +1213,14 @@ export function FlashcardsView({
           )}
         </div>
       </div>
+      {quizFeedbackMsg && (
+        <EncouragementToast
+          kind={quizFeedbackMsg.tone}
+          title={quizFeedbackMsg.title}
+          body={quizFeedbackMsg.body}
+          onDismiss={() => setQuizFeedbackMsg(null)}
+        />
+      )}
     </main>
   );
 }

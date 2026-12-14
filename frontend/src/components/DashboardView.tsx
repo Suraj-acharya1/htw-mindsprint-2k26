@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { getTimeAwareGreeting } from "@/components/LoginView";
 import { OrbAssistant } from "@/components/OrbAssistant";
+import { StreakStrip } from "@/components/StreakStrip";
 import { ACCEPTED_UPLOAD_EXTENSIONS } from "@/lib/api";
 import type { AuthUser, DashboardSummary } from "@/types/rag";
 
@@ -183,6 +184,14 @@ export function DashboardView({
                   {dashboard?.streak_days ?? 0} day streak
                 </span>
               </div>
+
+              <StreakStrip
+                streakDays={dashboard?.streak_days ?? 0}
+                longestStreak={dashboard?.longest_streak}
+                activeToday={dashboard?.active_today}
+                atRisk={dashboard?.streak_at_risk}
+                days={dashboard?.last_7_days}
+              />
 
               <div className="grid grid-cols-3 gap-2.5">
                 <MetricTile

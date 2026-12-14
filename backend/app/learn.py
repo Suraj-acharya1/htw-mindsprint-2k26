@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field
 from app.agent.graph import AgenticRAGGraph
 from app.auth import AuthUser
 from app.config import BACKEND_DIR, REPO_ROOT, Settings
+from app.streaks import streak_stats
 
 logger = logging.getLogger(__name__)
 
@@ -110,15 +111,7 @@ def grade_quiz(topic: Dict[str, Any], answers: Dict[str, int]) -> Dict[str, Any]
 
 def compute_streak(date_strings: List[str], today: Optional[datetime] = None) -> int:
     """Consecutive UTC days (ending today or yesterday) with any Learn activity."""
-    days = {d[:10] for d in date_strings if d}
-    day = (today or datetime.now(timezone.utc)).date()
-    if day.isoformat() not in days:
-        day -= timedelta(days=1)
-    streak = 0
-    while day.isoformat() in days:
-        streak += 1
-        day -= timedelta(days=1)
-    return streak
+    return int(streak_stats(date_strings, now=today)["streak_days"])
 
 
 # --------------------------------------------------------------------------- chunk viewer (RAG lab)
@@ -329,14 +322,30 @@ def register_learn_routes(
                 raise HTTPException(status_code=422, detail=f"Duplicate answer for {a.question_id}")
             answers[a.question_id] = a.answer_index
         graded = grade_quiz(topic, answers)
+        # Earlier attempts on this topic, read before saving this one, so the UI can say "up from 40%".
+        earlier = [
+            a for a in app.state.store.list_learn_quiz_attempts(user.user_id)
+            if a["topic_id"] == payload.topic_id and a["total"] > 0
+        ]
+        percents = [round(100 * a["score"] / a["total"]) for a in earlier]
         attempt = app.state.store.add_learn_quiz_attempt(
             user.user_id, payload.topic_id, graded["score"], graded["total"]
         )
-        return {"topic_id": payload.topic_id, "attempt_id": attempt["attempt_id"], **graded}
+        return {
+            "topic_id": payload.topic_id,
+            "attempt_id": attempt["attempt_id"],
+            "attempt_number": len(earlier) + 1,
+            "previous_percent": percents[0] if percents else None,  # attempts are newest first
+            "best_percent_before": max(percents) if percents else None,
+            **graded,
+        }
 
     @app.get("/learn/summary")
     @limiter.limit(rate)
-    async def learn_summary(request: Request, user: AuthUser = Depends(get_current_user)):
+    async def learn_summary(
+        request: Request, tz_offset: int = 0, user: AuthUser = Depends(get_current_user)
+    ):
+        """`tz_offset` is the browser's UTC offset in minutes (India = 330), so a day means the user's day."""
         store = app.state.store
         done = set(store.list_learn_progress(user.user_id))
         attempts = store.list_learn_quiz_attempts(user.user_id)
@@ -351,14 +360,18 @@ def register_learn_routes(
             card = content().topic_card(tid, done)
             card["best_quiz"] = best.get(tid)
             topics.append(card)
-        activity_dates = [a["created_at"] for a in attempts] + [r["created_at"] for r in recent]
+        streak = streak_stats(store.list_activity_timestamps(user.user_id), tz_offset_minutes=tz_offset)
         return {
             "topics": topics,
             "total_nodes": len(content().node_topic),
             "completed_nodes": len(done & set(content().node_topic)),
             "quiz_attempts": attempts[:10],
             "recent_questions": recent,
-            "streak_days": compute_streak(activity_dates),
+            "streak_days": streak["streak_days"],
+            "longest_streak": streak["longest_streak"],
+            "active_today": streak["active_today"],
+            "streak_at_risk": streak["streak_at_risk"],
+            "last_7_days": streak["last_7_days"],
             "ask_today": store.count_learn_asks_today(user.user_id),
             "ask_limit": cfg.learn_daily_limit,
         }

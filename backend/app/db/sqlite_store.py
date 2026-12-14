@@ -12,6 +12,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterator, Optional, Sequence
 
+from app.streaks import streak_stats
+
 
 @dataclass
 class UserRecord:
@@ -2003,6 +2005,24 @@ class SQLiteStore:
                         "grounded": bool(meta.get("grounded")), "created_at": str(r["created_at"])})
         return out
 
+    def list_activity_timestamps(self, user_id: str, limit: int = 2000) -> list[str]:
+        """Every moment the user did something: study activity, Learn quizzes and finished Learn nodes.
+
+        One list feeds both the dashboard and the Learn home, so the two streaks always agree.
+        """
+        queries = (
+            "SELECT created_at AS ts FROM study_activity WHERE user_id = ? ORDER BY created_at DESC LIMIT ?",
+            "SELECT created_at AS ts FROM htw_quiz_attempts WHERE user_id = ? ORDER BY created_at DESC LIMIT ?",
+            "SELECT completed_at AS ts FROM htw_progress WHERE user_id = ? ORDER BY completed_at DESC LIMIT ?",
+        )
+        out: list[str] = []
+        with self._connect() as conn:
+            for sql in queries:
+                for row in conn.execute(sql, (user_id, int(limit))).fetchall():
+                    if row["ts"]:
+                        out.append(str(row["ts"]))
+        return out
+
     def get_daily_quota_usage(self, user_id: str) -> int:
         """Count today's UTC LLM requests (chat, flashcards, quiz) for free-tier daily quota."""
         today_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -2019,7 +2039,7 @@ class SQLiteStore:
             ).fetchone()
         return int(row["cnt"] or 0) if row is not None else 0
 
-    def get_dashboard_summary(self, user_id: str) -> dict[str, Any]:
+    def get_dashboard_summary(self, user_id: str, tz_offset_minutes: int = 0) -> dict[str, Any]:
         subjects = self.get_subject_counts(user_id=user_id)
         with self._connect() as conn:
             activities = conn.execute(
@@ -2031,18 +2051,8 @@ class SQLiteStore:
                 (user_id,),
             ).fetchall()
 
-        active_dates = sorted(
-            {str(a["created_at"])[:10] for a in activities if a["created_at"]},
-            reverse=True,
-        )
-        streak_days = 0
-        if active_dates:
-            date_set = set(active_dates)
-            today = datetime.now(timezone.utc).date()
-            cursor = today if today.isoformat() in date_set else today - timedelta(days=1)
-            while cursor.isoformat() in date_set:
-                streak_days += 1
-                cursor -= timedelta(days=1)
+        streak = streak_stats(self.list_activity_timestamps(user_id), tz_offset_minutes=tz_offset_minutes)
+        streak_days = streak["streak_days"]
 
         cards_mastered = 0
         cards_review_again = 0
@@ -2168,7 +2178,11 @@ class SQLiteStore:
         return {
             "subjects": subjects,
             "streak_days": streak_days,
-            "total_active_days": len(active_dates),
+            "longest_streak": streak["longest_streak"],
+            "active_today": streak["active_today"],
+            "streak_at_risk": streak["streak_at_risk"],
+            "last_7_days": streak["last_7_days"],
+            "total_active_days": streak["total_active_days"],
             "cards_mastered": cards_mastered,
             "cards_review_again": cards_review_again,
             "quizzes_scored": len(quiz_scores),

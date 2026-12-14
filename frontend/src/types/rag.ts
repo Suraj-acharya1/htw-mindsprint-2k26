@@ -117,10 +117,19 @@ export interface EvaluationMetrics {
   ragas_benchmark?: RagasBenchmarkSummary | null;
 }
 
+export interface StreakDay {
+  date: string;
+  active: boolean;
+}
+
 export interface DashboardSummary {
   user: AuthUser;
   subjects: SubjectCountItem[];
   streak_days: number;
+  longest_streak?: number;
+  active_today?: boolean;
+  streak_at_risk?: boolean;
+  last_7_days?: StreakDay[];
   total_active_days: number;
   cards_mastered: number;
   cards_review_again: number;
@@ -493,6 +502,10 @@ export interface LearnSummary {
   quiz_attempts: { attempt_id: string; topic_id: string; score: number; total: number; created_at: string }[];
   recent_questions: { question: string; topic_id?: string | null; grounded: boolean; created_at: string }[];
   streak_days: number;
+  longest_streak: number;
+  active_today: boolean;
+  streak_at_risk: boolean;
+  last_7_days: StreakDay[];
   ask_today: number;
   ask_limit: number;
 }
@@ -501,6 +514,9 @@ export interface LearnQuizResult {
   topic_id: string;
   score: number;
   total: number;
+  attempt_number?: number;
+  previous_percent?: number | null;
+  best_percent_before?: number | null;
   results: {
     question_id: string;
     chosen_index: number | null;

@@ -2107,10 +2107,11 @@ def create_app(
 
     @app.get("/dashboard")
     async def get_dashboard(
+        tz_offset: int = 0,
         user: AuthUser = Depends(get_current_user),
     ) -> Dict[str, Any]:
         store: SQLiteStore = app.state.store
-        summary = store.get_dashboard_summary(user.user_id)
+        summary = store.get_dashboard_summary(user.user_id, tz_offset_minutes=tz_offset)
         return {
             "user": {
                 "user_id": user.user_id,

@@ -1,3 +1,4 @@
+import { tzOffsetMinutes } from "@/lib/encouragement";
 import { loadAuthToken } from "@/lib/storage";
 import type {
   AuthSessionResponse,
@@ -776,7 +777,7 @@ export async function gradeQuiz(params: {
 }
 
 export async function fetchDashboard(): Promise<DashboardSummary> {
-  const res = await apiFetch(`${API_BASE_URL}/dashboard`, {
+  const res = await apiFetch(`${API_BASE_URL}/dashboard?tz_offset=${tzOffsetMinutes()}`, {
     cache: "no-store",
   });
   if (!res.ok) throw new Error(await parseErrorDetail(res));
@@ -861,7 +862,9 @@ export async function fetchQuota(): Promise<QuotaStatus> {
 // ── HTW Learn module ─────────────────────────────────────────────────────────
 
 export async function fetchLearnSummary(): Promise<LearnSummary> {
-  const res = await apiFetch(`${API_BASE_URL}/learn/summary`, { cache: "no-store" });
+  const res = await apiFetch(`${API_BASE_URL}/learn/summary?tz_offset=${tzOffsetMinutes()}`, {
+    cache: "no-store",
+  });
   if (!res.ok) throw new Error(await parseErrorDetail(res));
   return res.json();
 }

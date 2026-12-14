@@ -1,7 +1,10 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, Flame, GitBranch, Loader2, Menu, Moon, PanelLeftOpen, Sun } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowLeft, BookOpen, GitBranch, Loader2, Menu, Moon, PanelLeftOpen, Sun } from "lucide-react";
+import { EncouragementToast } from "@/components/EncouragementToast";
+import { StreakStrip } from "@/components/StreakStrip";
+import { localDay, shouldShowNudge, streakNudge, type Nudge } from "@/lib/encouragement";
 import { EvalView } from "@/components/learn/EvalView";
 import GitHubHub from "@/components/learn/hub/GitHubHub";
 import { HowBuilt } from "@/components/learn/HowBuilt";
@@ -12,6 +15,25 @@ import { fetchLearnSummary, fetchLearnTopic, markLearnProgress } from "@/lib/api
 import type { LearnLevel, LearnSummary, LearnTopic, ThemeMode } from "@/types/rag";
 
 type Page = "home" | "topic" | "quiz" | "eval" | "about" | "git";
+
+// Per-browser convenience only (when the reminder last showed, and whether it was muted).
+// Storage can be blocked, so every access is wrapped and the page works without it.
+const NUDGE_DAY_KEY = "htw-nudge-day";
+const NUDGE_MUTED_KEY = "htw-nudge-muted";
+function readStore(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function writeStore(key: string, value: string): void {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    /* blocked storage: the reminder may show again, which is harmless */
+  }
+}
 
 interface LearnViewProps {
   sidebarCollapsed: boolean;
@@ -83,7 +105,27 @@ export function LearnView({
     void refreshSummary();
   }, [refreshSummary]);
 
-  async function openTopic(id: string) {
+  // Gentle streak reminder: once per local day, only when the user opens the app, and mutable.
+  const [nudge, setNudge] = useState<Nudge | null>(null);
+  const nudgeChecked = useRef(false);
+  useEffect(() => {
+    if (!summary || nudgeChecked.current) return;
+    nudgeChecked.current = true;
+    const today = localDay();
+    if (!shouldShowNudge(readStore(NUDGE_DAY_KEY), today, readStore(NUDGE_MUTED_KEY) === "1")) return;
+    const n = streakNudge({
+      streakDays: summary.streak_days,
+      longestStreak: summary.longest_streak,
+      activeToday: summary.active_today,
+      atRisk: summary.streak_at_risk,
+    });
+    if (n) {
+      writeStore(NUDGE_DAY_KEY, today);
+      setNudge(n);
+    }
+  }, [summary]);
+
+  async function openTopic(id: string, target: "topic" | "quiz" = "topic") {
     setLoading(true);
     setError(null);
     try {
@@ -91,7 +133,7 @@ export function LearnView({
       setTopic(t);
       setNodeId(t.nodes[0]?.id ?? null);
       setTab("learn");
-      setPage("topic");
+      setPage(target === "quiz" && t.quiz.length > 0 ? "quiz" : "topic");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not open the topic.");
     } finally {
@@ -207,12 +249,16 @@ export function LearnView({
                   Pick a topic, tap any step to learn it at your level, then ask a tutor that answers only from
                   cited sources.
                 </p>
+                <div className="mt-3">
+                  <StreakStrip
+                    streakDays={summary.streak_days}
+                    longestStreak={summary.longest_streak}
+                    activeToday={summary.active_today}
+                    atRisk={summary.streak_at_risk}
+                    days={summary.last_7_days}
+                  />
+                </div>
                 <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-[var(--text-primary)]">
-                  <div className="flex items-center gap-1.5">
-                    <Flame className="h-4 w-4 text-[var(--accent-coral)]" aria-hidden="true" />
-                    <dt className="sr-only">Streak</dt>
-                    <dd>{summary.streak_days}-day streak</dd>
-                  </div>
                   <div>
                     <dt className="sr-only">Progress</dt>
                     <dd>
@@ -404,6 +450,26 @@ export function LearnView({
           {page === "about" && <HowBuilt />}
         </div>
       </div>
+      {nudge && (
+        <EncouragementToast
+          kind="streak"
+          title={nudge.title}
+          body={nudge.body}
+          onDismiss={() => setNudge(null)}
+          onMute={() => {
+            writeStore(NUDGE_MUTED_KEY, "1");
+            setNudge(null);
+          }}
+          action={{
+            label: nudge.cta,
+            onClick: () => {
+              setNudge(null);
+              const target = summary?.topics.find((t) => t.quiz_count > 0) ?? summary?.topics[0];
+              if (target) void openTopic(target.id, "quiz");
+            },
+          }}
+        />
+      )}
     </main>
   );
 }

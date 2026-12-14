@@ -2,7 +2,9 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { EncouragementToast } from "@/components/EncouragementToast";
 import { gradeLearnQuiz } from "@/lib/api";
+import { quizFeedback, type Feedback } from "@/lib/encouragement";
 import type { LearnQuizResult, LearnTopic } from "@/types/rag";
 
 interface QuizViewProps {
@@ -17,6 +19,7 @@ export function QuizView({ topic, onGraded, onClose }: QuizViewProps) {
   const [result, setResult] = useState<LearnQuizResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
 
   const allAnswered = topic.quiz.every((q) => answers[q.id] !== undefined);
 
@@ -29,6 +32,13 @@ export function QuizView({ topic, onGraded, onClose }: QuizViewProps) {
         topic.quiz.map((q) => ({ question_id: q.id, answer_index: answers[q.id] }))
       );
       setResult(graded);
+      const percent = graded.total > 0 ? (100 * graded.score) / graded.total : 0;
+      setFeedback(
+        quizFeedback(percent, {
+          previousPercent: graded.previous_percent,
+          variant: graded.attempt_number ?? graded.score,
+        })
+      );
       onGraded(graded);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not grade the quiz.");
@@ -140,11 +150,21 @@ export function QuizView({ topic, onGraded, onClose }: QuizViewProps) {
           onClick={() => {
             setResult(null);
             setAnswers({});
+            setFeedback(null);
           }}
           className="rounded-xl border border-[var(--border-subtle)] px-4 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] cursor-pointer"
         >
           Try again
         </button>
+      )}
+
+      {feedback && (
+        <EncouragementToast
+          kind={feedback.tone}
+          title={feedback.title}
+          body={feedback.body}
+          onDismiss={() => setFeedback(null)}
+        />
       )}
     </section>
   );

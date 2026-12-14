@@ -17,6 +17,7 @@ export const DISCLOSURE = {
     { item: "Interactive Git & GitHub radial hub (7 commands, run, Break It, dark and light)", where: "frontend/src/components/learn/hub/, design pack in htw-radial-hub-port/" },
     { item: "Glass panel, dot-grid and node styling for the Learn screens", where: "frontend/src/app/globals.css (htw-* classes)" },
     { item: "HTW landing view and branding (Learn is the first screen)", where: "frontend/src/app/page.tsx, layout.tsx, Sidebar.tsx, manifest.json" },
+    { item: "Daily streaks in the user's own time zone, 7-day strip, quiz encouragement pop-ups and a once-a-day streak reminder", where: "backend/app/streaks.py, frontend/src/lib/encouragement.ts, StreakStrip.tsx, EncouragementToast.tsx" },
     { item: "Tests for all of the above", where: "backend/tests/test_htw_learn.py, backend/tests/test_sidebar_features.py, frontend/src/lib/learnCache.test.ts" },
   ],
   aiAssisted:
