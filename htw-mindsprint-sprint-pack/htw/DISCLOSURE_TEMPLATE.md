@@ -17,6 +17,9 @@ Auth, upload and parsing, hybrid retrieval, the self-correcting agent, flashcard
 | Glass, dot-grid and node styling for Learn | Claude Code | frontend/src/app/globals.css (htw-* classes) |
 | HTW landing view and branding | Claude Code | page.tsx, layout.tsx, Sidebar.tsx, manifest.json |
 | Left-panel endpoint tests (saved citations, decks, jobs, pages) | Claude Code | backend/tests/test_sidebar_features.py |
+| Daily streaks in the user's own time zone, 7-day strip, quiz encouragement pop-ups, once-a-day streak reminder | Claude Code | backend/app/streaks.py, frontend/src/lib/encouragement.ts, StreakStrip.tsx, EncouragementToast.tsx |
+| PostgreSQL connection pool (re-uses connections instead of opening one per query) | Claude Code | backend/app/db/pg_pool.py, backend/tests/test_pg_pool.py |
+| Tutor uses the tapped node when a question is vague | Claude Code | backend/app/learn.py (question_with_node_context), backend/tests/test_learn_node_context.py |
 | Evaluation results | only from a real run | scripts/run_eval.py, content/eval/ (no results file is claimed until a run is done) |
 
 ## AI-assisted

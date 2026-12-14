@@ -86,7 +86,7 @@ const NODE_LABELS: Record<string, string> = {
   two_hop_retriever: "Two-Hop Cross-Document Retriever",
   query_decomposer: "Query Decomposer",
   hybrid_retriever: "Hybrid Retriever (Qdrant + BM25 + RRF)",
-  reranker: "Cross-Encoder Reranker + Parent Hydration",
+  reranker: "Reranker (cross-encoder or LLM) + Parent Hydration",
   crag_grader: "CRAG Relevance Grader",
   query_rewriter: "Query Rewriter (CRAG Retry)",
   grounded_synthesizer: "Grounded Synthesizer",

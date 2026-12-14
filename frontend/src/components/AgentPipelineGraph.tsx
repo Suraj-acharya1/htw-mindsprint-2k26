@@ -23,7 +23,7 @@ const STAGES: StageSpec[] = [
     shortDesc: "Follow-up & subject scoping",
   },
   { id: "retriever", label: "Retriever", shortDesc: "Qdrant + BM25 + Full-Doc" },
-  { id: "reranker", label: "Reranker", shortDesc: "Cross-encoder + Parent hydration" },
+  { id: "reranker", label: "Reranker", shortDesc: "Re-orders the top results + Parent hydration" },
   { id: "grader", label: "Grader", shortDesc: "CRAG evidence verification" },
   { id: "answer", label: "Answer", shortDesc: "Grounded cited synthesis" },
 ];

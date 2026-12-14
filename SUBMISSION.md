@@ -20,7 +20,7 @@ Beginners who want to learn how modern technology works (frontend, RAG, AI tools
 | Git & GitHub radial hub | Tap the hub, pick `git push`, run it, then switch on Break It to see a rejected push and its fix. | React components with dark and light themes |
 | Three explanation levels | "What is RAG?" ELI5: a student who looks things up in a book before answering. Engineer: retrieval, reranking, grounded generation. | Lesson content in `learn_seed.json`, served by `GET /learn/topics/{id}` |
 | Free tools and resources per node | The React node lists free tools to start with. | Same seed file |
-| Cited tutor | "What is RRF?" returns an answer with `[1]` source citations. An out-of-scope question returns "Not found in the HTW sources." | `POST /learn/ask` (SSE), LangGraph agent, Qdrant hybrid search, reranker, `strict_grounding` |
+| Cited tutor | "What is RRF?" returns an answer with `[1]` source citations. An out-of-scope question returns "Not found in the HTW sources." | `POST /learn/ask` (SSE), LangGraph agent, Qdrant hybrid search, re-ranking, `strict_grounding` |
 | Hand-written quiz, graded on the server | 5 questions give a score such as 4/5. Correct answers are never sent to the browser before grading. | `POST /learn/quiz/grade` |
 | Progress tracking | "6 of 9 nodes done" plus quiz history | Tables `htw_progress` and `htw_quiz_attempts`; `GET /learn/summary` |
 | Evaluation | Measured retrieval and grounding results, reported honestly | RAGAS script in `ml_finetuning/` |
@@ -35,9 +35,9 @@ Beginners who want to learn how modern technology works (frontend, RAG, AI tools
 Frontend on **Vercel** and backend on **Render**. CORS is set through `ALLOWED_ORIGINS`. Free-tier servers sleep, so the backend is woken before the demo. *(To confirm: the current Dockerfile listens on port 7860, the Hugging Face Spaces default, and needs adjusting for Render.)*
 
 ## 6. AI used
-- **Agentic RAG:** a corrective RAG (CRAG) pipeline with hybrid dense + BM25 search, RRF fusion, a cross-encoder reranker (`BAAI/bge-reranker-v2-m3`) and a grader that rewrites the query and retries.
+- **Agentic RAG:** a corrective RAG (CRAG) pipeline with hybrid dense + BM25 search, RRF fusion, a re-ranking step and a grader that rewrites the query and retries. On the free deployed server the heavy cross-encoder (`BAAI/bge-reranker-v2-m3`) is switched off to fit memory, and a Groq LLM re-orders the top results instead. The cross-encoder is available where there is more memory.
 - **LLMs:** Groq, Gemini and local Ollama through an LLM router with automatic fallback and bring-your-own-key.
-- **Embeddings:** `BAAI/bge-m3` (never changed after indexing).
+- **Embeddings:** `BAAI/bge-small-en-v1.5` on the deployed server (set by `EMBEDDING_MODEL`, never changed after indexing).
 - **Safeguards:** answers use only retrieved sources, with citations, and the tutor says when it cannot find an answer.
 
 ## 7. Honest status and limitations
