@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import random
 import re
 import threading
@@ -41,6 +42,17 @@ class EmbeddingProvider(Protocol):
     def embed_query(self, text: str) -> list[float]: ...
 
 
+_EMBED_LOCK = threading.Lock()
+
+
+def _embed_batch_size() -> int:
+    """Texts embedded per ONNX call. Set EMBED_BATCH_SIZE to change it (1 to 128, default 8)."""
+    try:
+        return max(1, min(128, int(os.environ.get("EMBED_BATCH_SIZE", "8"))))
+    except ValueError:
+        return 8
+
+
 class FastEmbedProvider:
     """Local ONNX-based dense embeddings via FastEmbed (supports BAAI/bge-m3 & nomic-embed-text)."""
 
@@ -71,7 +83,13 @@ class FastEmbedProvider:
             f"search_document: {t}" if "nomic-embed-text" in self.model_name else t
             for t in texts
         ]
-        return [vec.tolist() for vec in model.embed(prepared, batch_size=64)]
+        # Peak memory grows steeply with batch size: on a local test (160 chunks of ~300 words) batch 64
+        # peaked at about +1050 MB while batch 8 peaked at about +135 MB, at the same speed. The free
+        # Render instance has 512 MB, so a large batch killed the server mid-upload. Keep it small.
+        batch = _embed_batch_size()
+        # One document is embedded at a time, so two uploads cannot add their peaks together.
+        with _EMBED_LOCK:
+            return [vec.tolist() for vec in model.embed(prepared, batch_size=batch)]
 
     def embed_query(self, text: str) -> list[float]:
         model = self._get_model()
