@@ -171,16 +171,18 @@ class SearchTestResponse(BaseModel):
 
 class HistoryMessage(BaseModel):
     role: Literal["user", "assistant"]
-    content: str
+    content: str = Field(..., max_length=20000)
 
 
 class ChatRequest(BaseModel):
-    message: str = Field(..., min_length=1)
-    history: List[HistoryMessage] = Field(default_factory=list)
+    # Length caps keep one request from using a huge amount of memory or LLM tokens on the small server.
+    # The browser sends at most the last 6 history messages.
+    message: str = Field(..., min_length=1, max_length=4000)
+    history: List[HistoryMessage] = Field(default_factory=list, max_length=12)
     conversation_id: Optional[str] = None
     subject: Optional[str] = None
     doc_id: Optional[str] = None
-    attached_doc_ids: List[str] = Field(default_factory=list)
+    attached_doc_ids: List[str] = Field(default_factory=list, max_length=50)
     mode: Optional[LLMMode] = None
     provider: Optional[ProviderPreference] = None
     study_mode: Literal["study", "exam", "eli5"] = "study"

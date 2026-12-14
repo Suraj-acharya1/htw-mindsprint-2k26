@@ -239,6 +239,7 @@ export function Composer({
         <textarea
           ref={textareaRef}
           rows={1}
+          maxLength={4000} /* the server rejects longer messages, so stop typing and pasting at the same limit */
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}
