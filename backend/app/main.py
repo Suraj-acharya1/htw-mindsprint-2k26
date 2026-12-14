@@ -561,6 +561,9 @@ def create_app(
         app.state.upload_jobs: Dict[str, Dict[str, Any]] = {}
         app.state.upload_subscribers: Dict[str, List[asyncio.Queue[Optional[Dict[str, Any]]]]] = {}
         app.state.upload_semaphore = asyncio.Semaphore(6)
+        # The free server has about 170 MB of spare memory after startup, so two documents must never be
+        # parsed and embedded at the same time. Extra uploads wait here, their job shows as queued.
+        app.state.ingest_gate = asyncio.Semaphore(1)
         app.state.upload_tasks: set[asyncio.Task[Any]] = set()
 
         warmup_task: Optional[asyncio.Task[Any]] = None
@@ -1126,6 +1129,25 @@ def create_app(
         original_name: str,
         clean_subject: str,
     ) -> None:
+        async with app.state.ingest_gate:
+            await _run_background_upload_locked(
+                job_id=job_id,
+                doc_id=doc_id,
+                user_id=user_id,
+                file_path=file_path,
+                original_name=original_name,
+                clean_subject=clean_subject,
+            )
+
+    async def _run_background_upload_locked(
+        *,
+        job_id: str,
+        doc_id: str,
+        user_id: str,
+        file_path: Path,
+        original_name: str,
+        clean_subject: str,
+    ) -> None:
         loop = asyncio.get_running_loop()
         store: SQLiteStore = app.state.store
 
@@ -1381,14 +1403,15 @@ def create_app(
                 vtask.add_done_callback(app.state.upload_tasks.discard)
                 return stage1_resp
 
-            result = await asyncio.to_thread(
-                _ingest_sync,
-                doc_id=doc_id,
-                user_id=user.user_id,
-                file_path=stored_path,
-                original_name=original_name,
-                clean_subject=clean_subject,
-            )
+            async with app.state.ingest_gate:
+                result = await asyncio.to_thread(
+                    _ingest_sync,
+                    doc_id=doc_id,
+                    user_id=user.user_id,
+                    file_path=stored_path,
+                    original_name=original_name,
+                    clean_subject=clean_subject,
+                )
             return result
         except (PDFPageLimitError, UnsupportedFileTypeError, FileSizeLimitError) as exc:
             if stored_path.exists():
