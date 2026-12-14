@@ -109,6 +109,30 @@ def grade_quiz(topic: Dict[str, Any], answers: Dict[str, int]) -> Dict[str, Any]
     return {"score": score, "total": len(results), "results": results}
 
 
+# Questions that point at "the thing I am looking at" without naming it.
+_VAGUE_PHRASE_RE = re.compile(
+    r"\b(get(?:ting)? started|how (?:do|can|should) i (?:start|begin|use|install|set ?up)|"
+    r"prerequisites?|pre-?reqs?|need first|before i (?:start|begin)|where (?:do|can) i (?:start|begin)|"
+    r"official (?:links?|docs?|resources?)|open[- ]source links?|links? (?:and|or) resources?)\b",
+    re.IGNORECASE,
+)
+_DEICTIC_RE = re.compile(r"\b(this|that|it|these|those|here)\b", re.IGNORECASE)
+
+
+def question_with_node_context(question: str, node_name: Optional[str], topic_title: str) -> str:
+    """Tell retrieval which node the learner is on, but only when the question needs it.
+
+    "How do I get started with this?" means nothing without the node, so we add it.
+    "What is RRF?" already names its subject, so we leave it alone (adding the node's
+    words could pull retrieval toward the wrong document).
+    """
+    q = question.strip()
+    if not node_name or node_name.lower() in q.lower():
+        return q
+    vague = bool(_VAGUE_PHRASE_RE.search(q)) or (len(q.split()) <= 10 and bool(_DEICTIC_RE.search(q)))
+    return f"{q} (regarding {node_name} in {topic_title})" if vague else q
+
+
 def compute_streak(date_strings: List[str], today: Optional[datetime] = None) -> int:
     """Consecutive UTC days (ending today or yesterday) with any Learn activity."""
     return int(streak_stats(date_strings, now=today)["streak_days"])
@@ -419,9 +443,10 @@ def register_learn_routes(
     async def learn_ask(
         payload: LearnAskRequest, request: Request, user: AuthUser = Depends(get_current_user)
     ) -> StreamingResponse:
-        topic_or_404(payload.topic_id)
+        topic = topic_or_404(payload.topic_id)
         if payload.node_id and content().node_topic.get(payload.node_id) != payload.topic_id:
             raise HTTPException(status_code=404, detail="That node is not part of this topic.")
+        node_name = next((n.get("name") for n in topic.get("nodes", []) if n["id"] == payload.node_id), None)
         system_user = (cfg.htw_system_user_id or "").strip()
         if not system_user:
             raise HTTPException(
@@ -437,6 +462,8 @@ def register_learn_routes(
         agent_graph: AgenticRAGGraph = app.state.agent_graph
         subject = content().subject_for(payload.topic_id)
         question = payload.question.strip()
+        # What retrieval sees. The learner's own words are still what gets logged below.
+        search_query = question_with_node_context(question, node_name, str(topic.get("title", "")))
 
         async def event_generator():
             started = time.monotonic()
@@ -446,7 +473,7 @@ def register_learn_routes(
             try:
                 # Retrieval always runs as the HTW system account, never as the learner.
                 async for event_type, data in agent_graph.stream_chat(
-                    query=question,
+                    query=search_query,
                     history=[],
                     subject=subject,
                     study_mode="eli5" if payload.level == "eli5" else "study",
